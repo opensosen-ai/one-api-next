@@ -25,7 +25,7 @@ func printHelp() {
 	fmt.Println("One Api Pro " + Version + " - All in one API service for OpenAI API.")
 	fmt.Println("Copyright (C) 2026 Leon PanPan. All rights reserved.")
 	fmt.Println("GitHub: https://github.com/perryles/one-api-next")
-	fmt.Println("Usage: one-api-pro [--port <port>] [--log-dir <log directory>] [--env <env file path>] [--version] [--help]")
+	fmt.Println("Usage: one-api-next [--port <port>] [--log-dir <log directory>] [--env <env file path>] [--version] [--help]")
 }
 
 func Init() {

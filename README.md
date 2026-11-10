@@ -1,35 +1,52 @@
 # one-api-next
 
-**one-api-next 是基于 [songquanpeng/one-api](https://github.com/songquanpeng/one-api) 向后迭代的项目。** 感谢原作者 songquanpeng（JustSong）和所有上游贡献者。本项目保留原始 MIT 版权声明及来源记录。
+**one-api-next 是基于 [songquanpeng/one-api](https://github.com/songquanpeng/one-api) 向后迭代的企业级 AI API 网关**（Go + Vue 3）。感谢原作者 songquanpeng（JustSong）和所有上游贡献者；本项目保留原始 MIT 版权声明及来源记录。
 
-当前技术底座采用 [modelbus/one-api-pro](https://github.com/modelbus/one-api-pro) 的 `b436998`（v0.0.25），并在其上持续开发；这不改变项目源自 songquanpeng/one-api 的血缘。
+## 特色能力
 
-- [协议入口与兼容范围](docs/protocols.md)
+- **多协议入口**（详见 [docs/protocols.md](docs/protocols.md)）：
+  - `POST /v1/responses` — OpenAI Responses API 透传入口，普通 JSON 与 SSE 均支持，按 `input_tokens` / `output_tokens` / cached tokens 结算，复用分组折扣与套餐逻辑；
+  - `POST /v1/messages` — Anthropic Messages API 入口（`x-api-key` 或 `Bearer` 鉴权），转换为现有 Chat 链路并转回，覆盖工具调用与流式事件，不支持的内容块明确返回 400；
+  - `POST /v1/messages/count_tokens` — 本地 token 估算，不选渠道、不调上游、不扣费。
+- **渠道路由与韧性** — `channelrouter/` 提供并发上限、RPM 限速、会话粘滞（sticky session）、冷却与降级过滤，由 `middleware/distributor.go` 接入全部 relay 请求。
+- **企业级能力** — 套餐订阅与订单支付、可视化仪表盘、多级权限、去中心化集群（详见下方 Feature Highlights）。
+
+## 快速开始
+
+```bash
+git clone https://github.com/perryles/one-api-next.git
+cd one-api-next
+
+# 前端（web/default-pro，Vue 3 + Arco Design）
+cd web && sh build.sh && cd ..
+
+# 后端（必须在前端构建之后执行，以嵌入最新 UI 资产）
+go build -ldflags "-s -w" -o one-api-next
+
+./one-api-next --port 3000 --log-dir ./logs
+# 访问 http://localhost:3000，默认账号 root / 123456
+```
+
+前端开发模式：`cd web/default-pro && npm run dev`（http://localhost:3001，自动代理 `/api` `/v1` 到 `:3000`）。
+
+## 文档索引
+
+- [协议入口与兼容范围](docs/protocols.md) · [API 参考](docs/API.md)
 - [参与贡献](CONTRIBUTING.md) · [安全问题报告](SECURITY.md)
-- [上游血缘记录](docs/UPSTREAM.md) · [当前技术基线](docs/BASELINE.md)
-- [第三方来源声明](THIRD_PARTY_NOTICES.md) · [原始 one-api README](README.upstream.md)
-
-下方保留技术底座的使用文档；其中上游演示站、发布地址及历史版本记录属于 one-api-pro，不代表本项目运营的服务。
+- [上游血缘记录](docs/UPSTREAM.md) · [第三方来源声明](THIRD_PARTY_NOTICES.md) · [原始 one-api README](README.upstream.md)
+- 变更日志：[CHANGELOG/](CHANGELOG/)
 
 ---
 
 <p align="center">
-  <img src="docs/logo.png" width="150" height="150" alt="one-api-pro logo">
+  <img src="docs/logo.png" width="150" height="150" alt="one-api-next logo">
 </p>
 
 <p align="center">
-  <strong>OneAPI</strong> Pro · An enterprise-grade AI API Gateway, built with Go
+  <strong>one-api-next</strong> · An enterprise-grade AI API Gateway, built with Go
 </p>
 <p align="center">
-  Deep refactor and extension of <a href="https://github.com/songquanpeng/one-api">one-api</a> — many thanks to the original author.
-</p>
-
-<p align="center">
-  👉 <strong>Try the Live Demo</strong>: <a href="http://demo.one-api.pro">http://demo.one-api.pro</a>
-  &nbsp;·&nbsp;
-  👉 <strong>Demo Account</strong>: <code>root</code> / <code>123456</code>
-  &nbsp;·&nbsp;
-  👉 <strong>Development &amp; Usage Docs</strong>: <a href="http://doc.one-api.pro/">http://doc.one-api.pro/</a>
+  Continuation of <a href="https://github.com/songquanpeng/one-api">one-api</a> — many thanks to the original author and upstream contributors.
 </p>
 
 <p align="center">
@@ -58,6 +75,8 @@
   <a href="readme/README.de.md">Deutsch</a>
 </p>
 
+> Translations under `readme/` are for reference; this file is authoritative.
+
 ---
 
 ## 📑 Contents
@@ -67,7 +86,8 @@
   - [Go Backend](#go-backend)
   - [Vue 3 Frontend](#vue-3-frontend)
 - [✨ Feature Highlights](#-feature-highlights)
-- [🔥 One Api Pro vs. one-api](#-one-api-pro-vs-one-api)
+  - [🔌 Multi-protocol Endpoints](#-multi-protocol-endpoints)
+- [🔥 one-api-next vs. one-api](#one-api-next-vs-one-api)
 - [📸 Screenshots](#-screenshots)
 - [⚙️ Configuration](#%EF%B8%8F-configuration)
   - [🔧 Environment Variables](#-environment-variables)
@@ -86,11 +106,11 @@
 
 ### 1. Get the binary
 
-Either download the prebuilt binary from the [GitHub Releases](https://github.com/modelbus/one-api-pro/releases/latest) page, or build from source:
+Either download the prebuilt binary from the [GitHub Releases](https://github.com/perryles/one-api-next/releases/latest) page, or build from source:
 
 ```bash
-git clone https://github.com/modelbus/one-api-pro.git
-cd one-api-pro
+git clone https://github.com/perryles/one-api-next.git
+cd one-api-next
 ```
 
 ### 2. (Source build) Build the Vue 3 admin console
@@ -106,7 +126,7 @@ cd ..
 > The backend must be built **after** the frontend, so the latest UI assets are embedded.
 
 ```bash
-go build -ldflags "-s -w" -o one-api-pro
+go build -ldflags "-s -w" -o one-api-next
 ```
 
 ### 4. (Optional) One-click multi-platform packaging
@@ -124,11 +144,11 @@ Use the `release.sh` script in the repo root to download dependencies, build the
 The outputs are **statically linked bare executables** (no extraction needed, run directly) written to `dist/`:
 
 ```
-dist/one-api-pro-linux-amd64
-dist/one-api-pro-linux-arm64
-dist/one-api-pro-windows-amd64.exe
-dist/one-api-pro-darwin-amd64
-dist/one-api-pro-darwin-arm64
+dist/one-api-next-linux-amd64
+dist/one-api-next-linux-arm64
+dist/one-api-next-windows-amd64.exe
+dist/one-api-next-darwin-amd64
+dist/one-api-next-darwin-arm64
 ```
 
 > The `linux-*` binaries are statically linked and work on both CentOS and Ubuntu. GitHub Releases are built and published automatically by `.github/workflows/release.yml` when a `v*` tag is pushed, mirroring the local `release.sh` output.
@@ -136,7 +156,7 @@ dist/one-api-pro-darwin-arm64
 ### 5. Run
 
 ```bash
-./one-api-pro --port 3000 --log-dir ./logs
+./one-api-next --port 3000 --log-dir ./logs
 ```
 
 Visit `http://localhost:3000` and log in with the default account `root / 123456`.
@@ -147,7 +167,7 @@ Visit `http://localhost:3000` and log in with the default account `root / 123456
 
 ## 🔧 Tech Stack
 
-One Api Pro is built with the help of these outstanding open-source projects — many thanks to their authors.
+one-api-next is built with the help of these outstanding open-source projects — many thanks to their authors.
 
 ### Go Backend
 
@@ -180,7 +200,7 @@ One Api Pro is built with the help of these outstanding open-source projects —
 
 ## ✨ Feature Highlights
 
-One Api Pro is an **enterprise-grade AI API Gateway** written in Go + Vue 3, deep refactored on top of [one-api](https://github.com/songquanpeng/one-api) with architecture-level changes and enterprise-grade enhancements, while keeping every feature of the original.
+one-api-next is an **enterprise-grade AI API Gateway** written in Go + Vue 3, deep refactored on top of [one-api](https://github.com/songquanpeng/one-api) with architecture-level changes and enterprise-grade enhancements, while keeping every feature of the original.
 
 ### 🖥️ Visual Dashboard
 
@@ -221,6 +241,16 @@ The console's **My balance** card now supports **online quota top-up**: it reuse
 
 Order type = 2 (`OrderTypeTopup`) is written to the same `orders` table with prefix `TP`. Activation is idempotent (already-paid orders return without re-crediting) and runs `IncreaseUserQuota` + `RecordTopupLog` on success.
 
+### 🔌 Multi-protocol Endpoints
+
+Beyond the OpenAI-compatible surface, one-api-next adds native protocol entries that share the same user tokens, model permissions, routing and billing:
+
+- **OpenAI Responses** — `POST /v1/responses` passes through to OpenAI / custom / OpenAI-compatible channels whose upstream natively serves the Responses API. Plain JSON and SSE responses are both forwarded and billed by `input_tokens` / `output_tokens` / `input_tokens_details.cached_tokens`, reusing group discounts and plan logic. Background tasks and `previous_response_id` continuation are rejected explicitly; there is no downgrade into Chat Completions.
+- **Anthropic Messages** — `POST /v1/messages` (auth via `x-api-key` or `Authorization: Bearer`) converts requests into the existing chat pipeline and converts responses back, including tool calls and streaming SSE events. Unsupported content blocks return `400` instead of being silently dropped.
+- **Local token estimation** — `POST /v1/messages/count_tokens` returns an approximate `input_tokens` count based on request size; it selects no channel, calls no upstream and charges no fee.
+
+👉 Endpoints, constraints and verification scope: [docs/protocols.md](docs/protocols.md)
+
 ### 🌐 Decentralized Active-Active Cluster
 
 Each node runs independent MySQL + Redis. Application-layer events keep data in sync across nodes — no shared database required, naturally supporting low-latency access from any region.
@@ -233,23 +263,24 @@ Each node runs independent MySQL + Redis. Application-layer events keep data in 
 
 - **30+ model providers** — OpenAI / Anthropic / Gemini / DeepSeek / Qwen / Wenxin / iFlytek / Zhipu, all unified behind an OpenAI-compatible interface.
 - **Precise cost accounting** — token- or request-based billing, independent Prompt / Completion / Cached pricing, stacked group discounts, period usage tracking.
-- **Channel load balancing** — weighted random distribution, automatic failover, cool-down / disable policies, channel concurrency and RPM rate limits.
+- **Channel load balancing** — weighted random distribution, automatic failover, cool-down / disable policies, channel concurrency and RPM rate limits. The `channelrouter/` subsystem adds per-channel concurrency caps, RPM counters, sticky sessions and cooldown / fallback filters, wired into the relay distributor.
 - **Multi-level permissions** — Guest / User / Admin / Root, with upstream API authorization loophole fixed and granular admin action controls.
 - **Enterprise-grade security** — full-link HTTPS, token authentication, sub-net IP restrictions, real-time auditing logs.
 
 ---
 
-## 🔥 One Api Pro vs. one-api
+## 🔥 one-api-next vs. one-api
 
-| Dimension | one-api | one-api-pro |
+| Dimension | one-api | one-api-next |
 | --- | --- | --- |
-| Project name | one-api | one-api-pro |
+| Project name | one-api | one-api-next |
 | Adaptor architecture | Centralized constants: `channeltype/define.go` (56-line `iota`) + parallel arrays in `url.go` + 2-tier `switch` in `helper.go`; adding a provider requires edits across 4 framework files | Self-registration (`registry` + `register.go`); adding a provider only needs a new package + one `register` call, zero framework changes |
 | Permission granularity | Admin / user boundaries are blurry — anyone can change system settings through the API | Tiered permission system with the API authorization loophole fixed and granular admin controls |
 | Subscription mode | No plan / subscription system | Full plan & subscription + period rate limits + per-model controls |
 | Decentralized cluster | No independent cluster support; multi-host deployments share MySQL | Decentralized active-active cluster — each node runs its own MySQL + Redis, kept in sync through application-layer events with no shared database |
 | Directory layout | `relay/adaptor/` flattens 40 directories; base protocols and providers are mixed together; `relay/model/` collides with root `model/` | `adaptor/openai/`, `adaptor/anthropic/` as base protocols; `adaptor/provider/` unifies 37 providers; `relay/schema/` removes the naming collision |
-| Admin console | 3 React themes (`default` / `berry` / `air`), basic management features | Brand-new Vue 3 + Arco Design console with a visual dashboard |
+| Admin console | 3 React themes (`default` / `berry` / `air`), basic management features | Brand-new Vue 3 + Arco Design console with a visual dashboard, rebranded as one-api-next |
+| Protocol entrypoints | OpenAI-compatible endpoints only | + native OpenAI Responses passthrough (`/v1/responses`), Anthropic Messages conversion (`/v1/messages`) and local token estimation (`/v1/messages/count_tokens`) |
 | Maintenance status | Upstream project officially stopped in 2024 | Actively maintained, optimized for enterprise-grade scenarios |
 
 ---
@@ -275,7 +306,7 @@ Each node runs independent MySQL + Redis. Application-layer events keep data in 
 
 ## ⚙️ Configuration
 
-One Api Pro is ready to use out of the box.
+one-api-next is ready to use out of the box.
 
 You can further customize it through environment variables or command-line arguments, then log in as `root` and continue configuration inside the admin console.
 
@@ -283,7 +314,7 @@ You can further customize it through environment variables or command-line argum
 
 ### 🔧 Environment Variables
 
-> One Api Pro reads environment variables from a `.env` file. See `.env.example` for the full list — copy it to `.env` before use. You can also point to any path with `--env` (see below).
+> one-api-next reads environment variables from a `.env` file. See `.env.example` for the full list — copy it to `.env` before use. You can also point to any path with `--env` (see below).
 
 1. `REDIS_CONN_STRING` — enables Redis as a caching layer.
    - Example: `REDIS_CONN_STRING=redis://default:redispw@localhost:49153`
@@ -335,7 +366,7 @@ You can further customize it through environment variables or command-line argum
 19. `USER_CONTENT_REQUEST_PROXY` — proxy for user-uploaded content (e.g. images).
 20. `SQLITE_BUSY_TIMEOUT` — SQLite lock-wait timeout in milliseconds. Default `3000`.
 21. `GEMINI_SAFETY_SETTING` — Gemini safety setting. Default `BLOCK_NONE`.
-22. `GEMINI_VERSION` — Gemini API version used by One Api Pro. Default `v1`.
+22. `GEMINI_VERSION` — Gemini API version used by one-api-next. Default `v1`.
 23. `THEME` — admin theme. Default `default-pro` (Vue 3). Other options: `default` / `berry` / `air` (legacy React themes). See [web/README.md](web/default-pro/).
 24. `ENABLE_METRIC` — auto-disable channels with low success rate. Default `false`.
 25. `METRIC_QUEUE_SIZE` — sliding window size for success-rate statistics. Default `10`.
@@ -347,7 +378,7 @@ You can further customize it through environment variables or command-line argum
 
 #### 🌐 Decentralized Cluster Variables
 
-> When none of the following are set, One Api Pro runs in single-node mode with no side effects.
+> When none of the following are set, one-api-next runs in single-node mode with no side effects.
 
 1. `CLUSTER_ENABLED` — enable cluster mode. Default off.
    - Example: `CLUSTER_ENABLED=true`
@@ -378,22 +409,22 @@ You can further customize it through environment variables or command-line argum
    - Example: `--log-dir ./logs`
 3. `--env <env_file_path>` — configuration file path; supports relative and absolute paths. Auto-loads `./.env` when unset.
    - Example: `--env ./config.env`
-   - Example: `--env /etc/one-api-pro/production.env`
+   - Example: `--env /etc/one-api-next/production.env`
    - Multiple-instance example:
      ```bash
-     ./one-api-pro --env ./instances/instance1.env --port 3001 &
-     ./one-api-pro --env ./instances/instance2.env --port 3002 &
+     ./one-api-next --env ./instances/instance1.env --port 3001 &
+     ./one-api-next --env ./instances/instance2.env --port 3002 &
      ```
    - Precedence: CLI args > system env vars > `--env` file > defaults
 4. `--version` — print version and exit.
-   - Example: `./one-api-pro --version`
+   - Example: `./one-api-next --version`
    - Version source (highest priority first):
      1. The `VERSION` file in the current working directory or next to the executable (auto-detects the `v` prefix, e.g. `0.0.2` or `v0.0.2`);
      2. The version injected at build time via `-ldflags "-X .../common.Version=..."` (both `release.sh` and CI do this automatically);
      3. The hard-coded default in `common/constants.go`.
    - Therefore you only need to maintain the root `VERSION` file to keep `--version`, the startup log, the `/api/status` endpoint and the dashboard badge consistent.
 5. `--help` — print command-line help.
-   - Example: `./one-api-pro --help`
+   - Example: `./one-api-next --help`
 
 ---
 
@@ -404,6 +435,7 @@ The full API reference lives at [docs/API.md](docs/API.md), covering:
 - **Authentication** — Cookie Session / Access Token / API Key (Bearer Token)
 - **Admin endpoints** — full CRUD for model pricing, group discounts, channels, tokens, users, logs, redemption codes, plans, subscriptions, etc.
 - **OpenAI-compatible endpoints** — `/v1/models`, `/v1/chat/completions`, `/v1/embeddings`, image, audio, moderation, etc.
+- **Protocol entrypoints** — `/v1/responses` (OpenAI Responses passthrough) and `/v1/messages` / `/v1/messages/count_tokens` (Anthropic Messages + local token estimation) — see [docs/protocols.md](docs/protocols.md)
 - **Cluster management API** — node discovery, heartbeats, data sync endpoints for decentralized clusters
 
 👉 [View the full API documentation →](docs/API.md)
@@ -420,21 +452,21 @@ Choose one of the following:
 
 **Option 1: Download a prebuilt binary (recommended)**
 
-Download the bare executable for your platform (Linux / macOS / Windows) from [GitHub Releases](https://github.com/modelbus/one-api-pro/releases/latest) — no extraction needed, run it directly.
+Download the bare executable for your platform (Linux / macOS / Windows) from [GitHub Releases](https://github.com/perryles/one-api-next/releases/latest) — no extraction needed, run it directly.
 
 **Option 2: One-click packaging with release.sh**
 
 ```shell
-git clone https://github.com/modelbus/one-api-pro.git
-cd one-api-pro
+git clone https://github.com/perryles/one-api-next.git
+cd one-api-next
 ./release.sh            # multi-platform packaging, outputs to dist/
 ```
 
 **Option 3: Build from source**
 
 ```shell
-git clone https://github.com/modelbus/one-api-pro.git
-cd one-api-pro
+git clone https://github.com/perryles/one-api-next.git
+cd one-api-next
 
 # Build the Vue 3 admin console (per web/THEMES)
 cd web
@@ -442,14 +474,14 @@ sh build.sh
 
 # Build the backend (must run AFTER the frontend build, so the latest assets are embedded)
 cd ..
-go build -ldflags "-s -w" -o one-api-pro
+go build -ldflags "-s -w" -o one-api-next
 ```
 
 #### 2. Run
 
 ```shell
-chmod u+x one-api-pro
-./one-api-pro --port 3000 --log-dir ./logs
+chmod u+x one-api-next
+./one-api-next --port 3000 --log-dir ./logs
 ```
 
 #### 3. Access
@@ -470,7 +502,7 @@ See [Environment Variables](#-environment-variables) for the full set of options
 
 ### 🌐 Decentralized Cluster Deployment
 
-The cluster mode lets multiple nodes each run their own One Api Pro + MySQL, kept in sync through application-layer events. No shared database is required.
+The cluster mode lets multiple nodes each run their own one-api-next + MySQL, kept in sync through application-layer events. No shared database is required.
 
 > **Use cases:** global multi-region deployment, low-latency local access, HA / DR, multi-node load balancing.
 
@@ -485,7 +517,7 @@ The cluster mode lets multiple nodes each run their own One Api Pro + MySQL, kep
             │              │              │
      ┌──────┴──────┐ ┌────┴───────┐ ┌───┴────────┐
      │  Node A     │ │  Node B     │ │  Node C     │
-     │ (one-api-pro)   │ │ (one-api-pro)   │ │ (one-api-pro)   │
+     │ (one-api-next)   │ │ (one-api-next)   │ │ (one-api-next)   │
      │ + MySQL     │ │ + MySQL     │ │ + MySQL     │
      │ + Redis     │ │ + Redis     │ │ + Redis     │
      └──────┬──────┘ └─────┬──────┘ └────┬────────┘
@@ -580,13 +612,13 @@ curl -H "X-Cluster-Secret: your-secret" \
 
 Below is a complete `.env` for a 3-node cluster. Every node uses its own MySQL & Redis instances, with distinct ports and paths.
 
-**Node 1 — China (`/opt/one-api-pro/node1/.env`):**
+**Node 1 — China (`/opt/one-api-next/node1/.env`):**
 ```bash
 # ========================
 # Basics
 # ========================
 PORT=3000
-SYSTEM_NAME=One Api Pro Cluster
+SYSTEM_NAME=one-api-next Cluster
 
 # ========================
 # Database (independent MySQL)
@@ -623,10 +655,10 @@ CLUSTER_SYNC_LOGS=true
 CLUSTER_BATCH_SIZE=50
 ```
 
-**Node 2 — US (`/opt/one-api-pro/node2/.env`):**
+**Node 2 — US (`/opt/one-api-next/node2/.env`):**
 ```bash
 PORT=3001
-SYSTEM_NAME=One Api Pro Cluster
+SYSTEM_NAME=one-api-next Cluster
 
 SQL_DSN=root:password@tcp(127.0.0.1:3306)/oneapi_node2?charset=utf8mb4&parseTime=True&loc=Local
 
@@ -642,10 +674,10 @@ CLUSTER_SECRET=your-strong-shared-secret-key-change-me   # must match node 1
 CLUSTER_SEEDS=https://cn.example.com
 ```
 
-**Node 3 — Europe (`/opt/one-api-pro/node3/.env`):**
+**Node 3 — Europe (`/opt/one-api-next/node3/.env`):**
 ```bash
 PORT=3002
-SYSTEM_NAME=One Api Pro Cluster
+SYSTEM_NAME=one-api-next Cluster
 
 SQL_DSN=root:password@tcp(127.0.0.1:3306)/oneapi_node3?charset=utf8mb4&parseTime=True&loc=Local
 
@@ -679,13 +711,13 @@ Each node loads its own config via `--env`:
 
 ```bash
 # Node 1
-./one-api-pro --env /opt/one-api-pro/node1/.env --port 3000
+./one-api-next --env /opt/one-api-next/node1/.env --port 3000
 
 # Node 2
-./one-api-pro --env /opt/one-api-pro/node2/.env --port 3001
+./one-api-next --env /opt/one-api-next/node2/.env --port 3001
 
 # Node 3
-./one-api-pro --env /opt/one-api-pro/node3/.env --port 3002
+./one-api-next --env /opt/one-api-next/node3/.env --port 3002
 ```
 
 **6. Startup order**
@@ -828,7 +860,6 @@ Cluster data sync relies entirely on **GORM callbacks + HTTP active push**:
 | New node joins cluster | ❌ | DBA runs `mysqldump` to seed |
 | Long offline node recovers | ❌ | DBA runs `mysqldump` to repair |
 
-If a freshly deployed cluster shows a blank page, see [#97](https://github.com/modelbus/one-api-pro/issues/97).
 
 ---
 
@@ -850,12 +881,15 @@ If a freshly deployed cluster shows a blank page, see [#97](https://github.com/m
 - [x] **Online quota top-up** — users top up their account balance from the console's **My balance** card; reuses the same WeChat / Alipay payment channels. New `OrderTypeTopup=2` shares the `orders` table, order-number prefix `TP`, activation is idempotent; `ActivateTopupByOrder` calls `IncreaseUserQuota` and writes `RecordTopupLog`.
 - [x] **Top-up settings center** — new **Settings → Top-up** tab replaces the previous `plan.allow_topup` placeholder; configures the master switch, preset amounts, allow-custom flag, and the exchange rate (default 1:1); reuses existing payment settings and the `system_settings` table.
 - [x] **Unified order management (admin view)** — the admin order center supports list / search / detail / update / delete, with multi-dimensional filters by status, type, source, user and plan; admins can manually mark an order as **paid** (offline / bank activates immediately) or **refunded** (status flag only).
-- [x] **Channel diagnostics & intelligent routing (baseline)** — automatic cooldown (`CooldownFilter`), fallback degradation (`FallbackFilter`) and low-success-rate auto-disable (`monitor`) are live.
+- [x] **Channel diagnostics & intelligent routing (phase 1)** — automatic cooldown (`CooldownFilter`), fallback degradation (`FallbackFilter`) and low-success-rate auto-disable (`monitor`) are live.
 - [x] **Internationalization (i18n)** — full zh/en coverage for the admin console, landing page and legal pages; menus, page copy and Arco Design components switch in real time; the language choice is persisted and synced to `<html lang>`. Message packs are split per page module and auto deep-merged.
+- [x] **Multi-protocol relay endpoints** — native `POST /v1/responses` (OpenAI Responses passthrough, JSON + SSE, cached-token billing) and `POST /v1/messages` / `POST /v1/messages/count_tokens` (Anthropic Messages conversion incl. tool calls & streaming, plus local token estimation), all sharing the project's tokens, model permissions, routing and billing.
+- [x] **Channel routing & resilience subsystem** — the `channelrouter/` package provides per-channel concurrency caps, RPM counters, sticky sessions and cooldown / fallback filters, wired into `middleware/distributor.go` for every relay request.
+- [x] **Repository & module rebrand** — Go module renamed to `github.com/perryles/one-api-next`; release script, Docker and CI version-injection paths updated; console and landing page rebranded as one-api-next.
 
 ### 🔄 In Progress
 
-- [ ] **Channel diagnostics & intelligent routing (enhancement)** — on top of the live cooldown / fallback / low-success-rate auto-disable, complete the standalone diagnostics dashboard, per-node ping and manual-review workflow.
+- [ ] **Channel diagnostics & intelligent routing (phase 2)** — on top of the live cooldown / fallback / low-success-rate auto-disable, complete the standalone diagnostics dashboard, per-node ping and manual-review workflow.
 - [ ] Richer usage analytics reports and exports.
 - [ ] **Refund loop** — orders with `status=3` currently only flip the status without reversing quota; to be completed once the refund feature ships.
 
@@ -873,10 +907,10 @@ If a freshly deployed cluster shows a blank page, see [#97](https://github.com/m
 - [ ] Alerting & notification channels (DingTalk / Feishu / WeCom).
 - [ ] More model providers.
 
-> 💡 PRs and issues are welcome — see [issues](https://github.com/modelbus/one-api-pro/issues).
+> 💡 PRs and issues are welcome — see [issues](https://github.com/perryles/one-api-next/issues).
 
 ---
 
 ## 📄 License
 
-This project is released under the [MIT License](LICENSE).
+This project is released under the [MIT License](LICENSE), continuing the MIT license of [songquanpeng/one-api](https://github.com/songquanpeng/one-api). Upstream attribution and lineage records: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) · [docs/UPSTREAM.md](docs/UPSTREAM.md).

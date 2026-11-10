@@ -22,7 +22,7 @@
 //	SQL_DSN=... go run ./cmd/migrate_topup_presets          # 干跑，仅打印差异
 //	SQL_DSN=... go run ./cmd/migrate_topup_presets --apply  # 实际写回
 //
-// SQL_DSN 留空时回退到当前目录的 one-api-pro.db（SQLite）。
+// SQL_DSN 留空时回退到当前目录的 one-api-next.db（SQLite）。
 package main
 
 import (
@@ -63,7 +63,7 @@ func main() {
 	if dsn == "" {
 		path := os.Getenv("SQLITE_PATH")
 		if path == "" {
-			path = "one-api-pro.db"
+			path = "one-api-next.db"
 		}
 		fmt.Printf("未设置 SQL_DSN，回退到 SQLite 文件：%s\n", path)
 	}
@@ -134,7 +134,7 @@ func main() {
 // openDB 按主程序 model.chooseDB 的同一规则选择驱动：
 //   - `postgres://` 前缀 → PostgreSQL；
 //   - SQL_DSN 非空（且非 postgres）→ MySQL；
-//   - SQL_DSN 为空 → SQLite（路径默认 one-api-pro.db，可用 SQLITE_PATH 覆盖）。
+//   - SQL_DSN 为空 → SQLite（路径默认 one-api-next.db，可用 SQLITE_PATH 覆盖）。
 //
 // 与主程序保持一致可避免「服务连 MySQL、脚本却写 SQLite」这类误操作。
 // Pick the driver with the same rule as model.chooseDB so the script cannot write to a
@@ -148,7 +148,7 @@ func openDB(dsn string) (*gorm.DB, error) {
 	default:
 		path := os.Getenv("SQLITE_PATH")
 		if path == "" {
-			path = "one-api-pro.db"
+			path = "one-api-next.db"
 		}
 		return gorm.Open(sqlite.Open(path), &gorm.Config{})
 	}

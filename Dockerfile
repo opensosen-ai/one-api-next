@@ -25,7 +25,7 @@ ARG VERSION="dev"
 RUN CGO_ENABLED=0 GOOS=linux \
     go build -trimpath \
       -ldflags "-s -w -X 'github.com/perryles/one-api-next/common.Version=${VERSION}'" \
-      -o /out/one-api-pro
+      -o /out/one-api-next
 
 
 # ============ Stage 3: 运行时镜像 ============
@@ -34,7 +34,7 @@ RUN apk add --no-cache ca-certificates tzdata wget \
  && addgroup -S app && adduser -S app -G app
 
 WORKDIR /app
-COPY --from=go-builder /out/one-api-pro /app/one-api-pro
+COPY --from=go-builder /out/one-api-next /app/one-api-next
 COPY docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
 RUN chmod +x /usr/local/bin/docker-entrypoint.sh
 
@@ -48,7 +48,7 @@ WORKDIR /app/data
 
 ENV PORT=3000 \
     LOG_DIR=/app/data/logs \
-    SQLITE_PATH=/app/data/one-api-pro.db \
+    SQLITE_PATH=/app/data/one-api-next.db \
     CONFIG_DIR=/app/config \
     TZ=UTC
 
@@ -58,4 +58,4 @@ HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
   CMD wget -qO- "http://localhost:${PORT}/api/status" || exit 1
 
 ENTRYPOINT ["/usr/local/bin/docker-entrypoint.sh"]
-CMD ["one-api-pro"]
+CMD ["one-api-next"]

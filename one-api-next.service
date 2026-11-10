@@ -1,0 +1,18 @@
+# File path: /etc/systemd/system/one-api-next.service
+# sudo systemctl daemon-reload
+# sudo systemctl start one-api-next
+# sudo systemctl enable one-api-next
+# sudo systemctl status one-api-next
+[Unit]
+Description=One API Pro Service
+After=network.target
+
+[Service]
+User=ubuntu  # 注意修改用户名
+WorkingDirectory=/path/to/one-api-next  # 注意修改路径
+ExecStart=/path/to/one-api-next/one-api-next --port 3000 --log-dir /path/to/one-api-next/logs  # 注意修改路径和端口号
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

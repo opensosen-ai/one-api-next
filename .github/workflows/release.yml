@@ -47,11 +47,11 @@ jobs:
         run: |
           LDFLAGS="-s -w -X github.com/perryles/one-api-next/common.Version=${TAG}"
           mkdir -p dist
-          CGO_ENABLED=0 GOOS=linux   GOARCH=amd64 go build -ldflags "${LDFLAGS}" -o dist/one-api-pro-linux-amd64 .
-          CGO_ENABLED=0 GOOS=linux   GOARCH=arm64 go build -ldflags "${LDFLAGS}" -o dist/one-api-pro-linux-arm64 .
-          CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -ldflags "${LDFLAGS}" -o dist/one-api-pro-windows-amd64.exe .
-          CGO_ENABLED=0 GOOS=darwin  GOARCH=amd64 go build -ldflags "${LDFLAGS}" -o dist/one-api-pro-darwin-amd64 .
-          CGO_ENABLED=0 GOOS=darwin  GOARCH=arm64 go build -ldflags "${LDFLAGS}" -o dist/one-api-pro-darwin-arm64 .
+          CGO_ENABLED=0 GOOS=linux   GOARCH=amd64 go build -ldflags "${LDFLAGS}" -o dist/one-api-next-linux-amd64 .
+          CGO_ENABLED=0 GOOS=linux   GOARCH=arm64 go build -ldflags "${LDFLAGS}" -o dist/one-api-next-linux-arm64 .
+          CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -ldflags "${LDFLAGS}" -o dist/one-api-next-windows-amd64.exe .
+          CGO_ENABLED=0 GOOS=darwin  GOARCH=amd64 go build -ldflags "${LDFLAGS}" -o dist/one-api-next-darwin-amd64 .
+          CGO_ENABLED=0 GOOS=darwin  GOARCH=arm64 go build -ldflags "${LDFLAGS}" -o dist/one-api-next-darwin-arm64 .
 
       - name: Normalize tag (auto-prefix v)
         id: tag
@@ -91,8 +91,8 @@ jobs:
           name: ${{ steps.tag.outputs.normalized }}
           body_path: CHANGELOG/${{ steps.tag.outputs.normalized }}.md
           files: |
-            dist/one-api-pro-linux-amd64
-            dist/one-api-pro-linux-arm64
-            dist/one-api-pro-windows-amd64.exe
-            dist/one-api-pro-darwin-amd64
-            dist/one-api-pro-darwin-arm64
+            dist/one-api-next-linux-amd64
+            dist/one-api-next-linux-arm64
+            dist/one-api-next-windows-amd64.exe
+            dist/one-api-next-darwin-amd64
+            dist/one-api-next-darwin-arm64

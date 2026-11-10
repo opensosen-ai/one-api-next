@@ -8,11 +8,11 @@
 #   ./release.sh v0.1.0 --skip-frontend  # 跳过前端构建（复用已有 web/build）
 #
 # 输出（与 .github/workflows/release.yml 保持一致）:
-#   dist/one-api-pro-linux-amd64
-#   dist/one-api-pro-linux-arm64
-#   dist/one-api-pro-windows-amd64.exe
-#   dist/one-api-pro-darwin-amd64
-#   dist/one-api-pro-darwin-arm64
+#   dist/one-api-next-linux-amd64
+#   dist/one-api-next-linux-arm64
+#   dist/one-api-next-windows-amd64.exe
+#   dist/one-api-next-darwin-amd64
+#   dist/one-api-next-darwin-arm64
 
 set -euo pipefail
 
@@ -79,20 +79,20 @@ LDFLAGS="-s -w -X github.com/perryles/one-api-next/common.Version=${VERSION}"
 rm -rf dist
 mkdir -p dist
 
-echo "==> 构建 one-api-pro-linux-amd64 (linux/amd64)"
-CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -ldflags "$LDFLAGS" -o dist/one-api-pro-linux-amd64 .
+echo "==> 构建 one-api-next-linux-amd64 (linux/amd64)"
+CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -ldflags "$LDFLAGS" -o dist/one-api-next-linux-amd64 .
 
-echo "==> 构建 one-api-pro-linux-arm64 (linux/arm64)"
-CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go build -ldflags "$LDFLAGS" -o dist/one-api-pro-linux-arm64 .
+echo "==> 构建 one-api-next-linux-arm64 (linux/arm64)"
+CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go build -ldflags "$LDFLAGS" -o dist/one-api-next-linux-arm64 .
 
-echo "==> 构建 one-api-pro-windows-amd64.exe (windows/amd64)"
-CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -ldflags "$LDFLAGS" -o dist/one-api-pro-windows-amd64.exe .
+echo "==> 构建 one-api-next-windows-amd64.exe (windows/amd64)"
+CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -ldflags "$LDFLAGS" -o dist/one-api-next-windows-amd64.exe .
 
-echo "==> 构建 one-api-pro-darwin-amd64 (darwin/amd64)"
-CGO_ENABLED=0 GOOS=darwin GOARCH=amd64 go build -ldflags "$LDFLAGS" -o dist/one-api-pro-darwin-amd64 .
+echo "==> 构建 one-api-next-darwin-amd64 (darwin/amd64)"
+CGO_ENABLED=0 GOOS=darwin GOARCH=amd64 go build -ldflags "$LDFLAGS" -o dist/one-api-next-darwin-amd64 .
 
-echo "==> 构建 one-api-pro-darwin-arm64 (darwin/arm64)"
-CGO_ENABLED=0 GOOS=darwin GOARCH=arm64 go build -ldflags "$LDFLAGS" -o dist/one-api-pro-darwin-arm64 .
+echo "==> 构建 one-api-next-darwin-arm64 (darwin/arm64)"
+CGO_ENABLED=0 GOOS=darwin GOARCH=arm64 go build -ldflags "$LDFLAGS" -o dist/one-api-next-darwin-arm64 .
 
 # ---------- 输出 ----------
 echo ""

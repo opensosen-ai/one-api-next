@@ -1,6 +1,6 @@
 # 安全政策（Security Policy / 安全问题报告）
 
-本项目基于 [songquanpeng/one-api](https://github.com/songquanpeng/one-api) 向后迭代，当前采用 one-api-pro 技术底座；来源见 [血缘记录](docs/UPSTREAM.md)。
+本项目基于 [songquanpeng/one-api](https://github.com/songquanpeng/one-api) 向后迭代；来源见 [血缘记录](docs/UPSTREAM.md)。
 
 ## 支持范围
 
