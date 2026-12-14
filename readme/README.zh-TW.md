@@ -6,7 +6,7 @@
   <strong>OneAPI</strong> Pro · 基於 Go 語言打造的企業級 AI API Gateway
 </p>
 <p align="center">
-  本項目基於 <a href="https://github.com/songquanpeng/one-api">one-api</a> 深度重構開發，感謝原作者的開源貢獻。
+  本項目由 one-api-next 項目獨立開發與維護，採用 Go + Vue 3 打造企業級 AI API 閘道。
 </p>
 
 <p align="center">
@@ -165,7 +165,7 @@ dist/one-api-pro-darwin-arm64
 
 ## ✨ 功能亮點
 
-One Api Pro 是**企業級 AI API 閘道**，以 Go 語言 + Vue 3 全新打造，在保留原版 one-api 全部功能的基礎上，進行了架構級重構與企業級增強。
+One Api Pro 是**企業級 AI API 閘道**，以 Go 語言 + Vue 3 全新打造，具備架構級重構與企業級增強。
 
 ### 🖥️ 視覺化儀表板
 
@@ -293,7 +293,7 @@ One Api Pro 是**企業級 AI API 閘道**，以 Go 語言 + Vue 3 全新打造�
      + `SQL_CONN_MAX_LIFETIME`：連線的最大生命週期，預設為 `60`，單位為分鐘。
 4. `LOG_SQL_DSN`：設定後將為 `logs` 表使用獨立的資料庫，請使用 MySQL 或 PostgreSQL。
 5. `FRONTEND_BASE_URL`：設定後將把頁面請求重新導向到指定網址，僅限從伺服器設定。
-   + 範例：`FRONTEND_BASE_URL=https://openai.justsong.cn`
+   + 範例：`FRONTEND_BASE_URL=https://api.example.com`
 6. `MEMORY_CACHE_ENABLED`：啟用記憶體快取，會使使用者額度的更新存在一定延遲，可選值為 `true` 和 `false`，未設定則預設為 `false`。
    + 範例：`MEMORY_CACHE_ENABLED=true`
 7. `SYNC_FREQUENCY`：在啟用快取的情況下與資料庫同步設定的頻率，單位為秒，預設為 `600` 秒。
