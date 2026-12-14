@@ -1,14 +1,14 @@
 ---
 title: Showcase
-description: "Typical scenarios and examples built with One API Pro."
+description: "Typical scenarios and examples built with one-api-next."
 category: start
 order: 2
 ---
 
 # Showcase
 
-> Typical scenarios and examples built with One API Pro.
-> 社区使用 One API Pro 构建的典型场景与示例。
+> Typical scenarios and examples built with one-api-next.
+> 社区使用 one-api-next 构建的典型场景与示例。
 
 Below are common deployment scenarios from the community. See the `assets/` folder of the `/docs` repo for screenshots and demo images.
 
@@ -36,7 +36,7 @@ Below are common deployment scenarios from the community. See the `assets/` fold
 
 ## 3. SaaS Resale / SaaS 商业化分发
 
-**Scenario**: expose One API Pro as a paid product, enable WeChat / Alipay, mix Plan + top-up.
+**Scenario**: expose one-api-next as a paid product, enable WeChat / Alipay, mix Plan + top-up.
 
 **Setup**:
 
