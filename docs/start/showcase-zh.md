@@ -1,13 +1,13 @@
 ---
 title: 展示案例
-description: "社区使用 One API Pro 构建的典型场景与示例。"
+description: "社区使用 one-api-next 构建的典型场景与示例。"
 category: start
 order: 2
 ---
 
 # 展示案例
 
-> 社区使用 One API Pro 构建的典型场景与示例。
+> 社区使用 one-api-next 构建的典型场景与示例。
 
 下面是社区里较常见的落地方式。截图与镜像请见 `/docs` 仓库 `assets/` 目录。
 
@@ -33,7 +33,7 @@ order: 2
 
 ## 3. SaaS 商业化分发
 
-**场景 / Scenario**：把 One API Pro 当成对外的产品，开通微信 / 支付宝收款、做套餐 + 充值混合。
+**场景 / Scenario**：把 one-api-next 当成对外的产品，开通微信 / 支付宝收款、做套餐 + 充值混合。
 
 **做法 / Setup**：
 
