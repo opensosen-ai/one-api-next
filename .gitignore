@@ -24,6 +24,9 @@ website
 /web/*/node_modules
 dist
 one-api-pro
+one-api-next
+# Local runtime dir (binary, SQLite DB, logs, local .env) — not tracked
+run/
 .release-body.md
 # VitePress docs site: project is tracked, deps and build output are not.
 docs/doc-site/node_modules/
