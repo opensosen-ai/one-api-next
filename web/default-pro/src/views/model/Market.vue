@@ -69,16 +69,17 @@ const models = ref([])
 
 const columns = computed(() => [
   { title: t('modelMarketPage.colModel'), dataIndex: 'model_name' },
-  { title: t('modelMarketPage.colInputPrice'), slotName: 'inputPrice', width: 130 },
-  { title: t('modelMarketPage.colOutputPrice'), slotName: 'outputPrice', width: 130 },
-  { title: t('modelMarketPage.colCachedPrice'), slotName: 'cachedPrice', width: 130 },
-  { title: t('modelMarketPage.colRequestPrice'), slotName: 'price', width: 130 },
+  { title: t('modelMarketPage.colInputPrice'), slotName: 'inputPrice', width: 150 },
+  { title: t('modelMarketPage.colOutputPrice'), slotName: 'outputPrice', width: 150 },
+  { title: t('modelMarketPage.colCachedPrice'), slotName: 'cachedPrice', width: 150 },
+  { title: t('modelMarketPage.colRequestPrice'), slotName: 'price', width: 150 },
   { title: t('modelMarketPage.colBilling'), slotName: 'billing', width: 110 },
 ])
-const scroll = { x: 900 }
+const scroll = { x: 980 }
 
 // 价格单位为「每 1M tokens 人民币元」；按次计费为「每次人民币元」。
-const fmt = (v) => (typeof v === 'number' ? `¥${v}` : '—')
+// 货币符号使用全角 ￥（U+FFE5）。
+const fmt = (v) => (typeof v === 'number' ? `￥${v}` : '—')
 
 const filteredModels = computed(() => {
   const k = keyword.value.trim().toLowerCase()
