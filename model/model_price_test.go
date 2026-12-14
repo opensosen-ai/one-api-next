@@ -223,22 +223,12 @@ func TestGetGroupNames(t *testing.T) {
 	})
 }
 
-func TestDefaultModelPrices(t *testing.T) {
-	Convey("Default model prices", t, func() {
-		So(len(defaultModelPrices), ShouldBeGreaterThan, 0)
-
-		names := make(map[string]bool)
-		for _, p := range defaultModelPrices {
-			Convey(p.ModelName+" should have valid billing type", func() {
-				So(p.BillingType, ShouldBeIn, BillingTypeToken, BillingTypePerRequest)
-			})
-			Convey(p.ModelName+" should have unique name", func() {
-				So(names[p.ModelName], ShouldBeFalse)
-				names[p.ModelName] = true
-			})
-		}
-	})
-
+// TestDefaultGroupPrices 校验内置分组折扣配置有效。
+// 模型定价不再预置（defaultModelPrices 已移除），故此处仅覆盖分组。
+//
+// 版本: v0.0.25
+// 日期: 2026-12-14
+func TestDefaultGroupPrices(t *testing.T) {
 	Convey("Default group prices", t, func() {
 		So(len(defaultGroupPrices), ShouldBeGreaterThan, 0)
 
