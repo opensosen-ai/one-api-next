@@ -1,20 +1,12 @@
 <p align="center">
-  <img src="../docs/logo.png" width="150" height="150" alt="one-api-pro logo">
+  <img src="../docs/logo.png" width="150" height="150" alt="one-api-next logo">
 </p>
 
 <p align="center">
-  <strong>OneAPI</strong> Pro · Корпоративный AI API Gateway на Go
+  <strong>one-api-next</strong> · Корпоративный AI API Gateway на Go
 </p>
 <p align="center">
   Корпоративный AI API Gateway, независимо разрабатываемый и поддерживаемый проектом one-api-next (Go + Vue 3).
-</p>
-
-<p align="center">
-  👉 <strong>Посмотреть онлайн-демо</strong>: <a href="http://demo.one-api.pro">http://demo.one-api.pro</a>
-  &nbsp;·&nbsp;
-  👉 <strong>Демо-аккаунт</strong>: <code>root</code> / <code>123456</code>
-  &nbsp;·&nbsp;
-  👉 <strong>Документация по разработке и использованию</strong>: <a href="http://doc.one-api.pro/">http://doc.one-api.pro/</a>
 </p>
 
 <p align="center">
@@ -71,11 +63,11 @@
 
 ### 1. Получить исполняемый файл
 
-Скачайте предварительно собранную версию со страницы [GitHub Releases](https://github.com/modelbus/one-api-pro/releases/latest) или соберите из исходного кода:
+Скачайте предварительно собранную версию со страницы [GitHub Releases](https://github.com/opensosen-ai/one-api-next/releases/latest) или соберите из исходного кода:
 
 ```bash
-git clone https://github.com/modelbus/one-api-pro.git
-cd one-api-pro
+git clone https://github.com/opensosen-ai/one-api-next.git
+cd one-api-next
 ```
 
 ### 2. (Сборка из исходников) Собрать фронтенд Vue 3
@@ -91,7 +83,7 @@ cd ..
 > Бэкенд должен компилироваться **после** сборки фронтенда, чтобы встроить самые свежие ресурсы фронтенда.
 
 ```bash
-go build -ldflags "-s -w" -o one-api-pro
+go build -ldflags "-s -w" -o one-api-next
 ```
 
 ### 4. (Опционально) Однокнопочная сборка для нескольких платформ
@@ -109,11 +101,11 @@ go build -ldflags "-s -w" -o one-api-pro
 Результат сборки — **статически слинкованный «голый» исполняемый файл** (без распаковки, запускается напрямую), который выводится в каталог `dist/`:
 
 ```
-dist/one-api-pro-linux-amd64
-dist/one-api-pro-linux-arm64
-dist/one-api-pro-windows-amd64.exe
-dist/one-api-pro-darwin-amd64
-dist/one-api-pro-darwin-arm64
+dist/one-api-next-linux-amd64
+dist/one-api-next-linux-arm64
+dist/one-api-next-windows-amd64.exe
+dist/one-api-next-darwin-amd64
+dist/one-api-next-darwin-arm64
 ```
 
 > Файлы `linux-*` — статически слинкованные, подходят для CentOS и Ubuntu. GitHub Releases автоматически собираются и публикуются файлом `.github/workflows/release.yml` при пуше тега `v*`, логика вывода идентична локальному `release.sh`.
@@ -121,7 +113,7 @@ dist/one-api-pro-darwin-arm64
 ### 5. Запуск
 
 ```bash
-./one-api-pro --port 3000 --log-dir ./logs
+./one-api-next --port 3000 --log-dir ./logs
 ```
 
 Откройте `http://localhost:3000` и войдите с начальной учётной записью `root / 123456`.
@@ -165,7 +157,7 @@ dist/one-api-pro-darwin-arm64
 
 ## ✨ Ключевые возможности
 
-One Api Pro — это **корпоративный AI API Gateway**, созданный на Go + Vue 3. Он получил архитектурную переработку и корпоративные улучшения.
+one-api-next — это **корпоративный AI API Gateway**, созданный на Go + Vue 3. Он получил архитектурную переработку и корпоративные улучшения.
 
 ### 🖥️ Визуальная панель управления
 
@@ -226,9 +218,9 @@ One Api Pro — это **корпоративный AI API Gateway**, созда
 
 ## 🔥 Сравнение с one-api
 
-| Критерий сравнения | one-api | one-api-pro |
+| Критерий сравнения | one-api | one-api-next |
 | --- | --- | --- |
-| Название проекта | one-api | one-api-pro |
+| Название проекта | one-api | one-api-next |
 | Архитектура Adaptor | Централизованное управление константами (channeltype/define.go 56 строк iota + параллельные массивы в url.go + двухуровневый switch в helper.go); добавление нового провайдера требует правки 4 файлов фреймворка | Механизм саморегистрации (registry + register.go); для добавления провайдера достаточно создать пакет + зарегистрировать его, правки кода фреймворка не требуются |
 | Детализация прав | Размытые границы прав администратора и обычного пользователя, любой может менять настройки через API | Уровневая система прав, исправлена уязвимость прав доступа к API, детализированное управление правами администратора |
 | Модель подписки | Нет системы тарифов / подписок | Полная система тарифов и подписок + периодические лимиты частоты + управление по моделям |
@@ -268,7 +260,7 @@ One Api Pro — это **корпоративный AI API Gateway**, созда
 
 ### 🔧 Переменные окружения
 
-> One Api Pro поддерживает чтение переменных окружения из файла `.env`. Смотрите файл `.env.example`; при использовании переименуйте его в `.env`. Также можно указать путь к файлу конфигурации через параметр `--env` (поддерживаются относительные пути), подробнее в разделе об аргументах командной строки.
+> one-api-next поддерживает чтение переменных окружения из файла `.env`. Смотрите файл `.env.example`; при использовании переименуйте его в `.env`. Также можно указать путь к файлу конфигурации через параметр `--env` (поддерживаются относительные пути), подробнее в разделе об аргументах командной строки.
 
 1. `REDIS_CONN_STRING` — если задано, Redis используется как кэш.
    + Пример: `REDIS_CONN_STRING=redis://default:redispw@localhost:49153`
@@ -323,7 +315,7 @@ One Api Pro — это **корпоративный AI API Gateway**, созда
 19. `USER_CONTENT_REQUEST_PROXY` — если задано, для обращения к пользовательскому контенту (например, изображениям) используется этот прокси.
 20. `SQLITE_BUSY_TIMEOUT` — таймаут ожидания блокировки SQLite, в миллисекундах, по умолчанию `3000`.
 21. `GEMINI_SAFETY_SETTING` — настройки безопасности Gemini, по умолчанию `BLOCK_NONE`.
-22. `GEMINI_VERSION` — версия Gemini, используемая One Api Pro, по умолчанию `v1`.
+22. `GEMINI_VERSION` — версия Gemini, используемая one-api-next, по умолчанию `v1`.
 23. `THEME` — тема системы, по умолчанию `default-pro` (админ-панель Vue 3); также можно переключить на `default` / `berry` / `air` (старые темы React). Допустимые значения указаны [здесь](../web/README.md).
 24. `ENABLE_METRIC` — отключать ли каналы по проценту успешных запросов, по умолчанию выключено. Допустимые значения `true` и `false`.
 25. `METRIC_QUEUE_SIZE` — размер очереди статистики процента успешных запросов, по умолчанию `10`.
@@ -366,22 +358,22 @@ One Api Pro — это **корпоративный AI API Gateway**, созда
    + Пример: `--log-dir ./logs`
 3. `--env <env_file_path>` — задаёт путь к файлу конфигурации; поддерживаются относительные и абсолютные пути. Если не задан, автоматически загружается файл `.env` из текущего каталога.
    + Пример: `--env ./config.env`
-   + Пример: `--env /etc/one-api-pro/production.env`
+   + Пример: `--env /etc/one-api-next/production.env`
    + Пример развертывания нескольких экземпляров:
      ```bash
-     ./one-api-pro --env ./instances/instance1.env --port 3001 &
-     ./one-api-pro --env ./instances/instance2.env --port 3002 &
+     ./one-api-next --env ./instances/instance1.env --port 3001 &
+     ./one-api-next --env ./instances/instance2.env --port 3002 &
      ```
    + Приоритет конфигурации: аргументы командной строки > переменные окружения системы > файл конфигурации, заданный через `--env` > значения по умолчанию
 4. `--version` — печатает номер версии системы и завершает работу.
-   + Пример: `./one-api-pro --version`
+   + Пример: `./one-api-next --version`
    + Источник номера версии (приоритет от высокого к низкому):
      1. Файл `VERSION` в текущем рабочем каталоге или в одном каталоге с исполняемым файлом (автоматически совместимо с наличием или отсутствием префикса `v`, например `0.0.2` или `v0.0.2`);
      2. Номер версии, внедрённый при сборке через `-ldflags "-X .../common.Version=..."` (`release.sh` и CI внедряют его автоматически);
      3. Значение по умолчанию в исходном коде `common/constants.go`.
    + Поэтому достаточно поддерживать файл `VERSION` в корне — тогда `--version`, лог запуска, интерфейс `/api/status` и версия на панели управления фронтенда останутся согласованными.
 5. `--help` — показывает справку по использованию и описание параметров.
-   + Пример: `./one-api-pro --help`
+   + Пример: `./one-api-next --help`
 
 ---
 
@@ -408,21 +400,21 @@ One Api Pro — это **корпоративный AI API Gateway**, созда
 
 **Способ первый: скачать предварительно собранную версию (рекомендуется)**
 
-Скачайте «голый» исполняемый файл для нужной платформы (Linux / macOS / Windows) со страницы [GitHub Releases](https://github.com/modelbus/one-api-pro/releases/latest) — распаковка не требуется, запускается напрямую.
+Скачайте «голый» исполняемый файл для нужной платформы (Linux / macOS / Windows) со страницы [GitHub Releases](https://github.com/opensosen-ai/one-api-next/releases/latest) — распаковка не требуется, запускается напрямую.
 
 **Способ второй: однокнопочная сборка с помощью release.sh**
 
 ```shell
-git clone https://github.com/modelbus/one-api-pro.git
-cd one-api-pro
+git clone https://github.com/opensosen-ai/one-api-next.git
+cd one-api-next
 ./release.sh            # сборка для нескольких платформ, результат в каталоге dist/
 ```
 
 **Способ третий: сборка из исходного кода**
 
 ```shell
-git clone https://github.com/modelbus/one-api-pro.git
-cd one-api-pro
+git clone https://github.com/opensosen-ai/one-api-next.git
+cd one-api-next
 
 # Собрать фронтенд (админ-панель Vue 3, темы собираются по web/THEMES)
 cd web
@@ -430,14 +422,14 @@ sh build.sh
 
 # Собрать бэкенд (обратите внимание: выполнять ПОСЛЕ сборки фронтенда, чтобы встроить свежие ресурсы)
 cd ..
-go build -ldflags "-s -w" -o one-api-pro
+go build -ldflags "-s -w" -o one-api-next
 ```
 
 #### 2. Запуск
 
 ```shell
-chmod u+x one-api-pro
-./one-api-pro --port 3000 --log-dir ./logs
+chmod u+x one-api-next
+./one-api-next --port 3000 --log-dir ./logs
 ```
 
 #### 3. Доступ
@@ -457,7 +449,7 @@ chmod u+x one-api-pro
 
 ### 🌐 Кластерное развертывание (децентрализованная схема)
 
-Кластерный режим позволяет нескольким узлам развернуть собственные независимые One Api Pro + MySQL, с синхронизацией данных через события уровня приложения, без общей базы данных.
+Кластерный режим позволяет нескольким узлам развернуть собственные независимые one-api-next + MySQL, с синхронизацией данных через события уровня приложения, без общей базы данных.
 
 > **Подходящие сценарии**: глобальное развертывание в нескольких регионах, низкая задержка при обращении поблизости, высокая доступность и восстановление после сбоев, балансировка нагрузки между несколькими узлами.
 
@@ -472,7 +464,7 @@ chmod u+x one-api-pro
             │              │              │
      ┌──────┴──────┐ ┌────┴───────┐ ┌───┴────────┐
      │  Node A     │ │  Node B     │ │  Node C     │
-     │ (one-api-pro)   │ │ (one-api-pro)   │ │ (one-api-pro)   │
+     │ (one-api-next)   │ │ (one-api-next)   │ │ (one-api-next)   │
      │ + MySQL     │ │ + MySQL     │ │ + MySQL     │
      │ + Redis     │ │ + Redis     │ │ + Redis     │
      └──────┬──────┘ └─────┬──────┘ └────┬────────┘
@@ -567,13 +559,13 @@ curl -H "X-Cluster-Secret: your-secret" \
 
 Ниже приведён полный пример конфигурации `.env` для кластера из 3 узлов. Каждый узел использует независимые экземпляры MySQL и Redis, порты и пути различаются.
 
-**Узел 1 — узел в Китае (`/opt/one-api-pro/node1/.env`):**
+**Узел 1 — узел в Китае (`/opt/one-api-next/node1/.env`):**
 ```bash
 # ========================
 # 基础配置
 # ========================
 PORT=3000
-SYSTEM_NAME=One Api Pro Cluster
+SYSTEM_NAME=one-api-next Cluster
 
 # ========================
 # 数据库（独立 MySQL 实例）
@@ -610,11 +602,11 @@ CLUSTER_SYNC_LOGS=true
 CLUSTER_BATCH_SIZE=50
 ```
 
-**Узел 2 — узел в США (`/opt/one-api-pro/node2/.env`):**
+**Узел 2 — узел в США (`/opt/one-api-next/node2/.env`):**
 ```bash
 # 基础配置
 PORT=3001
-SYSTEM_NAME=One Api Pro Cluster
+SYSTEM_NAME=one-api-next Cluster
 
 # 数据库（独立 MySQL 实例，端口或机器与节点 1 不同）
 SQL_DSN=root:password@tcp(127.0.0.1:3306)/oneapi_node2?charset=utf8mb4&parseTime=True&loc=Local
@@ -633,11 +625,11 @@ CLUSTER_SECRET=your-strong-shared-secret-key-change-me   # 必须与节点 1 完
 CLUSTER_SEEDS=https://cn.example.com
 ```
 
-**Узел 3 — узел в Европе (`/opt/one-api-pro/node3/.env`):**
+**Узел 3 — узел в Европе (`/opt/one-api-next/node3/.env`):**
 ```bash
 # 基础配置
 PORT=3002
-SYSTEM_NAME=One Api Pro Cluster
+SYSTEM_NAME=one-api-next Cluster
 
 # 数据库
 SQL_DSN=root:password@tcp(127.0.0.1:3306)/oneapi_node3?charset=utf8mb4&parseTime=True&loc=Local
@@ -675,13 +667,13 @@ CLUSTER_SEEDS=https://cn.example.com
 
 ```bash
 # 节点 1
-./one-api-pro --env /opt/one-api-pro/node1/.env --port 3000
+./one-api-next --env /opt/one-api-next/node1/.env --port 3000
 
 # 节点 2
-./one-api-pro --env /opt/one-api-pro/node2/.env --port 3001
+./one-api-next --env /opt/one-api-next/node2/.env --port 3001
 
 # 节点 3
-./one-api-pro --env /opt/one-api-pro/node3/.env --port 3002
+./one-api-next --env /opt/one-api-next/node3/.env --port 3002
 ```
 
 **6. Порядок запуска**
@@ -827,7 +819,7 @@ curl -H "Authorization: Bearer YOUR_ADMIN_TOKEN" \
 | Новый узел входит в кластер | ❌ | DBA вручную через `mysqldump` выполняет инициализацию |
 | Узел восстанавливается после длительного офлайна | ❌ | DBA вручную через `mysqldump` восполняет данные |
 
-Если после развертывания при обращении появляется пустая страница, см. [#97](https://github.com/modelbus/one-api-pro/issues/97).
+Если после развертывания при обращении появляется пустая страница, см. [#97](https://github.com/opensosen-ai/one-api-next/issues/97).
 
 ---
 
@@ -872,7 +864,7 @@ curl -H "Authorization: Bearer YOUR_ADMIN_TOKEN" \
 - [ ] Расширение каналов оповещений и уведомлений (DingTalk / Feishu / WeCom и др.)
 - [ ] Постоянное подключение новых модельных платформ
 
-> 💡 Приветствуются PR и Issue для совместного развития, подробнее см. [Issues](https://github.com/modelbus/one-api-pro/issues).
+> 💡 Приветствуются PR и Issue для совместного развития, подробнее см. [Issues](https://github.com/opensosen-ai/one-api-next/issues).
 
 ---
 
