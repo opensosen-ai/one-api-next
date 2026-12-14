@@ -2,7 +2,7 @@
 
 # 参与贡献（Contributing to One API Next）
 
-感谢你愿意为 One API Next 出力！本项目基于 [songquanpeng/one-api](https://github.com/songquanpeng/one-api) 向后迭代（血缘见 [docs/UPSTREAM.md](./docs/UPSTREAM.md)），**所有与上游兼容的通用改进，我们鼓励同时回赠上游**；本项目优先接纳上游已无力跟进的部分（价格表、新模型、依赖与安全）。
+感谢你愿意为 One API Next 出力！本项目是一个企业级 AI API 网关，**所有通用改进都欢迎回馈本项目**；本项目优先接纳上游已无力跟进的部分（价格表、新模型、依赖与安全）。
 
 ## 0. 快速导航
 
@@ -69,6 +69,6 @@ npm run build                                    # 产物输出到 ../build/defa
 
 ## 6. 行为准则
 
-- Issue / PR 使用简体中文或英文；保持对上游原作者与其他贡献者的尊重与致谢。
+- Issue / PR 使用简体中文或英文；保持对其他贡献者的尊重与致谢。
 - 涉及上游基线代码的修复，注明 `upstream-relevant`，维护者会协助回赠上游。
 - 禁止在仓库内提交任何真实账号、密钥、内部数据。
