@@ -25,7 +25,6 @@ var dataURLPattern = regexp.MustCompile(`data:image/([^;]+);base64,(.*)`)
 // validateImageUrl 解析 URL 并拒绝解析到私有/保留 IP 段的目标，
 // 用于阻断 vision API 中通过 image_url 进行的 SSRF 攻击。
 // 仅放行 http/https；解析失败或命中 IsPrivateIP 一律视为不安全。
-// 参考: https://github.com/songquanpeng/one-api/issues/2387
 // 版本: v0.0.18
 // 日期: 2026-09-12
 func validateImageUrl(rawURL string) bool {
