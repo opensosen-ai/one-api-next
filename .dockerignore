@@ -9,9 +9,9 @@ logs
 *.db-wal
 .env
 .env.*
-one-api-pro
-one-api-pro.db
-one-api-pro.service
+one-api-next
+one-api-next.db
+one-api-next.service
 CHANGELOG
 readme
 docs
