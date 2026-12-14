@@ -1,20 +1,12 @@
 <p align="center">
-  <img src="../docs/logo.png" width="150" height="150" alt="one-api-pro logo">
+  <img src="../docs/logo.png" width="150" height="150" alt="one-api-next logo">
 </p>
 
 <p align="center">
-  <strong>OneAPI</strong> Pro · بوابة API للذكاء الاصطناعي بمستوى المؤسسات، مبنية بلغة Go
+  <strong>one-api-next</strong> · بوابة API للذكاء الاصطناعي بمستوى المؤسسات، مبنية بلغة Go
 </p>
 <p align="center">
   بوابة AI API بمستوى المؤسسات، يطوّرها ويصونها مشروع one-api-next بشكل مستقل (Go + Vue 3).
-</p>
-
-<p align="center">
-  👉 <strong>تجربة النسخة التجريبية مباشرة</strong>: <a href="http://demo.one-api.pro">http://demo.one-api.pro</a>
-  &nbsp;·&nbsp;
-  👉 <strong>حساب العرض التوضيحي</strong>: <code>root</code> / <code>123456</code>
-  &nbsp;·&nbsp;
-  👉 <strong>وثائق التطوير والاستخدام</strong>: <a href="http://doc.one-api.pro/">http://doc.one-api.pro/</a>
 </p>
 
 <p align="center">
@@ -52,7 +44,7 @@
   - [واجهة Go الخلفية](#واجهة-go-الخلفية)
   - [واجهة Vue 3 الأمامية](#واجهة-vue-3-الأمامية)
 - [✨ أبرز المزايا](#-أبرز-المزايا)
-- [🔥 مقارنة One Api Pro مع one-api](#-مقارنة-one-api-pro-مع-one-api)
+- [🔥 مقارنة one-api-next مع one-api](#-مقارنة-one-api-next-مع-one-api)
 - [📸 لقطات الشاشة](#-لقطات-الشاشة)
 - [⚙️ الإعدادات](#%EF%B8%8F-الإعدادات)
   - [🔧 متغيرات البيئة](#-متغيرات-البيئة)
@@ -71,11 +63,11 @@
 
 ### 1. الحصول على الملف التنفيذي
 
-قم بتنزيل النسخة المترجمة مسبقًا من صفحة [GitHub Releases](https://github.com/modelbus/one-api-pro/releases/latest)، أو قم بالبناء من المصدر:
+قم بتنزيل النسخة المترجمة مسبقًا من صفحة [GitHub Releases](https://github.com/opensosen-ai/one-api-next/releases/latest)، أو قم بالبناء من المصدر:
 
 ```bash
-git clone https://github.com/modelbus/one-api-pro.git
-cd one-api-pro
+git clone https://github.com/opensosen-ai/one-api-next.git
+cd one-api-next
 ```
 
 ### 2. (البناء من المصدر) بناء واجهة Vue 3 الأمامية
@@ -91,7 +83,7 @@ cd ..
 > يجب بناء الواجهة الخلفية بعد اكتمال بناء الواجهة الأمامية، لتضمين أحدث ناتج للواجهة الأمامية.
 
 ```bash
-go build -ldflags "-s -w" -o one-api-pro
+go build -ldflags "-s -w" -o one-api-next
 ```
 
 ### 4. (اختياري) التغليف متعدد المنصات بضغطة واحدة
@@ -109,11 +101,11 @@ go build -ldflags "-s -w" -o one-api-pro
 نواتج التغليف عبارة عن **ملفات تنفيذية مجردة مترابطة بشكل ثابت** (لا حاجة لفك الضغط، تُشغّل مباشرة)، وتُكتب إلى دليل `dist/`:
 
 ```
-dist/one-api-pro-linux-amd64
-dist/one-api-pro-linux-arm64
-dist/one-api-pro-windows-amd64.exe
-dist/one-api-pro-darwin-amd64
-dist/one-api-pro-darwin-arm64
+dist/one-api-next-linux-amd64
+dist/one-api-next-linux-arm64
+dist/one-api-next-windows-amd64.exe
+dist/one-api-next-darwin-amd64
+dist/one-api-next-darwin-arm64
 ```
 
 > نسخ `linux-*` مترابطة بشكل ثابت وتعمل على CentOS / Ubuntu. نبني GitHub Releases تلقائيًا عبر `.github/workflows/release.yml` عند دفع وسْم `v*`، بما يتوافق مع ناتج `release.sh` المحلي.
@@ -121,7 +113,7 @@ dist/one-api-pro-darwin-arm64
 ### 5. التشغيل
 
 ```bash
-./one-api-pro --port 3000 --log-dir ./logs
+./one-api-next --port 3000 --log-dir ./logs
 ```
 
 زُر `http://localhost:3000` وسجّل الدخول بالحساب الافتراضي `root / 123456`.
@@ -165,7 +157,7 @@ dist/one-api-pro-darwin-arm64
 
 ## ✨ أبرز المزايا
 
-يُعدّ One Api Pro **بوابة AI API بمستوى المؤسسات**، مبنيًا من جديد بلغة Go + Vue 3، مع إعادة البناء على مستوى المعمارية والتحسينات بمستوى المؤسسات.
+يُعدّ one-api-next **بوابة AI API بمستوى المؤسسات**، مبنيًا من جديد بلغة Go + Vue 3، مع إعادة البناء على مستوى المعمارية والتحسينات بمستوى المؤسسات.
 
 ### 🖥️ لوحة التحكم المرئية
 
@@ -224,11 +216,11 @@ dist/one-api-pro-darwin-arm64
 
 ---
 
-## 🔥 مقارنة One Api Pro مع one-api
+## 🔥 مقارنة one-api-next مع one-api
 
-| بُعد المقارنة | one-api | one-api-pro |
+| بُعد المقارنة | one-api | one-api-next |
 | --- | --- | --- |
-| اسم المشروع | one-api | one-api-pro |
+| اسم المشروع | one-api | one-api-next |
 | معمارية Adaptor | إدارة مركزية للثوابت (56 سطرًا من `iota` في channeltype/define.go + مصفوفات متوازية في url.go + switch مزدوج الطبقات في helper.go)، وإضافة موفّر جديدة تتطلب تعديل 4 ملفات إطار | آلية تسجيل ذاتي (registry + register.go)، وإضافة موفّر يتطلب فقط إنشاء حزمة + تسجيل، مع صفر تعديلات على كود الإطار |
 | دقة الصلاحيات | حدود غير واضحة بين المشرف والمستخدم العادي، ويمكن لأي شخص تعديل الإعدادات عبر API | نظام صلاحيات هرمي، يصلح ثغرة أذونات API، مع تفصيل أدوات تحكم المشرف |
 | نمط الاشتراك | لا يوجد نظام باقة / اشتراك | باقة واشتراك كاملان + تقييد تردد دوري + تحكم حسب النموذج |
@@ -268,7 +260,7 @@ dist/one-api-pro-darwin-arm64
 
 ### 🔧 متغيرات البيئة
 
-> يدعم One Api Pro قراءة متغيرات البيئة من ملف `.env`، راجع ملف `.env.example`، وعند الاستخدام أعد تسميته إلى `.env`. ويمكنك أيضًا تحديد مسار ملف الإعداد عبر وسيط `--env` (يدعم المسارات النسبية)، راجع قسم وسائط سطر الأوامر.
+> يدعم one-api-next قراءة متغيرات البيئة من ملف `.env`، راجع ملف `.env.example`، وعند الاستخدام أعد تسميته إلى `.env`. ويمكنك أيضًا تحديد مسار ملف الإعداد عبر وسيط `--env` (يدعم المسارات النسبية)، راجع قسم وسائط سطر الأوامر.
 
 1. `REDIS_CONN_STRING`: عند تعيينه يُستخدم Redis كطبقة تخزين مؤقت.
    + مثال: `REDIS_CONN_STRING=redis://default:redispw@localhost:49153`
@@ -323,7 +315,7 @@ dist/one-api-pro-darwin-arm64
 19. `USER_CONTENT_REQUEST_PROXY`: عند تعيينه يُستخدم هذا الوكيل لطلب المحتوى الذي يرفعه المستخدم، مثل الصور.
 20. `SQLITE_BUSY_TIMEOUT`: مهلة انتظار قفل SQLite؛ الوحدة بالمللي ثانية، الافتراضي `3000`.
 21. `GEMINI_SAFETY_SETTING`: إعداد الأمان في Gemini، الافتراضي `BLOCK_NONE`.
-22. `GEMINI_VERSION`: إصدار Gemini الذي يستخدمه One Api Pro، الافتراضي `v1`.
+22. `GEMINI_VERSION`: إصدار Gemini الذي يستخدمه one-api-next، الافتراضي `v1`.
 23. `THEME`: إعداد تنسيق النظام، الافتراضي `default-pro` (لوحة إدارة Vue 3)، ويمكن أيضًا التبديل إلى `default` / `berry` / `air` (تنسيقات React القديمة)؛ راجع القيم الممكنة في [هذا الملف](../web/README.md).
 24. `ENABLE_METRIC`: تعطيل القناة بناءً على معدل نجاح الطلبات؛ غير مفعّل افتراضيًا، والقيم الممكنة `true` و `false`.
 25. `METRIC_QUEUE_SIZE`: حجم قائمة انتظار إحصاءات معدل نجاح الطلبات، الافتراضي `10`.
@@ -366,22 +358,22 @@ dist/one-api-pro-darwin-arm64
    + مثال: `--log-dir ./logs`
 3. `--env <env_file_path>`: تحديد مسار ملف الإعداد، ويدعم المسارات النسبية والمطلقة. عند عدم التحديد، يُحمّل تلقائيًا ملف `.env` في الدليل الحالي.
    + مثال: `--env ./config.env`
-   + مثال: `--env /etc/one-api-pro/production.env`
+   + مثال: `--env /etc/one-api-next/production.env`
    + مثال لنشر متعدد الحالات:
      ```bash
-     ./one-api-pro --env ./instances/instance1.env --port 3001 &
-     ./one-api-pro --env ./instances/instance2.env --port 3002 &
+     ./one-api-next --env ./instances/instance1.env --port 3001 &
+     ./one-api-next --env ./instances/instance2.env --port 3002 &
      ```
    + أولوية الإعدادات: وسائط سطر الأوامر > متغيرات بيئة النظام > ملف الإعداد المحدد بـ `--env` > القيم الافتراضية
 4. `--version`: طباعة رقم إصدار النظام والخروج.
-   + مثال: `./one-api-pro --version`
+   + مثال: `./one-api-next --version`
    + مصادر رقم الإصدار (من الأعلى إلى الأدنى أولوية):
      1. ملف `VERSION` في دليل العمل الحالي أو بجوار الملف التنفيذي (يتوافق تلقائيًا مع وجود أو غياب سابقة `v`، مثل `0.0.2` أو `v0.0.2`)؛
      2. رقم الإصدار المحقون وقت البناء عبر `-ldflags "-X .../common.Version=..."` (يقوم `release.sh` و CI بحقنه تلقائيًا)؛
      3. القيمة الافتراضية في المصدر `common/constants.go`.
    + لذلك يكفي صيانة ملف `VERSION` في الجذر في موضع واحد، لتظل الأرقام المعروضة في `--version` وسجل التشغيل وواجهة `/api/status` ولوحة المعلومات الأمامية متسقة.
 5. `--help`: عرض الاستخدام وشرح الوسائط.
-   + مثال: `./one-api-pro --help`
+   + مثال: `./one-api-next --help`
 
 ---
 
@@ -408,21 +400,21 @@ dist/one-api-pro-darwin-arm64
 
 **الطريقة الأولى: تنزيل نسخة مترجمة مسبقًا (مُوصى بها)**
 
-نزّل الملف التنفيذي المجرد (المترابط بشكل ثابت) للنظام الأساسي الخاص بك من [GitHub Releases](https://github.com/modelbus/one-api-pro/releases/latest) (Linux / macOS / Windows) — يمكن تشغيله مباشرة دون فك الضغط.
+نزّل الملف التنفيذي المجرد (المترابط بشكل ثابت) للنظام الأساسي الخاص بك من [GitHub Releases](https://github.com/opensosen-ai/one-api-next/releases/latest) (Linux / macOS / Windows) — يمكن تشغيله مباشرة دون فك الضغط.
 
 **الطريقة الثانية: التغليف بضغطة واحدة عبر release.sh**
 
 ```shell
-git clone https://github.com/modelbus/one-api-pro.git
-cd one-api-pro
+git clone https://github.com/opensosen-ai/one-api-next.git
+cd one-api-next
 ./release.sh            # التغليف متعدد المنصات، والنواتج في dist/
 ```
 
 **الطريقة الثالثة: البناء من المصدر**
 
 ```shell
-git clone https://github.com/modelbus/one-api-pro.git
-cd one-api-pro
+git clone https://github.com/opensosen-ai/one-api-next.git
+cd one-api-next
 
 # بناء الواجهة الأمامية (لوحة إدارة Vue 3، تُبنى وفق web/THEMES بالتتابع)
 cd web
@@ -430,14 +422,14 @@ sh build.sh
 
 # بناء الواجهة الخلفية (لاحظ: يجب تنفيذه بعد بناء الواجهة الأمامية، لتضمين أحدث ناتج للواجهة الأمامية)
 cd ..
-go build -ldflags "-s -w" -o one-api-pro
+go build -ldflags "-s -w" -o one-api-next
 ```
 
 #### 2. التشغيل
 
 ```shell
-chmod u+x one-api-pro
-./one-api-pro --port 3000 --log-dir ./logs
+chmod u+x one-api-next
+./one-api-next --port 3000 --log-dir ./logs
 ```
 
 #### 3. الوصول
@@ -457,7 +449,7 @@ chmod u+x one-api-pro
 
 ### 🌐 نشر الكتلة اللامركزية متعددة النشاط
 
-يسمح وضع الكتلة لكل عقدة بنشر One Api Pro + MySQL مستقل، مع تحقيق الثقة المتبادلة في البيانات عبر مزامنة أحداث طبقة التطبيق، دون الحاجة إلى قاعدة بيانات مشتركة.
+يسمح وضع الكتلة لكل عقدة بنشر one-api-next + MySQL مستقل، مع تحقيق الثقة المتبادلة في البيانات عبر مزامنة أحداث طبقة التطبيق، دون الحاجة إلى قاعدة بيانات مشتركة.
 
 > **سيناريو التطبيق**: نشر في مناطق متعددة حول العالم، وصول أقرب لتقليل زمن الاستجابة، وتوافر عالٍ ومواجهة الكوارث، وموازنة تحميل متعددة العقد.
 
@@ -472,7 +464,7 @@ chmod u+x one-api-pro
             │              │              │
      ┌──────┴──────┐ ┌────┴───────┐ ┌───┴────────┐
      │  Node A     │ │  Node B     │ │  Node C     │
-     │ (one-api-pro)   │ │ (one-api-pro)   │ │ (one-api-pro)   │
+     │ (one-api-next)   │ │ (one-api-next)   │ │ (one-api-next)   │
      │ + MySQL     │ │ + MySQL     │ │ + MySQL     │
      │ + Redis     │ │ + Redis     │ │ + Redis     │
      └──────┬──────┘ └─────┬──────┘ └────┬────────┘
@@ -567,13 +559,13 @@ curl -H "X-Cluster-Secret: your-secret" \
 
 فيما يلي مثال على إعداد `.env` الكامل لكتلة من 3 عقد. تستخدم كل عقدة نسخ MySQL و Redis مستقلة، بمنافذ ومسارات مختلفة.
 
-**العقدة 1 — العقدة الصينية (`/opt/one-api-pro/node1/.env`):**
+**العقدة 1 — العقدة الصينية (`/opt/one-api-next/node1/.env`):**
 ```bash
 # ========================
 # الإعدادات الأساسية
 # ========================
 PORT=3000
-SYSTEM_NAME=One Api Pro Cluster
+SYSTEM_NAME=one-api-next Cluster
 
 # ========================
 # قاعدة البيانات (نسخة MySQL مستقلة)
@@ -610,11 +602,11 @@ CLUSTER_SYNC_LOGS=true
 CLUSTER_BATCH_SIZE=50
 ```
 
-**العقدة 2 — العقدة الأمريكية (`/opt/one-api-pro/node2/.env`):**
+**العقدة 2 — العقدة الأمريكية (`/opt/one-api-next/node2/.env`):**
 ```bash
 # الإعدادات الأساسية
 PORT=3001
-SYSTEM_NAME=One Api Pro Cluster
+SYSTEM_NAME=one-api-next Cluster
 
 # قاعدة البيانات (نسخة MySQL مستقلة، منفذ أو جهاز مختلف عن العقدة 1)
 SQL_DSN=root:password@tcp(127.0.0.1:3306)/oneapi_node2?charset=utf8mb4&parseTime=True&loc=Local
@@ -633,11 +625,11 @@ CLUSTER_SECRET=your-strong-shared-secret-key-change-me   # يجب أن يتطا�
 CLUSTER_SEEDS=https://cn.example.com
 ```
 
-**العقدة 3 — العقدة الأوروبية (`/opt/one-api-pro/node3/.env`):**
+**العقدة 3 — العقدة الأوروبية (`/opt/one-api-next/node3/.env`):**
 ```bash
 # الإعدادات الأساسية
 PORT=3002
-SYSTEM_NAME=One Api Pro Cluster
+SYSTEM_NAME=one-api-next Cluster
 
 # قاعدة البيانات
 SQL_DSN=root:password@tcp(127.0.0.1:3306)/oneapi_node3?charset=utf8mb4&parseTime=True&loc=Local
@@ -675,13 +667,13 @@ CLUSTER_SEEDS=https://cn.example.com
 
 ```bash
 # العقدة 1
-./one-api-pro --env /opt/one-api-pro/node1/.env --port 3000
+./one-api-next --env /opt/one-api-next/node1/.env --port 3000
 
 # العقدة 2
-./one-api-pro --env /opt/one-api-pro/node2/.env --port 3001
+./one-api-next --env /opt/one-api-next/node2/.env --port 3001
 
 # العقدة 3
-./one-api-pro --env /opt/one-api-pro/node3/.env --port 3002
+./one-api-next --env /opt/one-api-next/node3/.env --port 3002
 ```
 
 **6. ترتيب التشغيل**
@@ -827,7 +819,7 @@ curl -H "Authorization: Bearer YOUR_ADMIN_TOKEN" \
 | عقدة جديدة تنضم للكتلة | ❌ | يهيئها DBA يدويًا عبر `mysqldump` |
 | عقدة منقطعة طويلًا تتعافى | ❌ | يصلحها DBA يدويًا عبر `mysqldump` |
 
-إذا ظهرت صفحة بيضاء عند الوصول بعد النشر، راجع [#97](https://github.com/modelbus/one-api-pro/issues/97).
+إذا ظهرت صفحة بيضاء عند الوصول بعد النشر، راجع [#97](https://github.com/opensosen-ai/one-api-next/issues/97).
 
 ---
 
@@ -872,7 +864,7 @@ curl -H "Authorization: Bearer YOUR_ADMIN_TOKEN" \
 - [ ] توسعة قنوات تنبيه وإشعار (DingTalk / Feishu / WeCom وغيرها)
 - [ ] دعم مستمر لمزيد من منصات النماذج
 
-> 💡 يُرحّب بتقديم PR أو Issue للمساهمة في التطوير المشترك، راجع [Issues](https://github.com/modelbus/one-api-pro/issues).
+> 💡 يُرحّب بتقديم PR أو Issue للمساهمة في التطوير المشترك، راجع [Issues](https://github.com/opensosen-ai/one-api-next/issues).
 
 ---
 
