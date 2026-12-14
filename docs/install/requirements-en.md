@@ -1,6 +1,6 @@
 ---
 title: System Requirements
-description: Hardware, OS, ports, and database needed to run One API Pro.
+description: Hardware, OS, ports, and database needed to run one-api-next.
 category: install
 order: 1
 ---
@@ -17,7 +17,7 @@ order: 1
 | Small team (< 100 users) | 2 vCPU / 4 GB RAM / 20 GB SSD |
 | Production (hundreds–thousands of users) | 4+ vCPU / 8+ GB RAM / 50 GB+ SSD (depends on log retention) |
 
-One API Pro is a single Go binary. CPU scales with request forwarding; memory with log cache and concurrent in-flight calls.
+one-api-next is a single Go binary. CPU scales with request forwarding; memory with log cache and concurrent in-flight calls.
 
 ## OS
 
