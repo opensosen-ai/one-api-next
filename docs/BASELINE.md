@@ -1,6 +1,6 @@
 # one-api-next 开发基线
 
-one-api-next 是基于 [songquanpeng/one-api](https://github.com/songquanpeng/one-api) 向后迭代的项目；采用 one-api-pro 作为当前技术底座，不改变原始来源、版权和贡献记录。
+one-api-next 是一个企业级 AI API 网关（Go + Vue 3），采用 one-api-pro 作为当前技术底座。
 
 本项目从 2026-10-31 起以 https://github.com/modelbus/one-api-pro 为完整代码底座。
 
@@ -9,11 +9,11 @@ one-api-next 是基于 [songquanpeng/one-api](https://github.com/songquanpeng/on
 - 上游版本：0.0.25
 - 保留当前仓库 Git 历史及 origin，不重写提交历史。
 - 当前维护前端：web/default-pro（Vue 3）。上游原生套餐、订单、支付、集群、渠道和国际化模块一并保留。
-- 原 songquanpeng/one-api 底座及全部未提交改动已在项目外完整备份；旧 React 界面适配由上游 Vue 实现替代。
+- 原底座及全部未提交改动已在项目外完整备份；旧 React 界面适配由上游 Vue 实现替代。
 - 旧底座新增的静态价格表、上下文分档机制没有直接覆盖上游数据库定价体系；原实现保存在迁移前快照和旧提交中，后续须按新计费架构适配。
 - 此次为源代码基线切换，没有连接或迁移生产数据库。已有数据库部署应先备份并验证升级路径。
 
-上游 README 声明 MIT，但快照不含 LICENSE；保留原 one-api MIT 许可文本和上游版权说明，不将上游新增代码的权利归属于本项目。
+one-api-pro 上游 README 声明 MIT，但快照不含 LICENSE；保留 MIT 许可文本，不将底座新增代码的权利归属于本项目。
 
 ## 验证结果
 
@@ -26,4 +26,4 @@ one-api-next 是基于 [songquanpeng/one-api](https://github.com/songquanpeng/on
 
 ## 下游模块标识
 
-Go module 与内部引用统一为 `github.com/perryles/one-api-next`，同步更新发布脚本、Docker 和 CI 的版本注入路径；上游来源与历史记录继续保留。
+Go module 与内部引用统一为 `github.com/perryles/one-api-next`，同步更新发布脚本、Docker 和 CI 的版本注入路径。
