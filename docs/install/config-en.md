@@ -104,7 +104,7 @@ See [Multi-node Deployment](../decentralization/deployment).
 
 ## Full list
 
-Run `./one-api-pro --help` for every flag.
+Run `./one-api-next --help` for every flag.
 
 ## Related
 
