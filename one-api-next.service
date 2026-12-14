@@ -4,7 +4,7 @@
 # sudo systemctl enable one-api-next
 # sudo systemctl status one-api-next
 [Unit]
-Description=One API Pro Service
+Description=one-api-next Service
 After=network.target
 
 [Service]
