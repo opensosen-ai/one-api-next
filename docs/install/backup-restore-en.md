@@ -26,19 +26,19 @@ order: 7
 **SQLite**:
 
 ```bash
-docker exec one-api-pro \
+docker exec one-api-next \
   sqlite3 /app/data/one-api.db ".backup '/app/data/backup-$(date +%Y%m%d).db'"
 
 # or stop-then-copy:
-docker stop one-api-pro
+docker stop one-api-next
 cp ./data/one-api.db ./backup/one-api-$(date +%Y%m%d).db
-docker start one-api-pro
+docker start one-api-next
 ```
 
 **MySQL**:
 
 ```bash
-docker exec one-api-pro-mysql \
+docker exec one-api-next-mysql \
   mysqldump -uoneapi -poneapi-pass oneapi | gzip > ./backup/mysql-$(date +%Y%m%d).sql.gz
 ```
 
@@ -69,7 +69,7 @@ docker compose down
 # 2. Replace DB
 docker compose up -d mysql
 gunzip < ./backup/mysql-YYYYMMDD.sql.gz | \
-  docker exec -i one-api-pro-mysql mysql -uoneapi -poneapi-pass oneapi
+  docker exec -i one-api-next-mysql mysql -uoneapi -poneapi-pass oneapi
 
 # 3. Restart all
 docker compose up -d
