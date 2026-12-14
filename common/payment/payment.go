@@ -1,7 +1,12 @@
 // Package payment provides a thin abstraction over multiple Chinese
-// payment channels (WeChat Native, Alipay Face-to-Face, etc.) and is
-// consumed by the order module to obtain pre-payment URLs / QR codes
-// and to verify async payment notifications.
+// payment channels and is consumed by the order module to obtain
+// pre-payment URLs / QR codes and to verify async payment
+// notifications.
+//
+// The built-in wechat / alipay channels are backed by the EZFP
+// (易支付) V2 RSA aggregator API rather than direct merchant
+// integrations; see ezfp.go. The bank / offline / free channels are
+// placeholders (no upstream SDK).
 //
 // Each channel implements the Channel interface and is constructed via
 // New(payMethod) by reading credentials from the system_settings table.
@@ -34,12 +39,15 @@ type Channel interface {
 	IsEnabled() (bool, error)
 	// PrePay builds a pre-payment request. The returned result is opaque
 	// to the caller; payment.go forwards it to the order API consumer.
-	PrePay(orderNo string, amount float64, subject string) (*PrePayResult, error)
+	// clientIP is the end-user's IP (used by aggregators such as EZFP
+	// for risk control); pass "" when unknown.
+	PrePay(orderNo string, amount float64, subject, clientIP string) (*PrePayResult, error)
 	// VerifyNotify verifies the signature of a payment-channel async
 	// notification. The channel reads its own notify payload and returns
 	// the parsed business fields on success.
-	// For wechat: form-encoded body with sign verification.
-	// For alipay: form-encoded body with RSA2 sign verification.
+	// For the EZFP-backed wechat / alipay channels the payload is the
+	// raw GET query string (url.Values.Encode() form), verified with
+	// SHA256WithRSA against the EZFP platform public key.
 	VerifyNotify(payload []byte) (*NotifyResult, error)
 }
 
