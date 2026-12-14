@@ -1,20 +1,12 @@
 <p align="center">
-  <img src="../docs/logo.png" width="150" height="150" alt="one-api-pro logo">
+  <img src="../docs/logo.png" width="150" height="150" alt="one-api-next logo">
 </p>
 
 <p align="center">
-  <strong>OneAPI</strong> Pro · Go로 구축된 엔터프라이즈급 AI API Gateway
+  <strong>one-api-next</strong> · Go로 구축된 엔터프라이즈급 AI API Gateway
 </p>
 <p align="center">
   one-api-next 프로젝트가 독자적으로 개발·유지 관리하는 엔터프라이즈급 AI API 게이트웨이입니다 (Go + Vue 3).
-</p>
-
-<p align="center">
-  👉 <strong>온라인 Demo 보기</strong>: <a href="http://demo.one-api.pro">http://demo.one-api.pro</a>
-  &nbsp;·&nbsp;
-  👉 <strong>Demo 계정</strong>: <code>root</code> / <code>123456</code>
-  &nbsp;·&nbsp;
-  👉 <strong>개발 및 사용 문서</strong>: <a href="http://doc.one-api.pro/">http://doc.one-api.pro/</a>
 </p>
 
 <p align="center">
@@ -71,11 +63,11 @@
 
 ### 1. 실행 파일 얻기
 
-[GitHub Releases](https://github.com/modelbus/one-api-pro/releases/latest)에서 사전 빌드된 버전을 다운로드하거나 소스에서 빌드합니다:
+[GitHub Releases](https://github.com/opensosen-ai/one-api-next/releases/latest)에서 사전 빌드된 버전을 다운로드하거나 소스에서 빌드합니다:
 
 ```bash
-git clone https://github.com/modelbus/one-api-pro.git
-cd one-api-pro
+git clone https://github.com/opensosen-ai/one-api-next.git
+cd one-api-next
 ```
 
 ### 2. (소스 빌드) Vue 3 프론트엔드 빌드
@@ -91,7 +83,7 @@ cd ..
 > 백엔드는 최신 프론트엔드 산출물을 포함하도록 프론트엔드 빌드가 완료된 후에 컴파일해야 합니다.
 
 ```bash
-go build -ldflags "-s -w" -o one-api-pro
+go build -ldflags "-s -w" -o one-api-next
 ```
 
 ### 4. (선택) 멀티플랫폼 원클릭 패키징
@@ -109,11 +101,11 @@ go build -ldflags "-s -w" -o one-api-pro
 패키징 산출물은 **정적 링크된 순수 실행 파일**이며 (압축 해제 없이 직접 실행), `dist/` 디렉토리에 출력됩니다:
 
 ```
-dist/one-api-pro-linux-amd64
-dist/one-api-pro-linux-arm64
-dist/one-api-pro-windows-amd64.exe
-dist/one-api-pro-darwin-amd64
-dist/one-api-pro-darwin-arm64
+dist/one-api-next-linux-amd64
+dist/one-api-next-linux-arm64
+dist/one-api-next-windows-amd64.exe
+dist/one-api-next-darwin-amd64
+dist/one-api-next-darwin-arm64
 ```
 
 > 여기서 `linux-*`는 정적 링크 방식으로 CentOS / Ubuntu에서 모두 사용할 수 있습니다. GitHub Releases는 `.github/workflows/release.yml`에 의해 `v*` 태그가 푸시될 때 자동으로 빌드·배포되며, 로컬 `release.sh`의 출력 로직과 동일합니다.
@@ -121,7 +113,7 @@ dist/one-api-pro-darwin-arm64
 ### 5. 실행
 
 ```bash
-./one-api-pro --port 3000 --log-dir ./logs
+./one-api-next --port 3000 --log-dir ./logs
 ```
 
 `http://localhost:3000`에 접속하여 초기 계정 `root / 123456`으로 로그인합니다.
@@ -165,7 +157,7 @@ dist/one-api-pro-darwin-arm64
 
 ## ✨ 기능 하이라이트
 
-One Api Pro는 **엔터프라이즈급 AI API Gateway**로, Go 언어 + Vue 3로 새롭게 제작되었으며, 아키텍처 수준의 재구축과 엔터프라이즈급 강화를 수행했습니다.
+one-api-next는 **엔터프라이즈급 AI API Gateway**로, Go 언어 + Vue 3로 새롭게 제작되었으며, 아키텍처 수준의 재구축과 엔터프라이즈급 강화를 수행했습니다.
 
 ### 🖥️ 시각화 대시보드
 
@@ -226,9 +218,9 @@ One Api Pro는 **엔터프라이즈급 AI API Gateway**로, Go 언어 + Vue 3로
 
 ## 🔥 one-api와의 비교
 
-| 비교 항목 | one-api | one-api-pro |
+| 비교 항목 | one-api | one-api-next |
 | --- | --- | --- |
-| 프로젝트 이름 | one-api | one-api-pro |
+| 프로젝트 이름 | one-api | one-api-next |
 | Adaptor 아키텍처 | 집중식 상수 관리 (channeltype/define.go 56줄 iota + url.go 병렬 배열 + helper.go 이중 switch), 공급자 추가 시 4개 프레임워크 파일 수정 필요 | 자체 등록 메커니즘 (registry + register.go), 공급자 추가 시 패키지 생성 + 등록만 하면 되고 프레임워크 코드 수정 불필요 |
 | 권한 세분화 | 관리자와 일반 사용자 권한 경계가 모호하며, 누구든 API로 설정을 변경 가능 | 단계별 권한 체계로 API 권한 취약점 수정, 세분화된 관리자 권한 |
 | 구독 모드 | 플랜 / 구독 체계 없음 | 완전한 플랜 구독 + 주기 요율 제한 + 모델별 통제 |
@@ -268,7 +260,7 @@ One Api Pro는 **엔터프라이즈급 AI API Gateway**로, Go 언어 + Vue 3로
 
 ### 🔧 환경 변수
 
-> One Api Pro는 `.env` 파일에서 환경 변수를 읽을 수 있습니다. `.env.example` 파일을 참조하여 사용 시 이를 `.env`로 이름을 변경하세요. `--env` 인자로 구성 파일 경로를 지정할 수도 있으며 (상대 경로 지원), 자세한 내용은 명령줄 인수 섹션을 참고하세요.
+> one-api-next는 `.env` 파일에서 환경 변수를 읽을 수 있습니다. `.env.example` 파일을 참조하여 사용 시 이를 `.env`로 이름을 변경하세요. `--env` 인자로 구성 파일 경로를 지정할 수도 있으며 (상대 경로 지원), 자세한 내용은 명령줄 인수 섹션을 참고하세요.
 
 1. `REDIS_CONN_STRING`: 설정 시 Redis를 캐시로 사용합니다.
    + 예시: `REDIS_CONN_STRING=redis://default:redispw@localhost:49153`
@@ -323,7 +315,7 @@ One Api Pro는 **엔터프라이즈급 AI API Gateway**로, Go 언어 + Vue 3로
 19. `USER_CONTENT_REQUEST_PROXY`: 설정 시 이 프록시를 사용하여 사용자가 업로드한 콘텐츠 (예: 이미지)를 요청합니다.
 20. `SQLITE_BUSY_TIMEOUT`: SQLite 잠금 대기 타임아웃 설정, 단위는 밀리초, 기본값 `3000`.
 21. `GEMINI_SAFETY_SETTING`: Gemini 안전 설정, 기본값 `BLOCK_NONE`.
-22. `GEMINI_VERSION`: One Api Pro에서 사용하는 Gemini 버전, 기본값 `v1`.
+22. `GEMINI_VERSION`: one-api-next에서 사용하는 Gemini 버전, 기본값 `v1`.
 23. `THEME`: 시스템 테마 설정, 기본값 `default-pro` (Vue 3 관리 백엔드), `default` / `berry` / `air` (기존 React 테마)로 전환 가능, 구체적인 값은 [여기](../web/README.md) 참조.
 24. `ENABLE_METRIC`: 요청 성공률에 따라 채널을 비활성화할지 여부, 기본값은 비활성화, 값은 `true`와 `false`.
 25. `METRIC_QUEUE_SIZE`: 요청 성공률 통계 큐 크기, 기본값 `10`.
@@ -366,22 +358,22 @@ One Api Pro는 **엔터프라이즈급 AI API Gateway**로, Go 언어 + Vue 3로
    + 예시: `--log-dir ./logs`
 3. `--env <env_file_path>`: 구성 파일 경로를 지정, 상대 경로와 절대 경로를 지원. 미지정 시 현재 디렉토리의 `.env` 파일을 자동 로드.
    + 예시: `--env ./config.env`
-   + 예시: `--env /etc/one-api-pro/production.env`
+   + 예시: `--env /etc/one-api-next/production.env`
    + 다중 인스턴스 배포 예시:
      ```bash
-     ./one-api-pro --env ./instances/instance1.env --port 3001 &
-     ./one-api-pro --env ./instances/instance2.env --port 3002 &
+     ./one-api-next --env ./instances/instance1.env --port 3001 &
+     ./one-api-next --env ./instances/instance2.env --port 3002 &
      ```
    + 구성 우선순위: 명령줄 인수 > 시스템 환경 변수 > `--env` 지정 구성 파일 > 기본값
 4. `--version`: 시스템 버전 번호를 출력하고 종료.
-   + 예시: `./one-api-pro --version`
+   + 예시: `./one-api-next --version`
    + 버전 번호 출처 (우선순위 높은 순):
      1. 현재 작업 디렉토리 또는 실행 파일과 같은 디렉토리의 `VERSION` 파일 (`v` 접두사 유무를 자동 지원, 예: `0.0.2` 또는 `v0.0.2`);
      2. 컴파일 시 `-ldflags "-X .../common.Version=..."`로 주입된 버전 번호 (`release.sh`와 CI 모두 자동 주입);
      3. 소스 내 기본값 `common/constants.go`.
    + 따라서 루트 디렉토리의 `VERSION` 파일 한 곳만 관리하면 `--version`, 시작 로그, `/api/status` 인터페이스와 프론트엔드 대시보드에 표시되는 버전 번호를 일치시킬 수 있습니다.
 5. `--help`: 명령 사용법 및 인수 설명을 확인.
-   + 예시: `./one-api-pro --help`
+   + 예시: `./one-api-next --help`
 
 ---
 
@@ -408,21 +400,21 @@ One Api Pro는 **엔터프라이즈급 AI API Gateway**로, Go 언어 + Vue 3로
 
 **방법 1: 사전 빌드된 버전 다운로드 (권장)**
 
-[GitHub Releases](https://github.com/modelbus/one-api-pro/releases/latest)에서 해당 플랫폼의 순수 실행 파일 (Linux / macOS / Windows)을 다운로드하며, 압축 해제 없이 바로 실행할 수 있습니다.
+[GitHub Releases](https://github.com/opensosen-ai/one-api-next/releases/latest)에서 해당 플랫폼의 순수 실행 파일 (Linux / macOS / Windows)을 다운로드하며, 압축 해제 없이 바로 실행할 수 있습니다.
 
 **방법 2: release.sh로 원클릭 패키징**
 
 ```shell
-git clone https://github.com/modelbus/one-api-pro.git
-cd one-api-pro
+git clone https://github.com/opensosen-ai/one-api-next.git
+cd one-api-next
 ./release.sh            # 멀티플랫폼 패키징, 산출물은 dist/ 디렉토리로 출력
 ```
 
 **방법 3: 소스에서 컴파일**
 
 ```shell
-git clone https://github.com/modelbus/one-api-pro.git
-cd one-api-pro
+git clone https://github.com/opensosen-ai/one-api-next.git
+cd one-api-next
 
 # 프론트엔드 빌드 (Vue 3 관리 백엔드, web/THEMES에 따라 순서대로 빌드)
 cd web
@@ -430,14 +422,14 @@ sh build.sh
 
 # 백엔드 빌드 (주의: 최신 프론트엔드 산출물을 포함하도록 반드시 프론트엔드 빌드 이후에 실행)
 cd ..
-go build -ldflags "-s -w" -o one-api-pro
+go build -ldflags "-s -w" -o one-api-next
 ```
 
 #### 2. 실행
 
 ```shell
-chmod u+x one-api-pro
-./one-api-pro --port 3000 --log-dir ./logs
+chmod u+x one-api-next
+./one-api-next --port 3000 --log-dir ./logs
 ```
 
 #### 3. 접속
@@ -457,7 +449,7 @@ chmod u+x one-api-pro
 
 ### 🌐 클러스터 배포 (분산 다중 활성)
 
-클러스터 모드는 여러 노드가 각자 독립적인 One Api Pro + MySQL을 배포하고, 애플리케이션 계층 이벤트 동기화를 통해 데이터 상호 신뢰를 실현하므로 공유 데이터베이스가 필요 없습니다.
+클러스터 모드는 여러 노드가 각자 독립적인 one-api-next + MySQL을 배포하고, 애플리케이션 계층 이벤트 동기화를 통해 데이터 상호 신뢰를 실현하므로 공유 데이터베이스가 필요 없습니다.
 
 > **적용 시나리오**: 전 세계 멀티 리전 배포, 근거리 접속으로 지연 감소, 고가용성 재해 복구, 멀티 노드 로드 밸런싱.
 
@@ -472,7 +464,7 @@ chmod u+x one-api-pro
             │              │              │
      ┌──────┴──────┐ ┌────┴───────┐ ┌───┴────────┐
      │  Node A     │ │  Node B     │ │  Node C     │
-     │ (one-api-pro)   │ │ (one-api-pro)   │ │ (one-api-pro)   │
+     │ (one-api-next)   │ │ (one-api-next)   │ │ (one-api-next)   │
      │ + MySQL     │ │ + MySQL     │ │ + MySQL     │
      │ + Redis     │ │ + Redis     │ │ + Redis     │
      └──────┬──────┘ └─────┬──────┘ └────┬────────┘
@@ -567,13 +559,13 @@ curl -H "X-Cluster-Secret: your-secret" \
 
 다음은 3노드 클러스터의 완전한 `.env` 구성 예시입니다. 각 노드는 독립적인 MySQL 및 Redis 인스턴스를 사용하며 포트와 경로가 서로 다릅니다.
 
-**노드 1 — 중국 노드 (`/opt/one-api-pro/node1/.env`):**
+**노드 1 — 중국 노드 (`/opt/one-api-next/node1/.env`):**
 ```bash
 # ========================
 # 기본 구성
 # ========================
 PORT=3000
-SYSTEM_NAME=One Api Pro Cluster
+SYSTEM_NAME=one-api-next Cluster
 
 # ========================
 # 데이터베이스 (독립 MySQL 인스턴스)
@@ -610,11 +602,11 @@ CLUSTER_SYNC_LOGS=true
 CLUSTER_BATCH_SIZE=50
 ```
 
-**노드 2 — 미국 노드 (`/opt/one-api-pro/node2/.env`):**
+**노드 2 — 미국 노드 (`/opt/one-api-next/node2/.env`):**
 ```bash
 # 기본 구성
 PORT=3001
-SYSTEM_NAME=One Api Pro Cluster
+SYSTEM_NAME=one-api-next Cluster
 
 # 데이터베이스 (독립 MySQL 인스턴스, 노드 1과 포트 또는 머신 다름)
 SQL_DSN=root:password@tcp(127.0.0.1:3306)/oneapi_node2?charset=utf8mb4&parseTime=True&loc=Local
@@ -633,11 +625,11 @@ CLUSTER_SECRET=your-strong-shared-secret-key-change-me   # 노드 1과 완전히
 CLUSTER_SEEDS=https://cn.example.com
 ```
 
-**노드 3 — 유럽 노드 (`/opt/one-api-pro/node3/.env`):**
+**노드 3 — 유럽 노드 (`/opt/one-api-next/node3/.env`):**
 ```bash
 # 기본 구성
 PORT=3002
-SYSTEM_NAME=One Api Pro Cluster
+SYSTEM_NAME=one-api-next Cluster
 
 # 데이터베이스
 SQL_DSN=root:password@tcp(127.0.0.1:3306)/oneapi_node3?charset=utf8mb4&parseTime=True&loc=Local
@@ -675,13 +667,13 @@ CLUSTER_SEEDS=https://cn.example.com
 
 ```bash
 # 노드 1
-./one-api-pro --env /opt/one-api-pro/node1/.env --port 3000
+./one-api-next --env /opt/one-api-next/node1/.env --port 3000
 
 # 노드 2
-./one-api-pro --env /opt/one-api-pro/node2/.env --port 3001
+./one-api-next --env /opt/one-api-next/node2/.env --port 3001
 
 # 노드 3
-./one-api-pro --env /opt/one-api-pro/node3/.env --port 3002
+./one-api-next --env /opt/one-api-next/node3/.env --port 3002
 ```
 
 **6. 시작 순서**
@@ -827,7 +819,7 @@ Admin이 노드를 삭제할 때 **물리적으로 삭제하지 않고** `disabl
 | 새 노드 클러스터 가입 | ❌ | DBA가 수동으로 `mysqldump` 초기화 |
 | 노드 장기 오프라인 후 복구 | ❌ | DBA가 수동으로 `mysqldump` 보충 |
 
-배포 후 접속 시 빈 화면이 나타나면 [#97](https://github.com/modelbus/one-api-pro/issues/97)을 참조하세요.
+배포 후 접속 시 빈 화면이 나타나면 [#97](https://github.com/opensosen-ai/one-api-next/issues/97)을 참조하세요.
 
 ---
 
@@ -872,7 +864,7 @@ Admin이 노드를 삭제할 때 **물리적으로 삭제하지 않고** `disabl
 - [ ] 사용량 경보 및 알림 채널 확장 (DingTalk / Feishu / WeCom 등)
 - [ ] 더 많은 모델 플랫폼 지속 연동
 
-> 💡 PR 또는 Issue 제출을 환영합니다. 자세한 내용은 [Issues](https://github.com/modelbus/one-api-pro/issues)를 참조하세요.
+> 💡 PR 또는 Issue 제출을 환영합니다. 자세한 내용은 [Issues](https://github.com/opensosen-ai/one-api-next/issues)를 참조하세요.
 
 ---
 
