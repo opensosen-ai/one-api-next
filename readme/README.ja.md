@@ -1,20 +1,12 @@
 <p align="center">
-  <img src="../docs/logo.png" width="150" height="150" alt="one-api-pro logo">
+  <img src="../docs/logo.png" width="150" height="150" alt="one-api-next logo">
 </p>
 
 <p align="center">
-  <strong>OneAPI</strong> Pro · Go 言語で構築されたエンタープライズ向け AI API Gateway
+  <strong>one-api-next</strong> · Go 言語で構築されたエンタープライズ向け AI API Gateway
 </p>
 <p align="center">
   one-api-next プロジェクトが独自に開発・保守するエンタープライズ向け AI API ゲートウェイです（Go + Vue 3）。
-</p>
-
-<p align="center">
-  👉 <strong>オンライン Demo を見る</strong>：<a href="http://demo.one-api.pro">http://demo.one-api.pro</a>
-  &nbsp;·&nbsp;
-  👉 <strong>デモアカウント</strong>：<code>root</code> / <code>123456</code>
-  &nbsp;·&nbsp;
-  👉 <strong>開発・利用ドキュメント</strong>：<a href="http://doc.one-api.pro/">http://doc.one-api.pro/</a>
 </p>
 
 <p align="center">
@@ -71,11 +63,11 @@
 
 ### 1. 実行可能ファイルを取得
 
-[GitHub Releases](https://github.com/modelbus/one-api-pro/releases/latest) からプリコンパイル済みのバージョンをダウンロードするか、ソースからビルドします：
+[GitHub Releases](https://github.com/opensosen-ai/one-api-next/releases/latest) からプリコンパイル済みのバージョンをダウンロードするか、ソースからビルドします：
 
 ```bash
-git clone https://github.com/modelbus/one-api-pro.git
-cd one-api-pro
+git clone https://github.com/opensosen-ai/one-api-next.git
+cd one-api-next
 ```
 
 ### 2.（ソースビルド）Vue 3 フロントエンドをビルド
@@ -91,7 +83,7 @@ cd ..
 > バックエンドはフロントエンドのビルド完了後にコンパイルする必要があります。最新のフロントエンド成果物を組み込むためです。
 
 ```bash
-go build -ldflags "-s -w" -o one-api-pro
+go build -ldflags "-s -w" -o one-api-next
 ```
 
 ### 4.（オプション）ワンクリックでマルチプラットフォームをパッケージング
@@ -109,11 +101,11 @@ go build -ldflags "-s -w" -o one-api-pro
 パッケージング成果物は**静的リンクされた裸の実行可能ファイル**です（解凍不要、直接実行可能）、`dist/` ディレクトリに出力されます：
 
 ```
-dist/one-api-pro-linux-amd64
-dist/one-api-pro-linux-arm64
-dist/one-api-pro-windows-amd64.exe
-dist/one-api-pro-darwin-amd64
-dist/one-api-pro-darwin-arm64
+dist/one-api-next-linux-amd64
+dist/one-api-next-linux-arm64
+dist/one-api-next-windows-amd64.exe
+dist/one-api-next-darwin-amd64
+dist/one-api-next-darwin-arm64
 ```
 
 > このうち `linux-*` は静的リンクされており、CentOS / Ubuntu で共通に使用できます。GitHub Releases は `.github/workflows/release.yml` により `v*` タグがプッシュされた際に自動でビルド・公開されます。ローカルの `release.sh` の出力ロジックと一致します。
@@ -121,7 +113,7 @@ dist/one-api-pro-darwin-arm64
 ### 5. 起動
 
 ```bash
-./one-api-pro --port 3000 --log-dir ./logs
+./one-api-next --port 3000 --log-dir ./logs
 ```
 
 `http://localhost:3000` にアクセスし、初期アカウント `root / 123456` でログインします。
@@ -165,7 +157,7 @@ dist/one-api-pro-darwin-arm64
 
 ## ✨ 機能ハイライト
 
-One Api Pro は**エンタープライズ向け AI API ゲートウェイ**であり、Go 言語 + Vue 3 で新たに構築されました。アーキテクチャレベルのリファクタリングとエンタープライズ向けの強化が施されています。
+one-api-next は**エンタープライズ向け AI API ゲートウェイ**であり、Go 言語 + Vue 3 で新たに構築されました。アーキテクチャレベルのリファクタリングとエンタープライズ向けの強化が施されています。
 
 ### 🖥️ ビジュアルダッシュボード
 
@@ -226,9 +218,9 @@ One Api Pro は**エンタープライズ向け AI API ゲートウェイ**で�
 
 ## 🔥 one-api との比較
 
-| 比較観点 | one-api | one-api-pro |
+| 比較観点 | one-api | one-api-next |
 | --- | --- | --- |
-| プロジェクト名 | one-api | one-api-pro |
+| プロジェクト名 | one-api | one-api-next |
 | Adaptor アーキテクチャ | 集中定数管理（channeltype/define.go の 56 行の iota + url.go の平行配列 + helper.go の二重 switch）、プロバイダーを追加するには 4 つのフレームワークファイルを変更する必要がある | 自己登録メカニズム（registry + register.go）、プロバイダーを追加するにはパッケージを作成して登録するだけでよく、フレームワークコードの変更はゼロ |
 | 権限のきめ細かさ | 管理者と一般ユーザーの権限境界が曖昧で、誰でも API で設定項目を操作できる | 階層型権限システム、API 権限の脆弱性を修正、管理者操作権限をきめ細かく制御 |
 | サブスクリプションモード | プラン/サブスクリプション体系なし | 完全なプラン・サブスクリプション + 周期レート制限 + モデル別管理 |
@@ -268,7 +260,7 @@ One Api Pro は**エンタープライズ向け AI API ゲートウェイ**で�
 
 ### 🔧 環境変数
 
-> One Api Pro は `.env` ファイルから環境変数を読み取ることをサポートします。`.env.example` ファイルを参照し、使用時には `.env` に名前を変更してください。`--env` 引数で設定ファイルのパス（相対パス対応）を指定することもできます。詳細はコマンドライン引数の節を参照してください。
+> one-api-next は `.env` ファイルから環境変数を読み取ることをサポートします。`.env.example` ファイルを参照し、使用時には `.env` に名前を変更してください。`--env` 引数で設定ファイルのパス（相対パス対応）を指定することもできます。詳細はコマンドライン引数の節を参照してください。
 
 1. `REDIS_CONN_STRING`：設定後、Redis をキャッシュとして使用します。
    - 例：`REDIS_CONN_STRING=redis://default:redispw@localhost:49153`
@@ -323,7 +315,7 @@ One Api Pro は**エンタープライズ向け AI API ゲートウェイ**で�
 19. `USER_CONTENT_REQUEST_PROXY`：設定後、そのプロキシを使用してユーザーがアップロードしたコンテンツ（例：画像）をリクエストします。
 20. `SQLITE_BUSY_TIMEOUT`：SQLite ロック待ちタイムアウト設定、単位はミリ秒、デフォルトは `3000`。
 21. `GEMINI_SAFETY_SETTING`：Gemini の安全設定、デフォルトは `BLOCK_NONE`。
-22. `GEMINI_VERSION`：One Api Pro が使用する Gemini のバージョン、デフォルトは `v1`。
+22. `GEMINI_VERSION`：one-api-next が使用する Gemini のバージョン、デフォルトは `v1`。
 23. `THEME`：システムのテーマ設定、デフォルトは `default-pro`（Vue 3 管理画面）、`default` / `berry` / `air`（旧 React テーマ）にも切り替え可能です。具体的な選択肢は[こちら](../web/README.md)を参照してください。
 24. `ENABLE_METRIC`：リクエスト成功率に基づいてチャネルを無効化するかどうか、デフォルトでは無効、`true` と `false` を選択できます。
 25. `METRIC_QUEUE_SIZE`：リクエスト成功率統計のキューサイズ、デフォルトは `10`。
@@ -366,22 +358,22 @@ One Api Pro は**エンタープライズ向け AI API ゲートウェイ**で�
    - 例：`--log-dir ./logs`
 3. `--env <env_file_path>`: 設定ファイルのパスを指定、相対パスと絶対パスに対応。未指定時はカレントディレクトリの `.env` ファイルを自動ロード。
    - 例：`--env ./config.env`
-   - 例：`--env /etc/one-api-pro/production.env`
+   - 例：`--env /etc/one-api-next/production.env`
    - 複数インスタンスデプロイ例：
      ```bash
-     ./one-api-pro --env ./instances/instance1.env --port 3001 &
-     ./one-api-pro --env ./instances/instance2.env --port 3002 &
+     ./one-api-next --env ./instances/instance1.env --port 3001 &
+     ./one-api-next --env ./instances/instance2.env --port 3002 &
      ```
    - 設定の優先順位：コマンドライン引数 > システム環境変数 > `--env` で指定した設定ファイル > デフォルト値
 4. `--version`: システムバージョン番号を表示して終了。
-   - 例：`./one-api-pro --version`
+   - 例：`./one-api-next --version`
    - バージョン番号の由来（優先度が高い順）：
      1. カレント作業ディレクトリまたは実行可能ファイルと同ディレクトリの `VERSION` ファイル（`v` プレフィックスの有無を自動判別、例：`0.0.2` または `v0.0.2`）；
      2. ビルド時に `-ldflags "-X .../common.Version=..."` で注入されたバージョン番号（`release.sh` と CI の両方が自動注入）；
      3. ソース内のデフォルト値 `common/constants.go`。
    - したがって、ルートディレクトリの `VERSION` ファイルを 1 箇所だけ管理すれば、`--version`、起動ログ、`/api/status` インターフェース、フロントエンドダッシュボードに表示されるバージョン番号を一致させられます。
 5. `--help`: コマンドの使用ヘルプと引数の説明を表示。
-   - 例：`./one-api-pro --help`
+   - 例：`./one-api-next --help`
 
 ---
 
@@ -408,21 +400,21 @@ One Api Pro は**エンタープライズ向け AI API ゲートウェイ**で�
 
 **方法一：プリコンパイル済みバージョンをダウンロード（推奨）**
 
-[GitHub Releases](https://github.com/modelbus/one-api-pro/releases/latest) から対応プラットフォーム（Linux / macOS / Windows）の裸の実行可能ファイルをダウンロードします。解凍不要でそのまま実行できます。
+[GitHub Releases](https://github.com/opensosen-ai/one-api-next/releases/latest) から対応プラットフォーム（Linux / macOS / Windows）の裸の実行可能ファイルをダウンロードします。解凍不要でそのまま実行できます。
 
 **方法二：release.sh でワンクリックパッケージング**
 
 ```shell
-git clone https://github.com/modelbus/one-api-pro.git
-cd one-api-pro
+git clone https://github.com/opensosen-ai/one-api-next.git
+cd one-api-next
 ./release.sh            # マルチプラットフォームのパッケージング、成果物は dist/ に出力
 ```
 
 **方法三：ソースからコンパイル**
 
 ```shell
-git clone https://github.com/modelbus/one-api-pro.git
-cd one-api-pro
+git clone https://github.com/opensosen-ai/one-api-next.git
+cd one-api-next
 
 # フロントエンドをビルド（Vue 3 管理画面、web/THEMES に従って順次ビルド）
 cd web
@@ -430,14 +422,14 @@ sh build.sh
 
 # バックエンドをビルド（注意：最新のフロントエンド成果物を組み込むため、必ずフロントエンドのビルド後に実行）
 cd ..
-go build -ldflags "-s -w" -o one-api-pro
+go build -ldflags "-s -w" -o one-api-next
 ```
 
 #### 2. 実行
 
 ```shell
-chmod u+x one-api-pro
-./one-api-pro --port 3000 --log-dir ./logs
+chmod u+x one-api-next
+./one-api-next --port 3000 --log-dir ./logs
 ```
 
 #### 3. アクセス
@@ -457,7 +449,7 @@ chmod u+x one-api-pro
 
 ### 🌐 分散クラスタデプロイ
 
-クラスタモードでは、複数のノードがそれぞれ独立した One Api Pro + MySQL をデプロイし、アプリケーション層のイベント同期でデータ相互信頼を実現できます。データベース共有は不要です。
+クラスタモードでは、複数のノードがそれぞれ独立した one-api-next + MySQL をデプロイし、アプリケーション層のイベント同期でデータ相互信頼を実現できます。データベース共有は不要です。
 
 > **適用シナリオ**：グローバルな複数地域デプロイ、最寄りアクセスによる遅延削減、高可用性・災害復旧、複数ノードの負荷分散。
 
@@ -472,7 +464,7 @@ chmod u+x one-api-pro
             │              │              │
      ┌──────┴──────┐ ┌────┴───────┐ ┌───┴────────┐
      │  Node A     │ │  Node B     │ │  Node C     │
-     │ (one-api-pro)   │ │ (one-api-pro)   │ │ (one-api-pro)   │
+     │ (one-api-next)   │ │ (one-api-next)   │ │ (one-api-next)   │
      │ + MySQL     │ │ + MySQL     │ │ + MySQL     │
      │ + Redis     │ │ + Redis     │ │ + Redis     │
      └──────┬──────┘ └─────┬──────┘ └────┬────────┘
@@ -567,13 +559,13 @@ curl -H "X-Cluster-Secret: your-secret" \
 
 以下は 3 ノードクラスタの完全な `.env` 設定例です。各ノードは独立した MySQL と Redis インスタンスを使用し、ポートとパスはそれぞれ異なります。
 
-**ノード 1 — 中国ノード（`/opt/one-api-pro/node1/.env`）：**
+**ノード 1 — 中国ノード（`/opt/one-api-next/node1/.env`）：**
 ```bash
 # ========================
 # 基本設定
 # ========================
 PORT=3000
-SYSTEM_NAME=One Api Pro Cluster
+SYSTEM_NAME=one-api-next Cluster
 
 # ========================
 # データベース（独立した MySQL インスタンス）
@@ -610,11 +602,11 @@ CLUSTER_SYNC_LOGS=true
 CLUSTER_BATCH_SIZE=50
 ```
 
-**ノード 2 — 米国ノード（`/opt/one-api-pro/node2/.env`）：**
+**ノード 2 — 米国ノード（`/opt/one-api-next/node2/.env`）：**
 ```bash
 # 基本設定
 PORT=3001
-SYSTEM_NAME=One Api Pro Cluster
+SYSTEM_NAME=one-api-next Cluster
 
 # データベース（独立した MySQL インスタンス。ポートまたはマシンがノード 1 と異なる）
 SQL_DSN=root:password@tcp(127.0.0.1:3306)/oneapi_node2?charset=utf8mb4&parseTime=True&loc=Local
@@ -633,11 +625,11 @@ CLUSTER_SECRET=your-strong-shared-secret-key-change-me   # ノード 1 と完全
 CLUSTER_SEEDS=https://cn.example.com
 ```
 
-**ノード 3 — 欧州ノード（`/opt/one-api-pro/node3/.env`）：**
+**ノード 3 — 欧州ノード（`/opt/one-api-next/node3/.env`）：**
 ```bash
 # 基本設定
 PORT=3002
-SYSTEM_NAME=One Api Pro Cluster
+SYSTEM_NAME=one-api-next Cluster
 
 # データベース
 SQL_DSN=root:password@tcp(127.0.0.1:3306)/oneapi_node3?charset=utf8mb4&parseTime=True&loc=Local
@@ -675,13 +667,13 @@ CLUSTER_SEEDS=https://cn.example.com
 
 ```bash
 # ノード 1
-./one-api-pro --env /opt/one-api-pro/node1/.env --port 3000
+./one-api-next --env /opt/one-api-next/node1/.env --port 3000
 
 # ノード 2
-./one-api-pro --env /opt/one-api-pro/node2/.env --port 3001
+./one-api-next --env /opt/one-api-next/node2/.env --port 3001
 
 # ノード 3
-./one-api-pro --env /opt/one-api-pro/node3/.env --port 3002
+./one-api-next --env /opt/one-api-next/node3/.env --port 3002
 ```
 
 **6. 起動順序**
@@ -827,7 +819,7 @@ Admin がノードを削除するとき、**物理的に削除せず** `disabled
 | 新規ノードがクラスタに参加 | ❌ | DBA が手動で `mysqldump` 初期化 |
 | ノードが長期オフライン後に復旧 | ❌ | DBA が手動で `mysqldump` を補完 |
 
-デプロイ後にアクセスして空白ページが表示される場合は、[#97](https://github.com/modelbus/one-api-pro/issues/97) を参照してください。
+デプロイ後にアクセスして空白ページが表示される場合は、[#97](https://github.com/opensosen-ai/one-api-next/issues/97) を参照してください。
 
 ---
 
@@ -872,7 +864,7 @@ Admin がノードを削除するとき、**物理的に削除せず** `disabled
 - [ ] 使用量アラートと通知チャネルの拡張（DingTalk / 飛書 / 企業微信など）
 - [ ] より多くのモデルプラットフォームの継続的な連携
 
-> 💡 PR や Issue の提出を歓迎します。詳しくは [Issues](https://github.com/modelbus/one-api-pro/issues) を参照してください。
+> 💡 PR や Issue の提出を歓迎します。詳しくは [Issues](https://github.com/opensosen-ai/one-api-next/issues) を参照してください。
 
 ---
 
