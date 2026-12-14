@@ -85,7 +85,7 @@ jobs:
             type=semver,pattern={{major}}
           labels: |
             org.opencontainers.image.title=one-api-next
-            org.opencontainers.image.description=One API Pro - OpenAI API management & relay
+            org.opencontainers.image.description=one-api-next - OpenAI API management & relay
             org.opencontainers.image.source=https://github.com/${{ github.repository }}
             org.opencontainers.image.licenses=MIT
             org.opencontainers.image.revision=${{ github.sha }}
