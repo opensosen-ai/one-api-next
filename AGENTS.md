@@ -1,4 +1,4 @@
-# AGENTS.md — One API Pro 开发规范 / Development Conventions
+# AGENTS.md — one-api-next 开发规范 / Development Conventions
 
 > 面向所有 Agent 与贡献者 / For all agents and contributors
 >
@@ -22,7 +22,7 @@
 ## 1. 项目结构 / Project Layout
 
 ```
-one-api-pro/
+one-api-next/
 ├── cmd/                  命令行工具 / CLI tools
 ├── common/               公共库：config、helper、payment 等
 │   ├── config/           运行时配置
