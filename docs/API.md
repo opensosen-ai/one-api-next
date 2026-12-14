@@ -1,4 +1,4 @@
-# One Api Pro 接口文档
+# one-api-next 接口文档
 
 > 基础URL: `http://<host>:<port>/api`
 >
@@ -41,7 +41,7 @@
 
 ## 附录 A：鉴权机制
 
-One Api Pro 支持两种鉴权方式：**Cookie Session** 和 **Access Token**。不同接口使用不同的鉴权方式。
+one-api-next 支持两种鉴权方式：**Cookie Session** 和 **Access Token**。不同接口使用不同的鉴权方式。
 
 ### A.1 Cookie Session 鉴权
 
@@ -1580,7 +1580,7 @@ key 为模型名称，value 为 `ModelLimitRule` 对象：
       "id": "gpt-4o",
       "object": "model",
       "created": 1718000000,
-      "owned_by": "one-api-pro"
+      "owned_by": "one-api-next"
     }
   ]
 }
