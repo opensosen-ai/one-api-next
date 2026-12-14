@@ -1,10 +1,10 @@
 # 安全政策（Security Policy / 安全问题报告）
 
-本项目基于 [songquanpeng/one-api](https://github.com/songquanpeng/one-api) 向后迭代；来源见 [血缘记录](docs/UPSTREAM.md)。
+本项目是一个企业级 AI API 网关；项目基线与来源说明见 [docs/UPSTREAM.md](docs/UPSTREAM.md)。
 
 ## 支持范围
 
-优先处理 one-api-next 当前主干可复现的安全问题。版本以 `VERSION` 和提交 SHA 为准；不承诺为所有历史版本提供回补。若问题也影响原始 one-api 或 one-api-pro，鼓励通过对应上游的私密渠道协调报告。
+优先处理 one-api-next 当前主干可复现的安全问题。版本以 `VERSION` 和提交 SHA 为准；不承诺为所有历史版本提供回补。
 
 ## 如何报告安全漏洞
 
@@ -46,11 +46,11 @@
 - 上游 API key 因管理员自己泄露/配置错误导致的滥用；
 - 纯粹的速率限制缺失、暴力破解弱口令（属加固建议，走普通 Issue）；
 - 社工、钓鱼、物理访问，以及针对第三方上游客网的攻击；
-- 已经公开且上游基线同样存在的历史问题（仍欢迎报告，按低优先级处理）。
+- 已经公开且项目基线同样存在的历史问题（仍欢迎报告，按低优先级处理）。
 
 ## 加固建议（Hardening，非漏洞）
 
-生产部署请至少：容器只读 + 非 root 运行、`SESSION_SECRET` 显式设置、数据库与 Redis 不暴露公网、管理后台加 IP 白名单/反代认证、定期轮换全部上游渠道 key。当前部署说明见 [README.md](./README.md) 与 [docs](./docs/)；[README.upstream.md](./README.upstream.md) 仅作原始上游历史参考。
+生产部署请至少：容器只读 + 非 root 运行、`SESSION_SECRET` 显式设置、数据库与 Redis 不暴露公网、管理后台加 IP 白名单/反代认证、定期轮换全部上游渠道 key。当前部署说明见 [README.md](./README.md) 与 [docs](./docs/)。
 
 ## 致谢
 
