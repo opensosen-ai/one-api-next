@@ -1,20 +1,12 @@
 <p align="center">
-  <img src="../docs/logo.png" width="150" height="150" alt="one-api-pro logo">
+  <img src="../docs/logo.png" width="150" height="150" alt="one-api-next logo">
 </p>
 
 <p align="center">
-  <strong>OneAPI</strong> Pro · 基於 Go 語言打造的企業級 AI API Gateway
+  <strong>one-api-next</strong> · 基於 Go 語言打造的企業級 AI API Gateway
 </p>
 <p align="center">
   本項目由 one-api-next 項目獨立開發與維護，採用 Go + Vue 3 打造企業級 AI API 閘道。
-</p>
-
-<p align="center">
-  👉 <strong>查看線上 Demo</strong>：<a href="http://demo.one-api.pro">http://demo.one-api.pro</a>
-  &nbsp;·&nbsp;
-  👉 <strong>演示帳號</strong>：<code>root</code> / <code>123456</code>
-  &nbsp;·&nbsp;
-  👉 <strong>開發與使用文件</strong>：<a href="http://doc.one-api.pro/">http://doc.one-api.pro/</a>
 </p>
 
 <p align="center">
@@ -71,11 +63,11 @@
 
 ### 1. 取得可執行檔
 
-從 [GitHub Releases](https://github.com/modelbus/one-api-pro/releases/latest) 下載預編譯版本，或從原始碼編譯：
+從 [GitHub Releases](https://github.com/opensosen-ai/one-api-next/releases/latest) 下載預編譯版本，或從原始碼編譯：
 
 ```bash
-git clone https://github.com/modelbus/one-api-pro.git
-cd one-api-pro
+git clone https://github.com/opensosen-ai/one-api-next.git
+cd one-api-next
 ```
 
 ### 2.（原始碼構建）構建 Vue 3 前端
@@ -91,7 +83,7 @@ cd ..
 > 後端必須在前端構建完成之後再編譯，以便嵌入最新前端產物。
 
 ```bash
-go build -ldflags "-s -w" -o one-api-pro
+go build -ldflags "-s -w" -o one-api-next
 ```
 
 ### 4.（可選）一鍵打包多平台
@@ -109,11 +101,11 @@ go build -ldflags "-s -w" -o one-api-pro
 打包產物為**靜態編譯的裸可執行檔**（無需解壓縮，直接執行），輸出到 `dist/` 目錄：
 
 ```
-dist/one-api-pro-linux-amd64
-dist/one-api-pro-linux-arm64
-dist/one-api-pro-windows-amd64.exe
-dist/one-api-pro-darwin-amd64
-dist/one-api-pro-darwin-arm64
+dist/one-api-next-linux-amd64
+dist/one-api-next-linux-arm64
+dist/one-api-next-windows-amd64.exe
+dist/one-api-next-darwin-amd64
+dist/one-api-next-darwin-arm64
 ```
 
 > 其中 `linux-*` 為靜態連結，適用於 CentOS / Ubuntu。GitHub Releases 由 `.github/workflows/release.yml` 在推送 `v*` tag 時自動構建發布，與本機 `release.sh` 輸出邏輯一致。
@@ -121,7 +113,7 @@ dist/one-api-pro-darwin-arm64
 ### 5. 啟動
 
 ```bash
-./one-api-pro --port 3000 --log-dir ./logs
+./one-api-next --port 3000 --log-dir ./logs
 ```
 
 造訪 `http://localhost:3000`，使用初始帳號 `root / 123456` 登入。
@@ -165,7 +157,7 @@ dist/one-api-pro-darwin-arm64
 
 ## ✨ 功能亮點
 
-One Api Pro 是**企業級 AI API 閘道**，以 Go 語言 + Vue 3 全新打造，具備架構級重構與企業級增強。
+one-api-next 是**企業級 AI API 閘道**，以 Go 語言 + Vue 3 全新打造，具備架構級重構與企業級增強。
 
 ### 🖥️ 視覺化儀表板
 
@@ -226,9 +218,9 @@ One Api Pro 是**企業級 AI API 閘道**，以 Go 語言 + Vue 3 全新打造�
 
 ## 🔥 對比 one-api
 
-| 對比維度 | one-api | one-api-pro |
+| 對比維度 | one-api | one-api-next |
 | --- | --- | --- |
-| 項目名稱 | one-api | one-api-pro |
+| 項目名稱 | one-api | one-api-next |
 | Adaptor 架構 | 集中式常數管理（channeltype/define.go 56 行 iota + url.go 平行陣列 + helper.go 雙層 switch），新增供應商必須修改 4 個框架檔案 | 自註冊機制（registry + register.go），新增供應商只需建立套件 + 註冊即可，框架程式碼零修改 |
 | 權限精細化 | 管理員與一般使用者權限邊界模糊，任何人都可透過 API 操作設定項 | 分級權限體系，修復 API 權限漏洞，精細化管理員操作權限 |
 | 訂閱模式 | 無套餐／訂閱體系 | 完整套餐訂閱 + 週期限頻 + 按模型管控 |
@@ -268,7 +260,7 @@ One Api Pro 是**企業級 AI API 閘道**，以 Go 語言 + Vue 3 全新打造�
 
 ### 🔧 環境變數
 
-> One Api Pro 支援從 `.env` 檔案中讀取環境變數，請參照 `.env.example` 檔案，使用時請將其重新命名為 `.env`。也可透過 `--env` 參數指定設定檔路徑（支援相對路徑），詳見命令列參數一節。
+> one-api-next 支援從 `.env` 檔案中讀取環境變數，請參照 `.env.example` 檔案，使用時請將其重新命名為 `.env`。也可透過 `--env` 參數指定設定檔路徑（支援相對路徑），詳見命令列參數一節。
 
 1. `REDIS_CONN_STRING`：設定後將把 Redis 用作快取。
    + 範例：`REDIS_CONN_STRING=redis://default:redispw@localhost:49153`
@@ -323,7 +315,7 @@ One Api Pro 是**企業級 AI API 閘道**，以 Go 語言 + Vue 3 全新打造�
 19. `USER_CONTENT_REQUEST_PROXY`：設定後使用此代理來請求使用者上傳的內容，例如圖片。
 20. `SQLITE_BUSY_TIMEOUT`：SQLite 鎖等待逾時設定，單位為毫秒，預設 `3000`。
 21. `GEMINI_SAFETY_SETTING`：Gemini 的安全設定，預設 `BLOCK_NONE`。
-22. `GEMINI_VERSION`：One Api Pro 所使用的 Gemini 版本，預設為 `v1`。
+22. `GEMINI_VERSION`：one-api-next 所使用的 Gemini 版本，預設為 `v1`。
 23. `THEME`：系統的主題設定，預設為 `default-pro`（Vue 3 管理後台），也可切換為 `default` / `berry` / `air`（舊 React 主題），具體可選值請參考[此處](../web/README.md)。
 24. `ENABLE_METRIC`：是否依請求成功率停用通道，預設不啟用，可選值為 `true` 和 `false`。
 25. `METRIC_QUEUE_SIZE`：請求成功率統計佇列大小，預設為 `10`。
@@ -366,22 +358,22 @@ One Api Pro 是**企業級 AI API 閘道**，以 Go 語言 + Vue 3 全新打造�
    + 範例：`--log-dir ./logs`
 3. `--env <env_file_path>`: 指定設定檔路徑，支援相對路徑和絕對路徑。未指定時自動載入目前目錄的 `.env` 檔案。
    + 範例：`--env ./config.env`
-   + 範例：`--env /etc/one-api-pro/production.env`
+   + 範例：`--env /etc/one-api-next/production.env`
    + 多實例部署範例：
      ```bash
-     ./one-api-pro --env ./instances/instance1.env --port 3001 &
-     ./one-api-pro --env ./instances/instance2.env --port 3002 &
+     ./one-api-next --env ./instances/instance1.env --port 3001 &
+     ./one-api-next --env ./instances/instance2.env --port 3002 &
      ```
    + 設定優先級：命令列參數 > 系統環境變數 > `--env` 指定的設定檔 > 預設值
 4. `--version`: 列印系統版本號並退出。
-   + 範例：`./one-api-pro --version`
+   + 範例：`./one-api-next --version`
    + 版本號來源（優先級由高到低）：
      1. 目前工作目錄或可執行檔同目錄下的 `VERSION` 檔案（自動相容有無 `v` 前綴，如 `0.0.2` 或 `v0.0.2`）；
      2. 編譯時透過 `-ldflags "-X .../common.Version=..."` 注入的版本號（`release.sh` 與 CI 均會自動注入）；
      3. 原始碼中的預設值 `common/constants.go`。
    + 因此只需維護根目錄的 `VERSION` 檔案一處，即可讓 `--version`、啟動日誌、`/api/status` 接口與前端儀表板顯示的版本號保持一致。
 5. `--help`: 檢視命令的使用說明與參數說明。
-   + 範例：`./one-api-pro --help`
+   + 範例：`./one-api-next --help`
 
 ---
 
@@ -408,21 +400,21 @@ One Api Pro 是**企業級 AI API 閘道**，以 Go 語言 + Vue 3 全新打造�
 
 **方式一：下載預編譯版本（推薦）**
 
-從 [GitHub Releases](https://github.com/modelbus/one-api-pro/releases/latest) 下載對應平台的裸可執行檔（Linux / macOS / Windows），無需解壓縮即可直接執行。
+從 [GitHub Releases](https://github.com/opensosen-ai/one-api-next/releases/latest) 下載對應平台的裸可執行檔（Linux / macOS / Windows），無需解壓縮即可直接執行。
 
 **方式二：使用 release.sh 一鍵打包**
 
 ```shell
-git clone https://github.com/modelbus/one-api-pro.git
-cd one-api-pro
+git clone https://github.com/opensosen-ai/one-api-next.git
+cd one-api-next
 ./release.sh            # 多平台打包，產物輸出到 dist/ 目錄
 ```
 
 **方式三：從原始碼編譯**
 
 ```shell
-git clone https://github.com/modelbus/one-api-pro.git
-cd one-api-pro
+git clone https://github.com/opensosen-ai/one-api-next.git
+cd one-api-next
 
 # 構建前端（Vue 3 管理後台，依序構建 web/THEMES）
 cd web
@@ -430,14 +422,14 @@ sh build.sh
 
 # 構建後端（注意：必須在構建前端之後執行，以便嵌入最新前端產物）
 cd ..
-go build -ldflags "-s -w" -o one-api-pro
+go build -ldflags "-s -w" -o one-api-next
 ```
 
 #### 2. 執行
 
 ```shell
-chmod u+x one-api-pro
-./one-api-pro --port 3000 --log-dir ./logs
+chmod u+x one-api-next
+./one-api-next --port 3000 --log-dir ./logs
 ```
 
 #### 3. 存取
@@ -457,7 +449,7 @@ chmod u+x one-api-pro
 
 ### 🌐 集群部署（去中心化多活）
 
-集群模式允許多個節點各自部署獨立的 One Api Pro + MySQL，透過應用層事件同步實現資料互信，無需共用資料庫。
+集群模式允許多個節點各自部署獨立的 one-api-next + MySQL，透過應用層事件同步實現資料互信，無需共用資料庫。
 
 > **適用場景**：全球多地域部署、就近存取降低延遲、高可用容災、多節點負載均衡。
 
@@ -472,7 +464,7 @@ chmod u+x one-api-pro
             │              │              │
      ┌──────┴──────┐ ┌────┴───────┐ ┌───┴────────┐
      │  Node A     │ │  Node B     │ │  Node C     │
-     │ (one-api-pro)   │ │ (one-api-pro)   │ │ (one-api-pro)   │
+     │ (one-api-next)   │ │ (one-api-next)   │ │ (one-api-next)   │
      │ + MySQL     │ │ + MySQL     │ │ + MySQL     │
      │ + Redis     │ │ + Redis     │ │ + Redis     │
      └──────┬──────┘ └─────┬──────┘ └────┬────────┘
@@ -567,13 +559,13 @@ curl -H "X-Cluster-Secret: your-secret" \
 
 以下是 3 節點集群的完整 `.env` 設定範例。每個節點都使用獨立的 MySQL 與 Redis 實例，連接埠與路徑各不相同。
 
-**節點 1 — 中國節點（`/opt/one-api-pro/node1/.env`）：**
+**節點 1 — 中國節點（`/opt/one-api-next/node1/.env`）：**
 ```bash
 # ========================
 # 基礎設定
 # ========================
 PORT=3000
-SYSTEM_NAME=One Api Pro Cluster
+SYSTEM_NAME=one-api-next Cluster
 
 # ========================
 # 資料庫（獨立 MySQL 實例）
@@ -610,11 +602,11 @@ CLUSTER_SYNC_LOGS=true
 CLUSTER_BATCH_SIZE=50
 ```
 
-**節點 2 — 美國節點（`/opt/one-api-pro/node2/.env`）：**
+**節點 2 — 美國節點（`/opt/one-api-next/node2/.env`）：**
 ```bash
 # 基礎設定
 PORT=3001
-SYSTEM_NAME=One Api Pro Cluster
+SYSTEM_NAME=one-api-next Cluster
 
 # 資料庫（獨立 MySQL 實例，連接埠或機器與節點 1 不同）
 SQL_DSN=root:password@tcp(127.0.0.1:3306)/oneapi_node2?charset=utf8mb4&parseTime=True&loc=Local
@@ -633,11 +625,11 @@ CLUSTER_SECRET=your-strong-shared-secret-key-change-me   # 必須與節點 1 完
 CLUSTER_SEEDS=https://cn.example.com
 ```
 
-**節點 3 — 歐洲節點（`/opt/one-api-pro/node3/.env`）：**
+**節點 3 — 歐洲節點（`/opt/one-api-next/node3/.env`）：**
 ```bash
 # 基礎設定
 PORT=3002
-SYSTEM_NAME=One Api Pro Cluster
+SYSTEM_NAME=one-api-next Cluster
 
 # 資料庫
 SQL_DSN=root:password@tcp(127.0.0.1:3306)/oneapi_node3?charset=utf8mb4&parseTime=True&loc=Local
@@ -675,13 +667,13 @@ CLUSTER_SEEDS=https://cn.example.com
 
 ```bash
 # 節點 1
-./one-api-pro --env /opt/one-api-pro/node1/.env --port 3000
+./one-api-next --env /opt/one-api-next/node1/.env --port 3000
 
 # 節點 2
-./one-api-pro --env /opt/one-api-pro/node2/.env --port 3001
+./one-api-next --env /opt/one-api-next/node2/.env --port 3001
 
 # 節點 3
-./one-api-pro --env /opt/one-api-pro/node3/.env --port 3002
+./one-api-next --env /opt/one-api-next/node3/.env --port 3002
 ```
 
 **6. 啟動順序**
@@ -827,7 +819,7 @@ Admin 刪除節點時**不實際刪除**記錄，而是設定 `disabled = true`�
 | 新節點加入集群 | ❌ | DBA 手動 `mysqldump` 初始化 |
 | 節點長期離線後恢復 | ❌ | DBA 手動 `mysqldump` 補齊 |
 
-如果部署後存取出現空白頁面，請詳見 [#97](https://github.com/modelbus/one-api-pro/issues/97)。
+如果部署後存取出現空白頁面，請詳見 [#97](https://github.com/opensosen-ai/one-api-next/issues/97)。
 
 ---
 
@@ -872,7 +864,7 @@ Admin 刪除節點時**不實際刪除**記錄，而是設定 `disabled = true`�
 - [ ] 用量告警與通知通道擴充（釘釘／飛書／企業微信等）
 - [ ] 更多模型平台的持續接入
 
-> 💡 歡迎提交 PR 或 Issue 參與共建，請詳見 [Issues](https://github.com/modelbus/one-api-pro/issues)。
+> 💡 歡迎提交 PR 或 Issue 參與共建，請詳見 [Issues](https://github.com/opensosen-ai/one-api-next/issues)。
 
 ---
 
