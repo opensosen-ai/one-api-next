@@ -6,7 +6,7 @@
   <strong>OneAPI</strong> Pro · 基于Go语言的企业级 AI API Gateway
 </p>
 <p align="center">
-  本项目基于 <a href="https://github.com/songquanpeng/one-api">one-api</a> 深度重构开发，感谢原作者的开源贡献。
+  本项目由 one-api-next 项目独立开发与维护，采用 Go + Vue 3 打造企业级 AI API 网关。
 </p>
 
 <p align="center">
@@ -167,7 +167,7 @@ dist/one-api-pro-darwin-arm64
 
 ## ✨ 功能亮点
 
-One Api Pro 是一个**企业级 AI API 网关**，基于 Go 语言 + Vue 3 全新打造，在保留原版 one-api 全部功能的基础上，进行了架构级重构与企业级增强。
+One Api Pro 是一个**企业级 AI API 网关**，基于 Go 语言 + Vue 3 全新打造，具备架构级重构与企业级增强。
 
 ### 🖥️ 可视化仪表盘
 
@@ -295,7 +295,7 @@ One Api Pro 是一个**企业级 AI API 网关**，基于 Go 语言 + Vue 3 全�
      + `SQL_CONN_MAX_LIFETIME`：连接的最大生命周期，默认为 `60`，单位分钟。
 4. `LOG_SQL_DSN`：设置之后将为 `logs` 表使用独立的数据库，请使用 MySQL 或 PostgreSQL。
 5. `FRONTEND_BASE_URL`：设置之后将重定向页面请求到指定的地址，仅限从服务器设置。
-   + 例子：`FRONTEND_BASE_URL=https://openai.justsong.cn`
+   + 例子：`FRONTEND_BASE_URL=https://api.example.com`
 6. `MEMORY_CACHE_ENABLED`：启用内存缓存，会导致用户额度的更新存在一定的延迟，可选值为 `true` 和 `false`，未设置则默认为 `false`。
    + 例子：`MEMORY_CACHE_ENABLED=true`
 7. `SYNC_FREQUENCY`：在启用缓存的情况下与数据库同步配置的频率，单位为秒，默认为 `600` 秒。
