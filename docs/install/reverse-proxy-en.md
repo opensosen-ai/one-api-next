@@ -14,7 +14,7 @@ order: 8
 Exposing the container port directly is unsafe. The reverse proxy handles:
 
 - **TLS termination**: decrypt HTTPS, proxy plain HTTP to the container.
-- **Real client IP**: let One API Pro see the real IP (rate limiting / auditing).
+- **Real client IP**: let one-api-next see the real IP (rate limiting / auditing).
 - **HSTS / security headers**.
 - **Streaming passthrough**: `/v1/chat/completions` is SSE; do NOT buffer.
 
