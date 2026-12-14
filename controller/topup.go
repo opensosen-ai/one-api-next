@@ -88,7 +88,7 @@ func CreateTopupOrder(c *gin.Context) {
 		return
 	}
 
-	payInfo := buildPayInfo(req.PayMethod, order.OrderNo, order.Amount, "余额充值")
+	payInfo := buildPayInfo(req.PayMethod, order.OrderNo, order.Amount, "余额充值", c.ClientIP())
 
 	// bonus_quota 在 API 边界统一换算为「元」（见 quota_dto.go）。
 	c.JSON(http.StatusOK, gin.H{
