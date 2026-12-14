@@ -7,7 +7,6 @@
 | 版本 | 支持状态 | 说明 |
 |---|---|---|
 | `v0.6.11-next.x`（本项目） | ✅ 支持 | one-api-next 当前主干 |
-| 上游 `songquanpeng/one-api` 各版本 | ⚠️ 见下 | 上游自 2025-02 停更；若漏洞同时存在于上游基线代码，欢迎同时抄送上游维护者 |
 
 ## 如何报告安全漏洞（Reporting a Vulnerability）
 
@@ -54,7 +53,7 @@
 
 ## 加固建议（Hardening，非漏洞）
 
-生产部署请至少：容器只读 + 非 root 运行、`SESSION_SECRET` 显式设置、数据库与 Redis 不暴露公网、管理后台加 IP 白名单/反代认证、定期轮换全部上游渠道 key。详见 [README.upstream.md](./README.upstream.md) 部署章节。
+生产部署请至少：容器只读 + 非 root 运行、`SESSION_SECRET` 显式设置、数据库与 Redis 不暴露公网、管理后台加 IP 白名单/反代认证、定期轮换全部上游渠道 key。详见 [README.md](./README.md) 部署章节。
 
 ## 致谢
 
