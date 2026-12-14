@@ -12,7 +12,7 @@ order: 6
 ## Before
 
 1. **Back up the database** — see [Backup & Restore](./backup-restore).
-2. **Read the [CHANGELOG](https://github.com/modelbus/one-api-pro/blob/main/CHANGELOG)** for the "Upgrade Notes" section of the target version.
+2. **Read the [CHANGELOG](https://github.com/opensosen-ai/one-api-next/blob/main/CHANGELOG)** for the "Upgrade Notes" section of the target version.
 3. **Check breaking changes** — incompatible fields, endpoints, config keys.
 
 ## Upgrade paths
@@ -20,20 +20,20 @@ order: 6
 ### Docker / docker-compose
 
 ```bash
-docker compose pull one-api-pro
+docker compose pull one-api-next
 docker compose up -d
 ```
 
-Only the one-api-pro container restarts. Volumes (`./data`, `./mysql-data`) are preserved.
+Only the one-api-next container restarts. Volumes (`./data`, `./mysql-data`) are preserved.
 
 ### Source build
 
 ```bash
 git pull
 cd web/default-pro && pnpm install && pnpm build && cd ../..
-go build -o one-api-pro .
-systemctl stop one-api-pro
-systemctl start one-api-pro
+go build -o one-api-next .
+systemctl stop one-api-next
+systemctl start one-api-next
 ```
 
 ### Pre-built binary
@@ -53,7 +53,7 @@ If it fails, look at the specific error (usually a column-type conflict).
 
 ## After
 
-1. **Re-read [CHANGELOG](https://github.com/modelbus/one-api-pro/blob/main/CHANGELOG) "Upgrade Notes"**.
+1. **Re-read [CHANGELOG](https://github.com/opensosen-ai/one-api-next/blob/main/CHANGELOG) "Upgrade Notes"**.
 2. **Check Admin → Dashboard** — compare success rates before/after.
 3. **Sample a few call logs** — confirm behavior is as expected.
 4. **New features**: some versions require manual config in Admin → System Settings (the CHANGELOG will mention it).
