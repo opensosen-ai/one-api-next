@@ -40,6 +40,7 @@ const base = {
       redeem: '兑换',
       plans: '套餐',
       orders: '订单',
+      modelMarket: '模型广场',
     },
     layout: {
       breadcrumbHome: '首页',
@@ -652,6 +653,7 @@ const base = {
       log: '日志',
       subscription: '订阅',
       plans: '套餐',
+      modelMarket: '模型广场',
       orders: '订单',
       setting: '设置',
       systemSetting: '系统设置',
@@ -708,6 +710,7 @@ const base = {
       redeem: 'Redeem',
       plans: 'Plans',
       orders: 'Orders',
+      modelMarket: 'Model Marketplace',
     },
     layout: {
       breadcrumbHome: 'Home',
@@ -1318,6 +1321,7 @@ const base = {
       subscription: 'Subscription',
       plans: 'Plans',
       orders: 'Orders',
+      modelMarket: 'Model Marketplace',
       setting: 'Settings',
       systemSetting: 'System Settings',
       clusterSetting: 'Cluster Settings',
