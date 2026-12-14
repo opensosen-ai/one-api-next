@@ -6,7 +6,7 @@
   <strong>OneAPI</strong> Pro · Go 言語で構築されたエンタープライズ向け AI API Gateway
 </p>
 <p align="center">
-  <a href="https://github.com/songquanpeng/one-api">one-api</a> を深くリファクタリングして開発されました。原作者のオープンソースへの貢献に感謝します。
+  one-api-next プロジェクトが独自に開発・保守するエンタープライズ向け AI API ゲートウェイです（Go + Vue 3）。
 </p>
 
 <p align="center">
@@ -165,7 +165,7 @@ dist/one-api-pro-darwin-arm64
 
 ## ✨ 機能ハイライト
 
-One Api Pro は**エンタープライズ向け AI API ゲートウェイ**であり、Go 言語 + Vue 3 で新たに構築されました。オリジナルの one-api の全機能を維持した上で、アーキテクチャレベルのリファクタリングとエンタープライズ向けの強化が施されています。
+One Api Pro は**エンタープライズ向け AI API ゲートウェイ**であり、Go 言語 + Vue 3 で新たに構築されました。アーキテクチャレベルのリファクタリングとエンタープライズ向けの強化が施されています。
 
 ### 🖥️ ビジュアルダッシュボード
 
@@ -293,7 +293,7 @@ One Api Pro は**エンタープライズ向け AI API ゲートウェイ**で�
      - `SQL_CONN_MAX_LIFETIME`：接続の最大ライフタイム、デフォルトは `60`、単位は分。
 4. `LOG_SQL_DSN`：設定後、`logs` テーブル用に独立したデータベースを使用します。MySQL または PostgreSQL を使用してください。
 5. `FRONTEND_BASE_URL`：設定後、ページリクエストを指定されたアドレスにリダイレクトします。サーバーからのみ設定可能です。
-   - 例：`FRONTEND_BASE_URL=https://openai.justsong.cn`
+   - 例：`FRONTEND_BASE_URL=https://api.example.com`
 6. `MEMORY_CACHE_ENABLED`：メモリキャッシュを有効にします。ユーザー額度の更新に一定の遅延が生じます。`true` と `false` を選択でき、未設定の場合は `false` になります。
    - 例：`MEMORY_CACHE_ENABLED=true`
 7. `SYNC_FREQUENCY`：キャッシュを有効にした場合にデータベースと設定を同期する頻度、単位は秒、デフォルトは `600` 秒。
