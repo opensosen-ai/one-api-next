@@ -159,7 +159,7 @@
           <div class="balance-actions">
             <a class="balance-btn" @click="$router.push('/redeem')">{{ $t('dash.redeem') }}</a>
             <a class="balance-btn" @click="$router.push('/plans')">{{ $t('dash.subscribe') }}</a>
-            <a class="balance-btn" @click="onRechargeClick">{{ $t('dash.topup') }}</a>
+            <a class="balance-btn" @click="$router.push('/topup')">{{ $t('dash.topup') }}</a>
           </div>
         </div>
 
@@ -255,42 +255,6 @@
         </div>
       </a-col>
     </a-row>
-
-    <!-- 充值弹窗（v0.0.10 2026-09-06 新增） -->
-    <TopupModal
-      v-model="topupModalVisible"
-      :settings="topupSettings"
-      @success="onTopupSuccess"
-      @pay="onTopupPay"
-    />
-
-    <!-- 充值支付二维码弹窗（v0.0.10 2026-09-06 新增） -->
-    <a-modal
-      v-model:visible="qrModalVisible"
-      :footer="false"
-      :mask-closable="true"
-      :title="qrModalTitle"
-      width="420px"
-      class="payment-modal"
-    >
-      <div class="payment-modal-body">
-        <div class="qrcode-wrap">
-          <img v-if="qrcodeDataUrl" :src="qrcodeDataUrl" :alt="$t('dash.payQrAlt')" class="qrcode-img" />
-          <div v-else class="qrcode-loading">{{ qrIsTransfer ? qrModalTip : $t('dash.generatingQr') }}</div>
-        </div>
-        <div v-if="!qrIsTransfer" class="payment-tip">{{ qrModalTip }}</div>
-        <div class="payment-tip-sub">{{ $t('dash.payWithin5min') }}</div>
-        <div class="payment-order-info">
-          <div class="payment-info-row">
-            <span>{{ $t('dash.topupAmount') }}</span>
-            <span class="payment-info-price">¥{{ qrAmount }}</span>
-          </div>
-        </div>
-        <div class="payment-actions">
-          <a-button long @click="qrModalVisible = false">{{ $t('common.close') }}</a-button>
-        </div>
-      </div>
-    </a-modal>
   </div>
 </template>
 
@@ -304,14 +268,11 @@ import {
   IconCopy, IconLaunch,
 } from '@arco-design/web-vue/es/icon'
 import VChart from 'vue-echarts'
-import QRCode from 'qrcode'
 import 'echarts'
 import api from '@/api'
 import { useAuthStore } from '@/stores/auth'
 import { useStatusStore } from '@/stores/status'
 import ModelIcon from '@/components/ModelIcon.vue'
-import TopupModal from '@/components/TopupModal.vue'
-import settingApi from '@/api/setting'
 import { findProviderByName } from '@/constants/providers'
 import { formatQuota as formatQuotaYuan } from '@/utils/quota'
 
@@ -673,78 +634,6 @@ function copyLatestKey() {
   }
 }
 
-// 充值入口（v0.0.10 2026-09-06 接入在线充值弹窗）
-const topupModalVisible = ref(false)
-const topupSettings = ref(null)
-const qrModalVisible = ref(false)
-const qrcodeDataUrl = ref('')
-const qrModalTitle = ref('')
-const qrModalTip = ref('')
-const qrIsTransfer = ref(false)
-const qrAmount = ref(0)
-
-async function loadTopupSettings() {
-  try {
-    const { data } = await settingApi.getTopup()
-    if (data.success && data.data) {
-      topupSettings.value = data.data
-    } else {
-      topupSettings.value = null
-    }
-  } catch (e) {
-    topupSettings.value = null
-  }
-}
-
-async function onRechargeClick() {
-  // 每次点击都强制重新拉取最新设置，避免缓存导致管理员刚刚开启充值但页面未刷新
-  try {
-    await loadTopupSettings()
-    if (!topupSettings.value) {
-      Message.warning(t('dash.topupNoConfig'))
-      return
-    }
-    if (!topupSettings.value.enabled) {
-      Message.warning(t('dash.topupDisabled'))
-      return
-    }
-    const presetsEmpty = !topupSettings.value.presets || topupSettings.value.presets.length === 0
-    if (presetsEmpty && !topupSettings.value.allow_custom) {
-      Message.warning(t('dash.topupNoAmount'))
-      return
-    }
-    topupModalVisible.value = true
-  } catch (e) {
-    Message.error(t('dash.topupError'))
-  }
-}
-
-function formatAmount(n) { return Number(n || 0).toFixed(2) }
-
-async function onTopupPay({ url, note, payMethod, amount }) {
-  qrAmount.value = formatAmount(amount)
-  if (url) {
-    qrIsTransfer.value = false
-    qrModalTitle.value = payMethod === 'alipay' ? t('dash.alipayScanTitle') : t('dash.wechatScanTitle')
-    qrModalTip.value = payMethod === 'alipay' ? t('dash.alipayScanTip') : t('dash.wechatScanTip')
-    try {
-      qrcodeDataUrl.value = await QRCode.toDataURL(url, { width: 220, margin: 2 })
-    } catch (e) { qrcodeDataUrl.value = '' }
-  } else if (note) {
-    qrIsTransfer.value = true
-    qrModalTitle.value = t('dash.transferInfo')
-    qrModalTip.value = note
-    qrcodeDataUrl.value = ''
-  }
-  qrModalVisible.value = true
-  loadSelf() // 刷新余额
-}
-
-function onTopupSuccess() {
-  // 下单成功，提示用户去订单中心查看（pay 弹窗稍后打开）
-  loadSelf()
-}
-
 // 获取当前用户余额（/api/user/self 返回 quota）
 async function loadSelf() {
   try {
@@ -952,7 +841,6 @@ onMounted(async () => {
   if (!statusStore.loaded) await statusStore.fetchStatus()
   version.value = statusStore.status?.version || ''
   nextTick(() => loadDashboard())
-  loadTopupSettings()
 })
 </script>
 
