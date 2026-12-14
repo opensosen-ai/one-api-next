@@ -1,20 +1,12 @@
 <p align="center">
-  <img src="../docs/logo.png" width="150" height="150" alt="one-api-pro logo">
+  <img src="../docs/logo.png" width="150" height="150" alt="one-api-next logo">
 </p>
 
 <p align="center">
-  <strong>OneAPI</strong> Pro · Ein unternehmensweiter AI-API-Gateway auf Basis von Go
+  <strong>one-api-next</strong> · Ein unternehmensweiter AI-API-Gateway auf Basis von Go
 </p>
 <p align="center">
   Ein unternehmensfähiges AI-API-Gateway, das vom one-api-next-Projekt unabhängig entwickelt und gepflegt wird (Go + Vue 3).
-</p>
-
-<p align="center">
-  👉 <strong>Live-Demo ansehen</strong>: <a href="http://demo.one-api.pro">http://demo.one-api.pro</a>
-  &nbsp;·&nbsp;
-  👉 <strong>Demo-Konto</strong>: <code>root</code> / <code>123456</code>
-  &nbsp;·&nbsp;
-  👉 <strong>Entwicklungs- und Nutzungsdokumentation</strong>: <a href="http://doc.one-api.pro/">http://doc.one-api.pro/</a>
 </p>
 
 <p align="center">
@@ -71,11 +63,11 @@
 
 ### 1. Die ausführbare Datei beschaffen
 
-Lade die vorkompilierte Version von den [GitHub Releases](https://github.com/modelbus/one-api-pro/releases/latest) herunter oder kompiliere sie aus dem Quellcode:
+Lade die vorkompilierte Version von den [GitHub Releases](https://github.com/opensosen-ai/one-api-next/releases/latest) herunter oder kompiliere sie aus dem Quellcode:
 
 ```bash
-git clone https://github.com/modelbus/one-api-pro.git
-cd one-api-pro
+git clone https://github.com/opensosen-ai/one-api-next.git
+cd one-api-next
 ```
 
 ### 2. (Quellcode-Build) Vue-3-Frontend erstellen
@@ -91,7 +83,7 @@ cd ..
 > Das Backend muss nach dem Frontend kompiliert werden, damit die neuesten Frontend-Artefakte eingebettet werden.
 
 ```bash
-go build -ldflags "-s -w" -o one-api-pro
+go build -ldflags "-s -w" -o one-api-next
 ```
 
 ### 4. (Optional) One-Click-Paketierung für mehrere Plattformen
@@ -109,11 +101,11 @@ Verwende das Skript `release.sh` im Projektstamm, um in einem Schritt die Abhän
 Die Ausgabe sind **statisch verknüpfte, eigenständige ausführbare Dateien** (kein Entpacken nötig, direkt ausführbar), die in das Verzeichnis `dist/` geschrieben werden:
 
 ```
-dist/one-api-pro-linux-amd64
-dist/one-api-pro-linux-arm64
-dist/one-api-pro-windows-amd64.exe
-dist/one-api-pro-darwin-amd64
-dist/one-api-pro-darwin-arm64
+dist/one-api-next-linux-amd64
+dist/one-api-next-linux-arm64
+dist/one-api-next-windows-amd64.exe
+dist/one-api-next-darwin-amd64
+dist/one-api-next-darwin-arm64
 ```
 
 > Die `linux-*`-Binaries sind statisch verknüpft und funktionieren auf CentOS / Ubuntu. GitHub Releases werden von `.github/workflows/release.yml` automatisch erstellt und veröffentlicht, wenn ein `v*`-Tag gepusht wird – identisch zur lokalen Ausgabe von `release.sh`.
@@ -121,7 +113,7 @@ dist/one-api-pro-darwin-arm64
 ### 5. Starten
 
 ```bash
-./one-api-pro --port 3000 --log-dir ./logs
+./one-api-next --port 3000 --log-dir ./logs
 ```
 
 Rufe `http://localhost:3000` auf und melde dich mit dem Standardkonto `root / 123456` an.
@@ -165,7 +157,7 @@ Dieses Projekt wurde mit den folgenden Open-Source-Technologien aufgebaut – al
 
 ## ✨ Funktions-Highlights
 
-One Api Pro ist ein **unternehmensweiter KI-API-Gateway**, neu aufgebaut mit Go + Vue 3. Er bietet eine architektonische Neustrukturierung sowie unternehmensweite Verbesserungen.
+one-api-next ist ein **unternehmensweiter KI-API-Gateway**, neu aufgebaut mit Go + Vue 3. Er bietet eine architektonische Neustrukturierung sowie unternehmensweite Verbesserungen.
 
 ### 🖥️ Visualisiertes Dashboard
 
@@ -226,9 +218,9 @@ Unterstützt die Bereitstellung dezentraler Active-Active-Cluster. Jeder Knoten 
 
 ## 🔥 Vergleich mit one-api
 
-| Vergleichsdimension | one-api | one-api-pro |
+| Vergleichsdimension | one-api | one-api-next |
 | --- | --- | --- |
-| Projektname | one-api | one-api-pro |
+| Projektname | one-api | one-api-next |
 | Adaptor-Architektur | Zentrale Konstantenverwaltung (channeltype/define.go mit 56 Zeilen iota + parallele Arrays in url.go + zweistufiges switch in helper.go). Ein neuer Anbieter erfordert Änderungen an 4 Framework-Dateien | Selbstregistrierungsmechanismus (registry + register.go). Ein neuer Anbieter benötigt nur ein neues Paket plus eine Registrierung – ohne Änderungen am Framework-Code |
 | Rechtegranularität | Die Grenzen zwischen Admin- und Normalnutzer-Rechten sind verschwommen; jeder kann Einstellungen über die API ändern | Gestuftes Rechtesystem, behebt API-Berechtigungslücken, verfeinert die Admin-Rechte |
 | Abonnementmodus | Kein Paket-/Abonnementsystem | Vollständiges Paket-Abonnement + periodische Ratenbegrenzung + Modellkontrolle |
@@ -268,7 +260,7 @@ Du kannst es über Umgebungsvariablen oder Befehlszeilenargumente konfigurieren;
 
 ### 🔧 Umgebungsvariablen
 
-> One Api Pro liest Umgebungsvariablen aus einer `.env`-Datei. Beachte die Datei `.env.example`; benenne sie vor der Verwendung in `.env` um. Du kannst den Pfad auch über den Parameter `--env` angeben (relative und absolute Pfade werden unterstützt) – siehe Abschnitt Befehlszeilenargumente.
+> one-api-next liest Umgebungsvariablen aus einer `.env`-Datei. Beachte die Datei `.env.example`; benenne sie vor der Verwendung in `.env` um. Du kannst den Pfad auch über den Parameter `--env` angeben (relative und absolute Pfade werden unterstützt) – siehe Abschnitt Befehlszeilenargumente.
 
 1. `REDIS_CONN_STRING`: Nach der Aktivierung wird Redis als Cache verwendet.
    + Beispiel: `REDIS_CONN_STRING=redis://default:redispw@localhost:49153`
@@ -323,7 +315,7 @@ Du kannst es über Umgebungsvariablen oder Befehlszeilenargumente konfigurieren;
 19. `USER_CONTENT_REQUEST_PROXY`: Nach der Aktivierung wird dieser Proxy für benutzerdefinierte Inhalte, z. B. Bilder, verwendet.
 20. `SQLITE_BUSY_TIMEOUT`: Timeout für die SQLite-Sperrwarterei, Einheit Millisekunden, Standard `3000`.
 21. `GEMINI_SAFETY_SETTING`: Sicherheitseinstellung von Gemini, Standard `BLOCK_NONE`.
-22. `GEMINI_VERSION`: Gemini-Version, die One Api Pro verwendet, Standard `v1`.
+22. `GEMINI_VERSION`: Gemini-Version, die one-api-next verwendet, Standard `v1`.
 23. `THEME`: Theme-Einstellung des Systems, Standard `default-pro` (Vue-3-Admin-Interface); alternativ `default` / `berry` / `air` (alte React-Themes). Weitere Werte siehe [hier](../web/README.md).
 24. `ENABLE_METRIC`: Deaktiviert Kanäle basierend auf der Anfrage-Erfolgsrate, standardmäßig aus. Werte: `true` und `false`.
 25. `METRIC_QUEUE_SIZE`: Größe der Warteschlange für die Erfolgsraten-Statistik, Standard `10`.
@@ -366,22 +358,22 @@ Du kannst es über Umgebungsvariablen oder Befehlszeilenargumente konfigurieren;
    + Beispiel: `--log-dir ./logs`
 3. `--env <env_file_path>`: Legt den Pfad zur Konfigurationsdatei fest; relative und absolute Pfade werden unterstützt. Ohne Angabe wird die `.env`-Datei im aktuellen Verzeichnis geladen.
    + Beispiel: `--env ./config.env`
-   + Beispiel: `--env /etc/one-api-pro/production.env`
+   + Beispiel: `--env /etc/one-api-next/production.env`
    + Beispiel für mehrere Instanzen:
      ```bash
-     ./one-api-pro --env ./instances/instance1.env --port 3001 &
-     ./one-api-pro --env ./instances/instance2.env --port 3002 &
+     ./one-api-next --env ./instances/instance1.env --port 3001 &
+     ./one-api-next --env ./instances/instance2.env --port 3002 &
      ```
    + Konfigurationspriorität: Befehlszeilenargumente > System-Umgebungsvariablen > `--env`-Konfigurationsdatei > Standardwerte
 4. `--version`: Gibt die Systemversion aus und beendet das Programm.
-   + Beispiel: `./one-api-pro --version`
+   + Beispiel: `./one-api-next --version`
    + Versionsquellen (Priorität absteigend):
      1. Die `VERSION`-Datei im aktuellen Arbeitsverzeichnis oder im Verzeichnis der ausführbaren Datei (kompatibel mit oder ohne `v`-Präfix, z. B. `0.0.2` oder `v0.0.2`);
      2. Die zur Build-Zeit über `-ldflags "-X .../common.Version=..."` injizierte Version (`release.sh` und die CI injizieren sie automatisch);
      3. Der Standardwert im Quellcode: `common/constants.go`.
    + Daher genügt es, die `VERSION`-Datei im Projektstamm zu pflegen, damit `--version`, das Start-Log, der Endpunkt `/api/status` und die im Dashboard angezeigte Version übereinstimmen.
 5. `--help`: Zeigt die Verwendungshilfe und die Parameterbeschreibung an.
-   + Beispiel: `./one-api-pro --help`
+   + Beispiel: `./one-api-next --help`
 
 ---
 
@@ -408,21 +400,21 @@ Wähle eine der folgenden Varianten:
 
 **Variante 1: Vorkompilierte Version herunterladen (empfohlen)**
 
-Lade die eigenständige ausführbare Datei für deine Plattform (Linux / macOS / Windows) von den [GitHub Releases](https://github.com/modelbus/one-api-pro/releases/latest) herunter – ohne Entpacken direkt ausführbar.
+Lade die eigenständige ausführbare Datei für deine Plattform (Linux / macOS / Windows) von den [GitHub Releases](https://github.com/opensosen-ai/one-api-next/releases/latest) herunter – ohne Entpacken direkt ausführbar.
 
 **Variante 2: One-Click-Paketierung mit release.sh**
 
 ```shell
-git clone https://github.com/modelbus/one-api-pro.git
-cd one-api-pro
+git clone https://github.com/opensosen-ai/one-api-next.git
+cd one-api-next
 ./release.sh            # Paketierung für mehrere Plattformen, Ausgabe im dist/-Verzeichnis
 ```
 
 **Variante 3: Aus dem Quellcode kompilieren**
 
 ```shell
-git clone https://github.com/modelbus/one-api-pro.git
-cd one-api-pro
+git clone https://github.com/opensosen-ai/one-api-next.git
+cd one-api-next
 
 # Frontend erstellen (Vue-3-Admin-Interface, gemäß den Themes aus web/THEMES)
 cd web
@@ -430,14 +422,14 @@ sh build.sh
 
 # Backend erstellen (Achtung: muss NACH dem Frontend ausgeführt werden, damit die neuesten Artefakte eingebettet werden)
 cd ..
-go build -ldflags "-s -w" -o one-api-pro
+go build -ldflags "-s -w" -o one-api-next
 ```
 
 #### 2. Ausführen
 
 ```shell
-chmod u+x one-api-pro
-./one-api-pro --port 3000 --log-dir ./logs
+chmod u+x one-api-next
+./one-api-next --port 3000 --log-dir ./logs
 ```
 
 #### 3. Zugriff
@@ -457,7 +449,7 @@ Einzelheiten zur Verwendung der Umgebungsvariablen findest du [hier](#-umgebungs
 
 ### 🌐 Dezentrale Cluster-Bereitstellung
 
-Der Cluster-Modus erlaubt es mehreren Knoten, jeweils ein eigenes One Api Pro + MySQL bereitzustellen und Daten über Ereignisse auf Anwendungsebene zu synchronisieren – ohne gemeinsame Datenbank.
+Der Cluster-Modus erlaubt es mehreren Knoten, jeweils ein eigenes one-api-next + MySQL bereitzustellen und Daten über Ereignisse auf Anwendungsebene zu synchronisieren – ohne gemeinsame Datenbank.
 
 > **Anwendungsfälle**: globale Bereitstellung in mehreren Regionen, latenzarme lokale Zugriffe, Hochverfügbarkeit/Notfallwiederherstellung, Lastausgleich über mehrere Knoten.
 
@@ -472,7 +464,7 @@ Der Cluster-Modus erlaubt es mehreren Knoten, jeweils ein eigenes One Api Pro + 
             │              │              │
      ┌──────┴──────┐ ┌────┴───────┐ ┌───┴────────┐
      │  Node A     │ │  Node B     │ │  Node C     │
-     │ (one-api-pro)   │ │ (one-api-pro)   │ │ (one-api-pro)   │
+     │ (one-api-next)   │ │ (one-api-next)   │ │ (one-api-next)   │
      │ + MySQL     │ │ + MySQL     │ │ + MySQL     │
      │ + Redis     │ │ + Redis     │ │ + Redis     │
      └──────┬──────┘ └─────┬──────┘ └────┬────────┘
@@ -567,13 +559,13 @@ curl -H "X-Cluster-Secret: your-secret" \
 
 Nachfolgend ein vollständiges `.env`-Konfigurationsbeispiel für einen 3-Knoten-Cluster. Jeder Knoten nutzt eine eigene MySQL- und Redis-Instanz, mit unterschiedlichen Ports und Pfaden.
 
-**Knoten 1 – China-Knoten (`/opt/one-api-pro/node1/.env`):**
+**Knoten 1 – China-Knoten (`/opt/one-api-next/node1/.env`):**
 ```bash
 # ========================
 # Grundkonfiguration
 # ========================
 PORT=3000
-SYSTEM_NAME=One Api Pro Cluster
+SYSTEM_NAME=one-api-next Cluster
 
 # ========================
 # Datenbank (eigene MySQL-Instanz)
@@ -610,11 +602,11 @@ CLUSTER_SYNC_LOGS=true
 CLUSTER_BATCH_SIZE=50
 ```
 
-**Knoten 2 – US-Knoten (`/opt/one-api-pro/node2/.env`):**
+**Knoten 2 – US-Knoten (`/opt/one-api-next/node2/.env`):**
 ```bash
 # Grundkonfiguration
 PORT=3001
-SYSTEM_NAME=One Api Pro Cluster
+SYSTEM_NAME=one-api-next Cluster
 
 # Datenbank (eigene MySQL-Instanz, Port oder Maschine abweichend von Knoten 1)
 SQL_DSN=root:password@tcp(127.0.0.1:3306)/oneapi_node2?charset=utf8mb4&parseTime=True&loc=Local
@@ -633,11 +625,11 @@ CLUSTER_SECRET=your-strong-shared-secret-key-change-me   # muss exakt mit Knoten
 CLUSTER_SEEDS=https://cn.example.com
 ```
 
-**Knoten 3 – Europa-Knoten (`/opt/one-api-pro/node3/.env`):**
+**Knoten 3 – Europa-Knoten (`/opt/one-api-next/node3/.env`):**
 ```bash
 # Grundkonfiguration
 PORT=3002
-SYSTEM_NAME=One Api Pro Cluster
+SYSTEM_NAME=one-api-next Cluster
 
 # Datenbank
 SQL_DSN=root:password@tcp(127.0.0.1:3306)/oneapi_node3?charset=utf8mb4&parseTime=True&loc=Local
@@ -675,13 +667,13 @@ Jeder Knoten lädt seine Konfigurationsdatei über den Parameter `--env`:
 
 ```bash
 # Knoten 1
-./one-api-pro --env /opt/one-api-pro/node1/.env --port 3000
+./one-api-next --env /opt/one-api-next/node1/.env --port 3000
 
 # Knoten 2
-./one-api-pro --env /opt/one-api-pro/node2/.env --port 3001
+./one-api-next --env /opt/one-api-next/node2/.env --port 3001
 
 # Knoten 3
-./one-api-pro --env /opt/one-api-pro/node3/.env --port 3002
+./one-api-next --env /opt/one-api-next/node3/.env --port 3002
 ```
 
 **6. Startreihenfolge**
@@ -827,7 +819,7 @@ Beim Löschen eines Knotens **löscht** der Admin den Datensatz **nicht physisch
 | Neuer Knoten tritt dem Cluster bei | ❌ | DBA initialisiert manuell mit `mysqldump` |
 | Knoten nach langer Offline-Phase wieder da | ❌ | DBA ergänzt manuell mit `mysqldump` |
 
-Wenn nach der Bereitstellung eine leere Seite erscheint, siehe [#97](https://github.com/modelbus/one-api-pro/issues/97).
+Wenn nach der Bereitstellung eine leere Seite erscheint, siehe [#97](https://github.com/opensosen-ai/one-api-next/issues/97).
 
 ---
 
@@ -872,7 +864,7 @@ Wenn nach der Bereitstellung eine leere Seite erscheint, siehe [#97](https://git
 - [ ] Verbrauchswarnungen und Erweiterung der Benachrichtigungskanäle (DingTalk / Feishu / WeCom usw.).
 - [ ] Kontinuierliche Aufnahme weiterer Modellplattformen.
 
-> 💡 PRs und Issues sind willkommen – siehe [Issues](https://github.com/modelbus/one-api-pro/issues).
+> 💡 PRs und Issues sind willkommen – siehe [Issues](https://github.com/opensosen-ai/one-api-next/issues).
 
 ---
 
