@@ -6,7 +6,7 @@
   <strong>OneAPI</strong> Pro · Ein unternehmensweiter AI-API-Gateway auf Basis von Go
 </p>
 <p align="center">
-  Dieses Projekt ist eine umfassende Weiterentwicklung von <a href="https://github.com/songquanpeng/one-api">one-api</a> – vielen Dank an den ursprünglichen Autor für seinen Open-Source-Beitrag.
+  Ein unternehmensfähiges AI-API-Gateway, das vom one-api-next-Projekt unabhängig entwickelt und gepflegt wird (Go + Vue 3).
 </p>
 
 <p align="center">
@@ -165,7 +165,7 @@ Dieses Projekt wurde mit den folgenden Open-Source-Technologien aufgebaut – al
 
 ## ✨ Funktions-Highlights
 
-One Api Pro ist ein **unternehmensweiter KI-API-Gateway**, neu aufgebaut mit Go + Vue 3. Es behält alle Funktionen des Originals und bietet zugleich eine architektonische Neustrukturierung sowie unternehmensweite Verbesserungen.
+One Api Pro ist ein **unternehmensweiter KI-API-Gateway**, neu aufgebaut mit Go + Vue 3. Er bietet eine architektonische Neustrukturierung sowie unternehmensweite Verbesserungen.
 
 ### 🖥️ Visualisiertes Dashboard
 
@@ -293,7 +293,7 @@ Du kannst es über Umgebungsvariablen oder Befehlszeilenargumente konfigurieren;
      + `SQL_CONN_MAX_LIFETIME`: Maximale Lebensdauer einer Verbindung, Standard `60`, Einheit Minuten.
 4. `LOG_SQL_DSN`: Nach der Aktivierung wird für die `logs`-Tabelle eine eigene Datenbank verwendet – bitte MySQL oder PostgreSQL verwenden.
 5. `FRONTEND_BASE_URL`: Nach der Aktivierung werden Seitenanfragen an die angegebene Adresse umgeleitet – nur auf dem Server festlegen.
-   + Beispiel: `FRONTEND_BASE_URL=https://openai.justsong.cn`
+   + Beispiel: `FRONTEND_BASE_URL=https://api.example.com`
 6. `MEMORY_CACHE_ENABLED`: Aktiviert den Speicher-Cache, was zu einer gewissen Verzögerung bei Kontingentaktualisierungen führt. Werte: `true` und `false`; nicht gesetzt ist der Standard `false`.
    + Beispiel: `MEMORY_CACHE_ENABLED=true`
 7. `SYNC_FREQUENCY`: Häufigkeit (in Sekunden), mit der bei aktiviertem Cache die Konfiguration mit der Datenbank synchronisiert wird, Standard `600` Sekunden.
