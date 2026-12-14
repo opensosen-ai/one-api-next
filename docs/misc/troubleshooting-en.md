@@ -61,7 +61,7 @@ With `BATCH_UPDATE_ENABLED=true` weight writes are batched (default 5s). Either 
 **Check your version**:
 
 ```bash
-./one-api-pro --version
+./one-api-next --version
 ```
 
 Upgrade to ≥ v0.0.21. If the symptom persists, clear the `user_quota:<id>` cache and restart:
@@ -180,7 +180,7 @@ When filing an issue, attach:
 
 提交 issue 时附上：
 
-1. **Version / 版本**: `./one-api-pro --version` (known issues fixed in ≥ v0.0.21).
+1. **Version / 版本**: `./one-api-next --version` (known issues fixed in ≥ v0.0.21).
 2. **Deployment / 部署方式**: single instance / Cluster / Docker.
 3. **Key env vars / 关键环境变量**: `SQL_DSN` type, whether `REDIS_CONN_STRING` is set, `CHANNEL_*` config.
 4. **Repro / 复现步骤**: the call + expected vs actual response.
