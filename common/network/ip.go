@@ -54,7 +54,6 @@ func IsIpInSubnets(ctx context.Context, ip string, subnets string) bool {
 // IsPrivateIP 判断 ip 是否属于 loopback / RFC1918 / link-local / CGNAT /
 // IPv6 ULA / IPv4-mapped IPv6 等私有或保留范围。
 // 主要用于 SSRF 防护：阻止出站请求命中内网或云元数据地址。
-// 参考: https://github.com/songquanpeng/one-api/issues/2387
 // 版本: v0.0.18
 // 日期: 2026-09-12
 func IsPrivateIP(ip net.IP) bool {
