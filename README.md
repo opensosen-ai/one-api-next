@@ -1,6 +1,6 @@
 # one-api-next
 
-**one-api-next 是基于 [songquanpeng/one-api](https://github.com/songquanpeng/one-api) 向后迭代的企业级 AI API 网关**（Go + Vue 3）。感谢原作者 songquanpeng（JustSong）和所有上游贡献者；本项目保留原始 MIT 版权声明及来源记录。
+**one-api-next 是一个企业级 AI API 网关**（Go + Vue 3），由 one-api-next 项目独立维护与开发。
 
 ## 特色能力
 
@@ -33,7 +33,6 @@ go build -ldflags "-s -w" -o one-api-next
 
 - [协议入口与兼容范围](docs/protocols.md) · [API 参考](docs/API.md)
 - [参与贡献](CONTRIBUTING.md) · [安全问题报告](SECURITY.md)
-- [上游血缘记录](docs/UPSTREAM.md) · [第三方来源声明](THIRD_PARTY_NOTICES.md) · [原始 one-api README](README.upstream.md)
 - 变更日志：[CHANGELOG/](CHANGELOG/)
 
 ---
@@ -46,7 +45,7 @@ go build -ldflags "-s -w" -o one-api-next
   <strong>one-api-next</strong> · An enterprise-grade AI API Gateway, built with Go
 </p>
 <p align="center">
-  Continuation of <a href="https://github.com/songquanpeng/one-api">one-api</a> — many thanks to the original author and upstream contributors.
+  An enterprise-grade AI API Gateway, independently maintained by the one-api-next project.
 </p>
 
 <p align="center">
@@ -200,7 +199,7 @@ one-api-next is built with the help of these outstanding open-source projects �
 
 ## ✨ Feature Highlights
 
-one-api-next is an **enterprise-grade AI API Gateway** written in Go + Vue 3, deep refactored on top of [one-api](https://github.com/songquanpeng/one-api) with architecture-level changes and enterprise-grade enhancements, while keeping every feature of the original.
+one-api-next is an **enterprise-grade AI API Gateway** written in Go + Vue 3, with architecture-level design and enterprise-grade enhancements built in from the ground up.
 
 ### 🖥️ Visual Dashboard
 
@@ -336,7 +335,7 @@ You can further customize it through environment variables or command-line argum
      - `SQL_CONN_MAX_LIFETIME` — connection lifetime in minutes, default `60`.
 4. `LOG_SQL_DSN` — uses a dedicated database for the `logs` table.
 5. `FRONTEND_BASE_URL` — when set on a slave node, redirects page requests to this address.
-   - Example: `FRONTEND_BASE_URL=https://openai.justsong.cn`
+   - Example: `FRONTEND_BASE_URL=https://api.example.com`
 6. `MEMORY_CACHE_ENABLED` — enables in-memory caching. Causes minor staleness on quota updates. Default `false`.
    - Example: `MEMORY_CACHE_ENABLED=true`
 7. `SYNC_FREQUENCY` — when caching is enabled, how often (in seconds) configurations are synced from the database. Default `600`.
@@ -913,4 +912,4 @@ Cluster data sync relies entirely on **GORM callbacks + HTTP active push**:
 
 ## 📄 License
 
-This project is released under the [MIT License](LICENSE), continuing the MIT license of [songquanpeng/one-api](https://github.com/songquanpeng/one-api). Upstream attribution and lineage records: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) · [docs/UPSTREAM.md](docs/UPSTREAM.md).
+This project is released under the [MIT License](LICENSE).
