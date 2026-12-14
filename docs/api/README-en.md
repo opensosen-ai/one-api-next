@@ -7,11 +7,11 @@ order: 1
 
 # API Reference · Overview
 
-This document aggregates every `/api/*` and `/v1/*` endpoint in One API Pro, together with the shared conventions for auth, permissions and billing.
+This document aggregates every `/api/*` and `/v1/*` endpoint in one-api-next, together with the shared conventions for auth, permissions and billing.
 
 ## Appendix A: Auth Mechanisms
 
-One API Pro supports two auth methods: **Cookie Session** and **Access Token**. Different endpoints use different auth schemes.
+one-api-next supports two auth methods: **Cookie Session** and **Access Token**. Different endpoints use different auth schemes.
 
 ### A.1 Cookie Session
 
