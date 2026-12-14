@@ -26,7 +26,7 @@ order: 1
 
 ```bash
 git clone https://github.com/perryles/one-api-next.git
-cd one-api-pro
+cd one-api-next
 
 # Backend
 go mod download
@@ -43,9 +43,9 @@ cd ../..
 go run .
 ```
 
-Default: listens on `:3000`, loads SQLite `one-api-pro.db`, runs `gorm.AutoMigrate` on first start.
+Default: listens on `:3000`, loads SQLite `one-api-next.db`, runs `gorm.AutoMigrate` on first start.
 
-默认监听 `:3000`，加载 SQLite `one-api-pro.db`，首次启动自动 `gorm.AutoMigrate`。
+默认监听 `:3000`，加载 SQLite `one-api-next.db`，首次启动自动 `gorm.AutoMigrate`。
 
 Useful env vars / 常用环境变量:
 
@@ -107,7 +107,7 @@ Common test locations / 常用单测位置:
 ## 7. Project Layout / 项目结构
 
 ```text
-one-api-pro/
+one-api-next/
 ├── cmd/                  one-shot CLI tools
 ├── common/               config / helper / payment / render / i18n
 ├── controller/           Gin handlers
