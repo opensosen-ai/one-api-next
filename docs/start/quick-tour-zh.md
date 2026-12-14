@@ -14,12 +14,12 @@ order: 3
 ## 第 1 步：启动
 
 ```bash
-docker run -d --name one-api-pro \
+docker run -d --name one-api-next \
   --restart always \
   -p 3000:3000 \
   -v $(pwd)/data:/app/data \
   -e TZ=Asia/Shanghai \
-  ghcr.io/modelbus/one-api-pro:latest
+  ghcr.io/opensosen-ai/one-api-next:latest
 ```
 
 启动后访问 `http://localhost:3000`，看到登录页即成功。默认 root 账号：`root` / `123456`，**首次登录后立即改密**。
@@ -73,7 +73,7 @@ curl http://localhost:3000/v1/chat/completions \
   -H "Content-Type: application/json" \
   -d '{
     "model": "gpt-4o-mini",
-    "messages": [{"role":"user","content":"Hello from One API Pro!"}]
+    "messages": [{"role":"user","content":"Hello from one-api-next!"}]
   }'
 ```
 
