@@ -17,12 +17,12 @@ This guide assumes a Docker-ready machine (Linux / macOS / Windows). See [Requir
 ## Step 1 — Launch / 第 1 步：启动
 
 ```bash
-docker run -d --name one-api-pro \
+docker run -d --name one-api-next \
   --restart always \
   -p 3000:3000 \
   -v $(pwd)/data:/app/data \
   -e TZ=Asia/Shanghai \
-  ghcr.io/modelbus/one-api-pro:latest
+  ghcr.io/opensosen-ai/one-api-next:latest
 ```
 
 After start, open `http://localhost:3000`. Default root: `root` / `123456` — change it immediately.
@@ -83,7 +83,7 @@ curl http://localhost:3000/v1/chat/completions \
   -H "Content-Type: application/json" \
   -d '{
     "model": "gpt-4o-mini",
-    "messages": [{"role":"user","content":"Hello from One API Pro!"}]
+    "messages": [{"role":"user","content":"Hello from one-api-next!"}]
   }'
 ```
 
