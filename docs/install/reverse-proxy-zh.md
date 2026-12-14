@@ -14,7 +14,7 @@ order: 8
 直接暴露容器端口到公网不安全。反向代理负责：
 
 - **TLS 终止**：把 HTTPS 解密，反代到容器内 HTTP
-- **真实 IP 透传**：让 One API Pro 看到客户端真实 IP（限流 / 审计）
+- **真实 IP 透传**：让 one-api-next 看到客户端真实 IP（限流 / 审计）
 - **HSTS / 安全头**：HTTP Strict Transport Security 等
 - **流式透传**：`/v1/chat/completions` 是 SSE 流式响应，不能被反代缓存
 
