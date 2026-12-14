@@ -1,13 +1,13 @@
 ---
 title: 术语表
-description: "One API Pro 常用术语解释。"
+description: "one-api-next 常用术语解释。"
 category: misc
 order: 3
 ---
 
 # 术语表
 
-> One API Pro 常用术语解释。
+> one-api-next 常用术语解释。
 
 按主题分组；每条给出中英对照、含义、出现位置、相关代码。
 
@@ -144,7 +144,7 @@ See [套餐升降级](/en/subscription/upgrade-downgrade).
 
 | 术语| 含义| 字段|
 | --- | --- | --- |
-| 节点| 一台部署的 One API Pro 实例 | `cluster_nodes.node_id` |
+| 节点| 一台部署的 one-api-next 实例 | `cluster_nodes.node_id` |
 | 心跳| 节点间 `MarkHeartbeat()` 写入 `last_heartbeat` | `cluster_nodes.last_heartbeat` |
 | Ping 失败| 探测失败累计 | `cluster_nodes.ping_failures` |
 | 主动推送| GORM callbacks 捕获表变更 → HTTP POST 同步 | — |
