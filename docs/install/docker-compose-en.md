@@ -1,6 +1,6 @@
 ---
 title: Docker Compose Deploy
-description: Compose One API Pro with a database and Redis for production.
+description: Compose one-api-next with a database and Redis for production.
 category: install
 order: 3
 ---
@@ -9,7 +9,7 @@ order: 3
 
 > For production with a single node + MySQL/Redis.
 
-## One API Pro only (SQLite)
+## one-api-next only (SQLite)
 
 The minimum compose file:
 
@@ -17,9 +17,9 @@ The minimum compose file:
 
 ```yaml
 services:
-  one-api-pro:
-    image: ghcr.io/modelbus/one-api-pro:latest
-    container_name: one-api-pro
+  one-api-next:
+    image: ghcr.io/opensosen-ai/one-api-next:latest
+    container_name: one-api-next
     restart: always
     ports:
       - "3000:3000"
@@ -35,15 +35,15 @@ Start:
 docker compose up -d
 ```
 
-## One API Pro + MySQL (recommended for production)
+## one-api-next + MySQL (recommended for production)
 
 `docker-compose.yml`:
 
 ```yaml
 services:
-  one-api-pro:
-    image: ghcr.io/modelbus/one-api-pro:latest
-    container_name: one-api-pro
+  one-api-next:
+    image: ghcr.io/opensosen-ai/one-api-next:latest
+    container_name: one-api-next
     restart: always
     ports:
       - "3000:3000"
@@ -58,7 +58,7 @@ services:
 
   mysql:
     image: mysql:8.0
-    container_name: one-api-pro-mysql
+    container_name: one-api-next-mysql
     restart: always
     environment:
       MYSQL_ROOT_PASSWORD: root-pass
@@ -85,11 +85,11 @@ docker compose up -d
 
 DB schema auto-migrates.
 
-## One API Pro + MySQL + Redis (production)
+## one-api-next + MySQL + Redis (production)
 
 ```yaml
 services:
-  one-api-pro:
+  one-api-next:
     # ... same as above ...
     environment:
       SQL_DSN: "oneapi:oneapi-pass@tcp(mysql:3306)/oneapi?charset=utf8mb4&parseTime=True&loc=Local"
@@ -102,7 +102,7 @@ services:
 
   redis:
     image: redis:7-alpine
-    container_name: one-api-pro-redis
+    container_name: one-api-next-redis
     restart: always
     volumes:
       - ./redis-data:/data
@@ -130,18 +130,18 @@ Three host mounts: `./data`, `./mysql-data`, `./redis-data`. **Container restart
 ## Upgrade
 
 ```bash
-docker compose pull one-api-pro
+docker compose pull one-api-next
 docker compose up -d
 ```
 
-Only the one-api-pro container restarts.
+Only the one-api-next container restarts.
 
 ## Backup
 
 ```bash
-docker compose stop one-api-pro
+docker compose stop one-api-next
 cp -r ./mysql-data ./backup-$(date +%Y%m%d)
-docker compose start one-api-pro
+docker compose start one-api-next
 ```
 
 Full backup strategy: [Backup & Restore](./backup-restore).
