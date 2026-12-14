@@ -162,7 +162,7 @@ curl http://localhost:3000/api/order/<id> -b cookies.txt
 
 提交 issue 时附上：
 
-1. **版本 / Version**：`./one-api-pro --version`（≥ v0.0.21 已知问题已修复）；
+1. **版本 / Version**：`./one-api-next --version`（≥ v0.0.21 已知问题已修复）；
 2. **部署方式 / Deployment**：单实例 / Cluster / Docker；
 3. **关键环境变量 / Key env vars**：`SQL_DSN` 类型、`REDIS_CONN_STRING` 是否设置、`CHANNEL_*` 配置；
 4. **复现步骤 / Repro**：调用 + 期望 vs 实际响应；
