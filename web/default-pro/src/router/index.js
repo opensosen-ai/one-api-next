@@ -62,6 +62,7 @@ const routes = [
       { path: 'log', name: 'Log', component: () => import('@/views/log/Log.vue'), meta: { title: 'route.log' } },
       { path: 'subscription', name: 'Subscription', component: () => import('@/views/subscription/Subscription.vue'), meta: { title: 'route.subscription' } },
       { path: 'plans', name: 'Plans', component: () => import('@/views/user/Plans.vue'), meta: { title: 'route.plans' } },
+      { path: 'topup', name: 'Topup', component: () => import('@/views/user/Topup.vue'), meta: { title: 'route.topup' } },
       { path: 'models', name: 'ModelMarket', component: () => import('@/views/model/Market.vue'), meta: { title: 'route.modelMarket' } },
       { path: 'orders', name: 'Orders', component: () => import('@/views/user/Orders.vue'), meta: { title: 'route.orders' } },
       { path: 'setting', name: 'Setting', component: () => import('@/views/setting/Setting.vue'), meta: { title: 'route.setting' }, redirect: '/setting/system', children: [
