@@ -1,13 +1,13 @@
 ---
 title: 项目简介
-description: "One API Pro 的定位、核心特性与适用场景。"
+description: "one-api-next 的定位、核心特性与适用场景。"
 category: start
 order: 1
 ---
 
 # 项目简介
 
-> One API Pro 的定位、核心特性与适用场景。
+> one-api-next 的定位、核心特性与适用场景。
 
 ## 一句话
 
@@ -36,7 +36,7 @@ order: 1
 
 ## 与上游 One-API 的关系
 
-One API Pro 在上游 One-API 之上重构与扩展：
+one-api-next 在上游 One-API 之上重构与扩展：
 
 - **保留 / Kept**：模型协议兼容、核心鉴权与计费流程、单二进制部署。
 - **替换 / Replaced**：路由 / 中间件 / 缓存策略 / 监控 / i18n / 支付 / 集群。
