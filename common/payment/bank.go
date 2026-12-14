@@ -24,7 +24,7 @@ func (*bankChannel) IsEnabled() (bool, error) {
 	return SettingsBool(model.SystemSettingKeyBankEnabled)
 }
 
-func (*bankChannel) PrePay(_ string, _ float64, _ string) (*PrePayResult, error) {
+func (*bankChannel) PrePay(_ string, _ float64, _, _ string) (*PrePayResult, error) {
 	return nil, errors.New("bank 支付未实现：等待管理员在后台标记收款")
 }
 
@@ -42,7 +42,7 @@ func (*offlineChannel) IsEnabled() (bool, error) {
 	return true, nil
 }
 
-func (*offlineChannel) PrePay(_ string, _ float64, _ string) (*PrePayResult, error) {
+func (*offlineChannel) PrePay(_ string, _ float64, _, _ string) (*PrePayResult, error) {
 	return nil, errors.New("offline 支付未实现：等待管理员在后台标记收款")
 }
 
@@ -58,7 +58,7 @@ func (*freeChannel) Name() string { return model.OrderPayMethodFree }
 
 func (*freeChannel) IsEnabled() (bool, error) { return true, nil }
 
-func (*freeChannel) PrePay(_ string, _ float64, _ string) (*PrePayResult, error) {
+func (*freeChannel) PrePay(_ string, _ float64, _, _ string) (*PrePayResult, error) {
 	return &PrePayResult{PayURL: "", QRCode: "", ExpireAt: 0, TradeNo: ""}, nil
 }
 
