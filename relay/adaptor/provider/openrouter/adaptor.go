@@ -68,7 +68,7 @@ func (a *Adaptor) SetupRequestHeader(c *gin.Context, req *http.Request, meta *me
 	adaptor.SetupCommonRequestHeader(c, req, meta)
 	req.Header.Set("Authorization", "Bearer "+meta.APIKey)
 	req.Header.Set("HTTP-Referer", "https://github.com/perryles/one-api-next")
-	req.Header.Set("X-Title", "One Api Pro")
+	req.Header.Set("X-Title", "one-api-next")
 	return nil
 }
 
