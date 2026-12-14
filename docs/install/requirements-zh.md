@@ -1,6 +1,6 @@
 ---
 title: 系统要求
-description: 部署 One API Pro 需要什么样的硬件、操作系统、端口与数据库。
+description: 部署 one-api-next 需要什么样的硬件、操作系统、端口与数据库。
 category: install
 order: 1
 ---
@@ -17,7 +17,7 @@ order: 1
 | 小团队（< 100 用户） | 2 vCPU / 4 GB RAM / 20 GB SSD |
 | 生产（数百到数千用户） | 4+ vCPU / 8+ GB RAM / 50 GB+ SSD（取决于日志保留时长） |
 
-One API Pro 是单一 Go 二进制。CPU 主要吃在请求转发上；内存主要吃在日志缓存与并发请求。
+one-api-next 是单一 Go 二进制。CPU 主要吃在请求转发上；内存主要吃在日志缓存与并发请求。
 
 ## 操作系统
 
