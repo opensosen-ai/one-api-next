@@ -177,7 +177,11 @@ func SetApiRouter(router *gin.Engine) {
 		}
 
 		// Payment callbacks (no auth; signature-verified) + admin mock.
+		// 易支付（EZFP）的异步通知与页面跳转通知均为 GET + query 参数，
+		// 同时保留 POST 以兼容其它形态。
+		apiRouter.GET("/payment/wechat/notify", controller.WechatNotify)
 		apiRouter.POST("/payment/wechat/notify", controller.WechatNotify)
+		apiRouter.GET("/payment/alipay/notify", controller.AlipayNotify)
 		apiRouter.POST("/payment/alipay/notify", controller.AlipayNotify)
 		apiRouter.POST("/payment/mock/notify", middleware.RootAuth(), controller.MockPay)
 		// Public payment-status endpoint so user-facing pages can decide
