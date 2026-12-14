@@ -1,18 +1,18 @@
 ---
 title: Overview
-description: "Positioning, core features and use cases of One API Pro."
+description: "Positioning, core features and use cases of one-api-next."
 category: start
 order: 1
 ---
 
 # Overview
 
-> Positioning, core features and use cases of One API Pro.
-> One API Pro 的定位、核心特性与适用场景。
+> Positioning, core features and use cases of one-api-next.
+> one-api-next 的定位、核心特性与适用场景。
 
 ## One-liner / 一句话
 
-One API Pro unifies 40+ LLM providers behind a single **OpenAI-compatible** HTTP gateway, with channel routing, subscription & metered billing, WeChat / Alipay / bank top-ups, redemption codes, decentralized multi-node clustering and an operations dashboard — all production-ready out of the box.
+one-api-next unifies 40+ LLM providers behind a single **OpenAI-compatible** HTTP gateway, with channel routing, subscription & metered billing, WeChat / Alipay / bank top-ups, redemption codes, decentralized multi-node clustering and an operations dashboard — all production-ready out of the box.
 
 把 40+ LLM 提供商统一为一个 **OpenAI 兼容** 的 HTTP 网关，内置渠道路由、订阅/按量计费、微信/支付宝/银行收款、兑换码、去中心化多节点集群与运营仪表盘，开箱即用。
 
@@ -43,7 +43,7 @@ One API Pro unifies 40+ LLM providers behind a single **OpenAI-compatible** HTTP
 
 ## Relationship with upstream One-API / 与上游 One-API 的关系
 
-One API Pro is built on top of the upstream One-API and extends it:
+one-api-next is built on top of the upstream One-API and extends it:
 
 - **Kept**: model protocol compatibility, core auth & billing flow, single-binary deploy.
   保留：模型协议兼容、核心鉴权与计费流程、单二进制部署。
