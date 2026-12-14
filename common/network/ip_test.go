@@ -20,7 +20,6 @@ func TestIsIpInSubnet(t *testing.T) {
 }
 
 // TestIsPrivateIP 覆盖 SSRF 防护所需拦截的各类私有 / 保留地址段。
-// 参考: https://github.com/songquanpeng/one-api/issues/2387
 func TestIsPrivateIP(t *testing.T) {
 	Convey("TestIsPrivateIP", t, func() {
 		Convey("nil input is not private", func() {
