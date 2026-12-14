@@ -6,9 +6,9 @@ order: 19
 ---
 # Anthropic 兼容接口
 
-One API Pro 通过 `relay/adaptor/anthropic` 将 OpenAI 风格的 Chat Completions 请求（`/v1/chat/completions`）转换为 Anthropic Messages 协议，并兼容处理 Anthropic SSE 流式事件。下文描述 Anthropic 兼容适配器的请求/响应字段与流式事件约定，便于客户端按 Anthropic SDK 直连 Anthropic 风格模型。
+one-api-next 通过 `relay/adaptor/anthropic` 将 OpenAI 风格的 Chat Completions 请求（`/v1/chat/completions`）转换为 Anthropic Messages 协议，并兼容处理 Anthropic SSE 流式事件。下文描述 Anthropic 兼容适配器的请求/响应字段与流式事件约定，便于客户端按 Anthropic SDK 直连 Anthropic 风格模型。
 
-> Anthropic Messages 的端点路径（`/v1/messages`）当前由 OpenAI Chat Completions 端点承担：在 `/v1/chat/completions` 使用 `claude-*` 模型时，请求体会先按 Anthropic Messages 协议发送给上游渠道，响应则归一化为 OpenAI Chat Completions 形态返回。本节描述归一化前的 Anthropic 形态（供客户端直接调用 Anthropic SDK + One API Pro 网关的混合场景参考）。
+> Anthropic Messages 的端点路径（`/v1/messages`）当前由 OpenAI Chat Completions 端点承担：在 `/v1/chat/completions` 使用 `claude-*` 模型时，请求体会先按 Anthropic Messages 协议发送给上游渠道，响应则归一化为 OpenAI Chat Completions 形态返回。本节描述归一化前的 Anthropic 形态（供客户端直接调用 Anthropic SDK + one-api-next 网关的混合场景参考）。
 
 ## 端点一览
 
@@ -124,7 +124,7 @@ SSE 事件顺序与 Anthropic Messages 流式规范一致；客户端按 `event`
 | `message_delta` | `delta.{stop_reason,stop_sequence}`、`usage` | 累计的 usage（取 max 合并，避免重复计数） |
 | `message_stop` | — | 整条消息结束 |
 
-> 在 `/v1/chat/completions` 端点上，One API Pro 会把上述事件归一化为 OpenAI 的 `chat.completion.chunk` 形态，便于使用 OpenAI SDK 的客户端接入。
+> 在 `/v1/chat/completions` 端点上，one-api-next 会把上述事件归一化为 OpenAI 的 `chat.completion.chunk` 形态，便于使用 OpenAI SDK 的客户端接入。
 
 ## 4. 鉴权与计费
 
