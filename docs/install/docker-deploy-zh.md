@@ -1,6 +1,6 @@
 ---
 title: Docker 单实例部署
-description: 用官方镜像跑一条 One API Pro 实例（最简最快）。
+description: 用官方镜像跑一条 one-api-next 实例（最简最快）。
 category: install
 order: 2
 ---
@@ -13,11 +13,11 @@ order: 2
 ## 一条命令跑起来
 
 ```bash
-docker run -d --name one-api-pro --restart always \
+docker run -d --name one-api-next --restart always \
   -p 3000:3000 \
   -v $(pwd)/data:/app/data \
   -e TZ=Asia/Shanghai \
-  ghcr.io/modelbus/one-api-pro:latest
+  ghcr.io/opensosen-ai/one-api-next:latest
 ```
 
 启动后访问 `http://localhost:3000`。默认管理员账号：
@@ -60,7 +60,7 @@ docker run -d --name one-api-pro --restart always \
 ## 查看日志
 
 ```bash
-docker logs -f one-api-pro
+docker logs -f one-api-next
 ```
 
 只显示最近 200 行加 `-n 200`。问题排查时常用 [容器内日志 + 后台日志查询] 配合定位。
@@ -68,9 +68,9 @@ docker logs -f one-api-pro
 ## 升级版本
 
 ```bash
-docker pull ghcr.io/modelbus/one-api-pro:latest
-docker stop one-api-pro
-docker rm one-api-pro
+docker pull ghcr.io/opensosen-ai/one-api-next:latest
+docker stop one-api-next
+docker rm one-api-next
 # 用同样参数重新 run
 ```
 
@@ -78,8 +78,8 @@ docker rm one-api-pro
 
 ## 常见问题
 
-- **忘记密码**：用 `docker exec -it one-api-pro one-api-pro reset-password root 新密码`（v0.0.20+）
-- **容器起不来**：看 `docker logs one-api-pro`，常见原因是 3000 端口被占用
+- **忘记密码**：用 `docker exec -it one-api-next one-api-next reset-password root 新密码`（v0.0.20+）
+- **容器起不来**：看 `docker logs one-api-next`，常见原因是 3000 端口被占用
 - **想用 MySQL 而非 SQLite**：加 `-e SQL_DSN='user:pass@tcp(host:3306)/db'` 切换
 
 ## 相关文档
