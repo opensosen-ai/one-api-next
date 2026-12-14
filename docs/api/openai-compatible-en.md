@@ -24,7 +24,7 @@ The endpoints below are compatible with the OpenAI API format. They use Bearer T
       "id": "gpt-4o",
       "object": "model",
       "created": 1718000000,
-      "owned_by": "one-api-pro"
+      "owned_by": "one-api-next"
     }
   ]
 }
