@@ -21,15 +21,15 @@ order: 4
 ## Backend
 
 ```bash
-git clone https://github.com/modelbus/one-api-pro
-cd one-api-pro
-go build -o one-api-pro .
+git clone https://github.com/opensosen-ai/one-api-next
+cd one-api-next
+go build -o one-api-next .
 ```
 
 Run:
 
 ```bash
-./one-api-pro
+./one-api-next
 ```
 
 First start auto-creates the SQLite DB and prints the default admin.
@@ -46,7 +46,7 @@ If you skip the frontend build, pages show "frontend assets not embedded".
 
 ## Dev loop
 
-Backend changes: just restart `./one-api-pro`.
+Backend changes: just restart `./one-api-next`.
 
 Frontend changes:
 
@@ -55,7 +55,7 @@ cd web/default-pro
 pnpm build
 # rebuild the backend (because of //go:embed)
 cd ../..
-go build -o one-api-pro .
+go build -o one-api-next .
 ```
 
 For frequent UI changes, run the frontend dev server with a proxy to backend:3000.
