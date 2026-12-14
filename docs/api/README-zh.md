@@ -7,11 +7,11 @@ order: 1
 
 # API 参考 · 总览
 
-本文档汇总 One API Pro 的所有 `/api/*` 与 `/v1/*` 接口，以及鉴权、权限、计费等公共约定。
+本文档汇总 one-api-next 的所有 `/api/*` 与 `/v1/*` 接口，以及鉴权、权限、计费等公共约定。
 
 ## 附录 A：鉴权机制
 
-One Api Pro 支持两种鉴权方式：**Cookie Session** 和 **Access Token**。不同接口使用不同的鉴权方式。
+one-api-next 支持两种鉴权方式：**Cookie Session** 和 **Access Token**。不同接口使用不同的鉴权方式。
 
 ### A.1 Cookie Session 鉴权
 
