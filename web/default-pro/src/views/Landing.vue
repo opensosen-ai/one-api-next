@@ -245,7 +245,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        &copy; {{ new Date().getFullYear() }} one-api-next &nbsp;|&nbsp; <a href="https://github.com/perryles/one-api-next" target="_blank">GitHub</a> &nbsp;|&nbsp; MIT License &nbsp;|&nbsp; <a href="https://github.com/modelbus/one-api-pro" target="_blank" rel="noopener noreferrer">{{ $t('landing.upstreamCredit') }}</a> &nbsp;|&nbsp; <a href="https://github.com/songquanpeng/one-api" target="_blank" rel="noopener noreferrer">{{ $t('landing.originalCredit') }}</a>
+        &copy; {{ new Date().getFullYear() }} one-api-next &nbsp;|&nbsp; <a href="https://github.com/perryles/one-api-next" target="_blank">GitHub</a> &nbsp;|&nbsp; MIT License
       </div>
     </footer>
   </div>
