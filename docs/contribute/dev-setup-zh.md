@@ -25,7 +25,7 @@ order: 1
 
 ```bash
 git clone https://github.com/perryles/one-api-next.git
-cd one-api-pro
+cd one-api-next
 
 # 后端
 go mod download
@@ -42,7 +42,7 @@ cd ../..
 go run .
 ```
 
-默认监听 `:3000`，加载 SQLite `one-api-pro.db`，首次启动自动 `gorm.AutoMigrate`。
+默认监听 `:3000`，加载 SQLite `one-api-next.db`，首次启动自动 `gorm.AutoMigrate`。
 
 常用环境变量 / Useful env vars:
 
@@ -98,7 +98,7 @@ node web/default-pro/src/utils/*.test.mjs
 ## 7. 项目结构
 
 ```text
-one-api-pro/
+one-api-next/
 ├── cmd/                  一次性 CLI 工具
 ├── common/               config / helper / payment / render / i18n
 ├── controller/           Gin handler
