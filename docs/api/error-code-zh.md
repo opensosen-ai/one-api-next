@@ -6,7 +6,7 @@ order: 20
 ---
 # 错误码表
 
-One API Pro 没有显式的 `error_code` 数字枚举。错误通过两种统一响应格式传递：
+one-api-next 没有显式的 `error_code` 数字枚举。错误通过两种统一响应格式传递：
 
 - 管理面 `/api/*`：HTTP 200 + `{success:false, message:"..."}`
 - 网关面 `/v1/*`（含 OpenAI / Anthropic 兼容）：HTTP `<status>` + `{error:{message, type, param, code}}`
