@@ -143,7 +143,7 @@ For the full walkthrough see [Add a Payment Channel](/en/contribute/add-payment)
 
 ## Cluster Mode / 集群模式
 
-When `CLUSTER_ENABLED=true`, One API Pro runs in decentralized multi-active mode:
+When `CLUSTER_ENABLED=true`, one-api-next runs in decentralized multi-active mode:
 
 `CLUSTER_ENABLED=true` 时启动「去中心化多活」模式：
 
