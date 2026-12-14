@@ -12,6 +12,9 @@ export const topupApi = {
   // 用户自助下单：amount 或 preset_amount 至少传一个
   // 返回结构与 CreatePlanOrder 对齐：{ order, amount, bonus_quota, pay }
   createOrder: (data) => api.post('/api/topup/order', data),
+  // 用户可读的充值设置（enabled / allow_custom / presets），不含支付密钥。
+  // 版本 v0.0.25  2026-12-14  新增
+  settings: () => api.get('/api/topup/settings'),
 }
 
 export default topupApi
