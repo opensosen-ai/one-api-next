@@ -1,6 +1,6 @@
 ---
 title: Docker Single-instance Deploy
-description: Run one One API Pro instance from the official image — fastest path.
+description: Run a single one-api-next instance from the official image — fastest path.
 category: install
 order: 2
 ---
@@ -12,11 +12,11 @@ order: 2
 ## One-command start
 
 ```bash
-docker run -d --name one-api-pro --restart always \
+docker run -d --name one-api-next --restart always \
   -p 3000:3000 \
   -v $(pwd)/data:/app/data \
   -e TZ=Asia/Shanghai \
-  ghcr.io/modelbus/one-api-pro:latest
+  ghcr.io/opensosen-ai/one-api-next:latest
 ```
 
 Open `http://localhost:3000`. Default admin:
@@ -59,7 +59,7 @@ Mounted to the host via `-v` — **restarts / image upgrades do NOT lose data**.
 ## Tail logs
 
 ```bash
-docker logs -f one-api-pro
+docker logs -f one-api-next
 ```
 
 Add `-n 200` for the last 200 lines. Pair with Admin → Logs when troubleshooting.
@@ -67,9 +67,9 @@ Add `-n 200` for the last 200 lines. Pair with Admin → Logs when troubleshooti
 ## Upgrade
 
 ```bash
-docker pull ghcr.io/modelbus/one-api-pro:latest
-docker stop one-api-pro
-docker rm one-api-pro
+docker pull ghcr.io/opensosen-ai/one-api-next:latest
+docker stop one-api-next
+docker rm one-api-next
 # re-run with the same flags
 ```
 
@@ -77,8 +77,8 @@ Data stays in the mounted `./data`. Full flow: [Upgrade](./upgrade).
 
 ## FAQ
 
-- **Forgot password**: `docker exec -it one-api-pro one-api-pro reset-password root newpassword` (v0.0.20+)
-- **Container won't start**: `docker logs one-api-pro` — usually port 3000 already in use.
+- **Forgot password**: `docker exec -it one-api-next one-api-next reset-password root newpassword` (v0.0.20+)
+- **Container won't start**: `docker logs one-api-next` — usually port 3000 already in use.
 - **Want MySQL instead of SQLite**: add `-e SQL_DSN='user:pass@tcp(host:3306)/db'`.
 
 ## Related
