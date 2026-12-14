@@ -30,13 +30,16 @@ const (
 // the "pay" object that CreatePlanOrder / PayMyOrder embed in their
 // JSON response.
 //
+// clientIP is the end-user's IP, forwarded to aggregators (EZFP) that
+// require it for risk control; pass "" when unknown.
+//
 // status:
 //   - "success" — pay_url / qr_code is ready (or bank-transfer note is
 //     present); the frontend should render the payment modal.
 //   - "warning" — payment channel is not registered, disabled, or the
 //     SDK call failed; the order is still persisted and the warning
 //     text is included so the frontend can show a toast.
-func buildPayInfo(payMethod, orderNo string, amount float64, packageName string) gin.H {
+func buildPayInfo(payMethod, orderNo string, amount float64, packageName, clientIP string) gin.H {
 	if payMethod == model.OrderPayMethodBank {
 		return gin.H{
 			"status":  payStatusSuccess,
@@ -63,7 +66,7 @@ func buildPayInfo(payMethod, orderNo string, amount float64, packageName string)
 			"warning": "该支付方式尚未启用",
 		}
 	}
-	r, prepErr := ch.PrePay(orderNo, amount, "TBUS-"+packageName)
+	r, prepErr := ch.PrePay(orderNo, amount, "TBUS-"+packageName, clientIP)
 	if prepErr != nil {
 		return gin.H{
 			"status":  payStatusWarning,
@@ -149,7 +152,7 @@ func CreatePlanOrder(c *gin.Context) {
 	// pre-payment URL. If the channel is disabled or the SDK call
 	// fails, the order is still persisted and the caller can show a
 	// "configure payment settings" hint.
-	payInfo := buildPayInfo(req.PayMethod, out.Order.OrderNo, out.Amount, out.PackageName)
+	payInfo := buildPayInfo(req.PayMethod, out.Order.OrderNo, out.Amount, out.PackageName, c.ClientIP())
 
 	c.JSON(http.StatusOK, gin.H{
 		"success":   true,
@@ -298,7 +301,7 @@ func PayMyOrder(c *gin.Context) {
 		packageName = p.Name
 	}
 
-	payInfo := buildPayInfo(payMethod, o.OrderNo, o.Amount, packageName)
+	payInfo := buildPayInfo(payMethod, o.OrderNo, o.Amount, packageName, c.ClientIP())
 
 	c.JSON(http.StatusOK, gin.H{
 		"success":   true,
