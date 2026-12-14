@@ -19,11 +19,10 @@ web/default
 web/berry
 web/build
 web/README.md
-# Official website (one-api.pro), not tracked
+# Official website, not tracked
 website
 /web/*/node_modules
 dist
-one-api-pro
 one-api-next
 # Local runtime dir (binary, SQLite DB, logs, local .env) — not tracked
 run/
