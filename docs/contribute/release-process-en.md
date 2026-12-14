@@ -12,7 +12,7 @@ order: 6
 
 Releases ship via **GitHub Actions + SemVer tags**. The complete flow:
 
-One API Pro 的发版走 **GitHub Actions + SemVer tag**。完整流程如下：
+one-api-next 的发版走 **GitHub Actions + SemVer tag**。完整流程如下：
 
 ```text
 1. Prepare a release branch
@@ -108,7 +108,7 @@ The repo's `.github/workflows/`:
 | Workflow | Trigger / 触发 | Output / 产物 |
 | --- | --- | --- |
 | `release.yml` | push tag `v*` or `workflow_dispatch` | linux/amd64, linux/arm64, windows/amd64, darwin/amd64, darwin/arm64 binaries; GitHub Release |
-| `release-docker.yml` | push tag `v*.*.*` or `workflow_dispatch` | `ghcr.io/<owner>/one-api-pro:<tag>` multi-arch image (amd64 / arm64) |
+| `release-docker.yml` | push tag `v*.*.*` or `workflow_dispatch` | `ghcr.io/<owner>/one-api-next:<tag>` multi-arch image (amd64 / arm64) |
 
 Key steps / 主要步骤:
 
@@ -123,7 +123,7 @@ Key steps / 主要步骤:
 5. **Build binaries**:
    ```bash
    LDFLAGS="-s -w -X github.com/perryles/one-api-next/common.Version=${TAG}"
-   CGO_ENABLED=0 GOOS=linux   GOARCH=amd64 go build -ldflags "${LDFLAGS}" -o dist/one-api-pro-linux-amd64 .
+   CGO_ENABLED=0 GOOS=linux   GOARCH=amd64 go build -ldflags "${LDFLAGS}" -o dist/one-api-next-linux-amd64 .
    ```
 6. **Release**: use `softprops/action-gh-release@v2`, body = `CHANGELOG/${TAG}.md`.
 7. **Docker**: multi-stage `Dockerfile` → `docker buildx` push to `ghcr.io`.
@@ -134,7 +134,7 @@ After CI passes:
 
 CI 通过后：
 
-1. Visit `https://github.com/<owner>/one-api-pro/releases/tag/vX.Y.Z`, confirm body + assets.
+1. Visit `https://github.com/<owner>/one-api-next/releases/tag/vX.Y.Z`, confirm body + assets.
    访问 GitHub Releases 页面，确认 body 与附件齐全。
 2. Pull the image and smoke-test:
    拉镜像测试：
@@ -142,7 +142,7 @@ CI 通过后：
    docker run --rm -p 3000:3000 \
      -e TZ=Asia/Shanghai \
      -v $(pwd)/data:/app/data \
-     ghcr.io/<owner>/one-api-pro:vX.Y.Z \
+     ghcr.io/<owner>/one-api-next:vX.Y.Z \
      --version
    ```
 3. Run the diagnostics from [Troubleshooting §6](/en/faq/troubleshooting#collecting-diagnostics).
