@@ -187,72 +187,18 @@ func GetGroupNames() []string {
 	return names
 }
 
-var defaultModelPrices = []ModelPrice{
-	{ModelName: "gpt-4o", InputPrice: 2.5, OutputPrice: 10, CachedPrice: 1.25, BillingType: BillingTypeToken, Enabled: true},
-	{ModelName: "gpt-4o-mini", InputPrice: 0.15, OutputPrice: 0.6, CachedPrice: 0.075, BillingType: BillingTypeToken, Enabled: true},
-	{ModelName: "gpt-4-turbo", InputPrice: 10, OutputPrice: 30, CachedPrice: 5, BillingType: BillingTypeToken, Enabled: true},
-	{ModelName: "gpt-4", InputPrice: 30, OutputPrice: 60, CachedPrice: 30, BillingType: BillingTypeToken, Enabled: true},
-	{ModelName: "gpt-3.5-turbo", InputPrice: 0.5, OutputPrice: 1.5, CachedPrice: 0.5, BillingType: BillingTypeToken, Enabled: true},
-	{ModelName: "o1", InputPrice: 15, OutputPrice: 60, CachedPrice: 7.5, BillingType: BillingTypeToken, Enabled: true},
-	{ModelName: "o1-mini", InputPrice: 3, OutputPrice: 12, CachedPrice: 1.5, BillingType: BillingTypeToken, Enabled: true},
-	{ModelName: "o3-mini", InputPrice: 1.1, OutputPrice: 4.4, CachedPrice: 0.55, BillingType: BillingTypeToken, Enabled: true},
-	{ModelName: "claude-3.5-sonnet", InputPrice: 3, OutputPrice: 15, CachedPrice: 0.3, BillingType: BillingTypeToken, Enabled: true},
-	{ModelName: "claude-3.5-haiku", InputPrice: 1, OutputPrice: 5, CachedPrice: 0.1, BillingType: BillingTypeToken, Enabled: true},
-	{ModelName: "claude-3-opus", InputPrice: 15, OutputPrice: 75, CachedPrice: 1.5, BillingType: BillingTypeToken, Enabled: true},
-	{ModelName: "claude-3-haiku", InputPrice: 0.25, OutputPrice: 1.25, CachedPrice: 0.025, BillingType: BillingTypeToken, Enabled: true},
-	{ModelName: "claude-3-sonnet", InputPrice: 3, OutputPrice: 15, CachedPrice: 0.3, BillingType: BillingTypeToken, Enabled: true},
-	{ModelName: "deepseek-chat", InputPrice: 0.14, OutputPrice: 0.28, CachedPrice: 0.014, BillingType: BillingTypeToken, Enabled: true},
-	{ModelName: "deepseek-reasoner", InputPrice: 0.55, OutputPrice: 2.19, CachedPrice: 0.14, BillingType: BillingTypeToken, Enabled: true},
-	{ModelName: "dall-e-2", PerRequestPrice: 0.016, BillingType: BillingTypePerRequest, Enabled: true},
-	{ModelName: "dall-e-3", PerRequestPrice: 0.04, BillingType: BillingTypePerRequest, Enabled: true},
-	{ModelName: "whisper-1", InputPrice: 0.006, OutputPrice: 0, BillingType: BillingTypeToken, Enabled: true},
-	{ModelName: "tts-1", InputPrice: 0.015, OutputPrice: 0, BillingType: BillingTypeToken, Enabled: true},
-	{ModelName: "tts-1-hd", InputPrice: 0.03, OutputPrice: 0, BillingType: BillingTypeToken, Enabled: true},
-	{ModelName: "text-embedding-3-small", InputPrice: 0.02, OutputPrice: 0, BillingType: BillingTypeToken, Enabled: true},
-	{ModelName: "text-embedding-3-large", InputPrice: 0.13, OutputPrice: 0, BillingType: BillingTypeToken, Enabled: true},
-	{ModelName: "gemini-1.5-pro", InputPrice: 1.25, OutputPrice: 5, CachedPrice: 0.3125, BillingType: BillingTypeToken, Enabled: true},
-	{ModelName: "gemini-1.5-flash", InputPrice: 0.075, OutputPrice: 0.3, CachedPrice: 0.01875, BillingType: BillingTypeToken, Enabled: true},
-	{ModelName: "gemini-2.0-flash", InputPrice: 0.1, OutputPrice: 0.4, CachedPrice: 0.025, BillingType: BillingTypeToken, Enabled: true},
-	{ModelName: "gemini-2.0-flash-lite", InputPrice: 0.025, OutputPrice: 0.1, CachedPrice: 0.00625, BillingType: BillingTypeToken, Enabled: true},
-	{ModelName: "qwen-max", InputPrice: 2.4, OutputPrice: 2.4, BillingType: BillingTypeToken, Enabled: true},
-	{ModelName: "qwen-plus", InputPrice: 0.8, OutputPrice: 0.8, BillingType: BillingTypeToken, Enabled: true},
-	{ModelName: "qwen-turbo", InputPrice: 0.3, OutputPrice: 0.3, BillingType: BillingTypeToken, Enabled: true},
-	{ModelName: "glm-4-plus", InputPrice: 50, OutputPrice: 50, BillingType: BillingTypeToken, Enabled: true},
-	{ModelName: "glm-4-flash", InputPrice: 0.1, OutputPrice: 0.1, BillingType: BillingTypeToken, Enabled: true},
-	{ModelName: "moonshot-v1-8k", InputPrice: 12, OutputPrice: 12, BillingType: BillingTypeToken, Enabled: true},
-	{ModelName: "moonshot-v1-32k", InputPrice: 24, OutputPrice: 24, BillingType: BillingTypeToken, Enabled: true},
-	{ModelName: "moonshot-v1-128k", InputPrice: 60, OutputPrice: 60, BillingType: BillingTypeToken, Enabled: true},
-	{ModelName: "hunyuan-turbo", InputPrice: 15, OutputPrice: 15, BillingType: BillingTypeToken, Enabled: true},
-	{ModelName: "step-2-16k", InputPrice: 38, OutputPrice: 38, BillingType: BillingTypeToken, Enabled: true},
-	{ModelName: "SparkDesk", InputPrice: 18, OutputPrice: 18, BillingType: BillingTypeToken, Enabled: true},
-	{ModelName: "mistral-large-latest", InputPrice: 2, OutputPrice: 6, BillingType: BillingTypeToken, Enabled: true},
-	{ModelName: "mistral-small-latest", InputPrice: 0.2, OutputPrice: 0.6, BillingType: BillingTypeToken, Enabled: true},
-	{ModelName: "command-r-plus", InputPrice: 2.5, OutputPrice: 10, BillingType: BillingTypeToken, Enabled: true},
-	{ModelName: "command-r", InputPrice: 0.5, OutputPrice: 1.5, BillingType: BillingTypeToken, Enabled: true},
-}
-
 var defaultGroupPrices = []GroupPrice{
 	{GroupName: "default", ModelName: "", Discount: 1.0},
 	{GroupName: "vip", ModelName: "", Discount: 1.0},
 	{GroupName: "svip", ModelName: "", Discount: 1.0},
 }
 
+// InitDefaultPrices 初始化默认分组折扣。
+// 模型定价不再预置：新部署的 model_prices 表为空，由管理员在「模型定价」页自行录入。
+//
+// 版本: v0.0.25
+// 日期: 2026-12-14
 func InitDefaultPrices() error {
-	var count int64
-	DB.Model(&ModelPrice{}).Count(&count)
-	if count > 0 {
-		return nil
-	}
-	logger.SysLog("initializing default model prices...")
-	for i := range defaultModelPrices {
-		p := defaultModelPrices[i]
-		p.CreatedAt = helper.GetTimestamp()
-		p.UpdatedAt = helper.GetTimestamp()
-		p.Enabled = true
-		if err := DB.Clauses(clause.OnConflict{DoNothing: true}).Create(&p).Error; err != nil {
-			logger.SysError("failed to insert default model price for " + p.ModelName + ": " + err.Error())
-		}
-	}
 	var groupCount int64
 	DB.Model(&GroupPrice{}).Count(&groupCount)
 	if groupCount > 0 {
