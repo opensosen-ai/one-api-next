@@ -21,15 +21,15 @@ order: 4
 ## 后端
 
 ```bash
-git clone https://github.com/modelbus/one-api-pro
-cd one-api-pro
-go build -o one-api-pro .
+git clone https://github.com/opensosen-ai/one-api-next
+cd one-api-next
+go build -o one-api-next .
 ```
 
 启动：
 
 ```bash
-./one-api-pro
+./one-api-next
 ```
 
 第一次启动会自动创建 SQLite 数据库并输出默认管理员账号。
@@ -46,7 +46,7 @@ pnpm build       # 产物会被 //go:embed 进二进制
 
 ## 调试循环
 
-后端改完直接 `./one-api-pro` 重启。
+后端改完直接 `./one-api-next` 重启。
 
 前端改完：
 
@@ -55,7 +55,7 @@ cd web/default-pro
 pnpm build
 # 重新 build 后端二进制（因为 //go:embed）
 cd ../..
-go build -o one-api-pro .
+go build -o one-api-next .
 ```
 
 或者更快的：前端 dev server 单独跑，配置代理到后端 3000 端口（适合 UI 频繁修改）。
