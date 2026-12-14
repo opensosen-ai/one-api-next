@@ -35,6 +35,10 @@
           <template #icon><icon-apps /></template>
           {{ $t('menu.modelMarket') }}
         </a-menu-item>
+        <a-menu-item key="/topup">
+          <template #icon><icon-archive /></template>
+          {{ $t('menu.topup') }}
+        </a-menu-item>
         <a-menu-item key="/plans">
           <template #icon><icon-gift /></template>
           {{ $t('menu.plans') }}
