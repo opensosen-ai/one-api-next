@@ -4,9 +4,6 @@ import { defineConfig } from 'vitepress'
 // Footer helpers
 // ---------------------------------------------------------------------------
 // Inline SVG icons (16px, currentColor) used by the footer action links.
-const ICON_SITE =
-  '<svg class="op-footer-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 0 1 0 18a15 15 0 0 0 0-18z"/></svg>'
-
 const ICON_GITHUB =
   '<svg class="op-footer-icon" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.5 5.74.5 12.02c0 5.1 3.29 9.41 7.86 10.94.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.41-5.25 5.69.41.36.78 1.07.78 2.16 0 1.56-.01 2.82-.01 3.2 0 .31.21.68.8.56A11.53 11.53 0 0 0 23.5 12.02C23.5 5.74 18.27.5 12 .5z"/></svg>'
 
@@ -19,8 +16,7 @@ function footerActions(lang) {
   const releasesText = lang === 'zh' ? '版本发布' : 'Releases'
   return (
     '<span class="op-footer-actions">' +
-    `<a class="op-footer-link" href="https://one-api.pro" target="_blank" rel="noreferrer">${ICON_SITE}<span>one-api.pro</span></a>` +
-    `<a class="op-footer-link" href="https://github.com/modelbus/one-api-pro" target="_blank" rel="noreferrer">${ICON_GITHUB}<span>GitHub</span></a>` +
+    `<a class="op-footer-link" href="https://github.com/opensosen-ai/one-api-next" target="_blank" rel="noreferrer">${ICON_GITHUB}<span>GitHub</span></a>` +
     `<a class="op-footer-link" href="${releasesHref}">${ICON_RELEASE}<span>${releasesText}</span></a>` +
     '</span>'
   )
@@ -28,8 +24,8 @@ function footerActions(lang) {
 
 function footerCopyright(lang) {
   return lang === 'zh'
-    ? 'Copyright © 2026 One API Pro · 企业级 AI 网关'
-    : 'Copyright © 2026 One API Pro · Enterprise AI Gateway'
+    ? 'Copyright © 2026 one-api-next · 企业级 AI 网关'
+    : 'Copyright © 2026 one-api-next · Enterprise AI Gateway'
 }
 
 // ---------------------------------------------------------------------------
@@ -258,7 +254,7 @@ function buildNav(lang) {
 }
 
 export default defineConfig({
-  title: 'One API Pro Docs',
+  title: 'one-api-next Docs',
   description: 'LLM 聚合网关与商业化平台 · 文档',
   srcDir: 'docs',
   cleanUrls: true,
@@ -269,7 +265,7 @@ export default defineConfig({
     ['meta', { name: 'theme-color', content: '#6d5efc' }],
     [
       'meta',
-      { property: 'og:title', content: 'One API Pro Docs' },
+      { property: 'og:title', content: 'one-api-next Docs' },
     ],
     [
       'meta',
@@ -334,10 +330,10 @@ export default defineConfig({
       lang: 'zh-CN',
       link: '/',
       themeConfig: {
-        logo: { src: '/logo.png', alt: 'One API Pro', height: 36 },
+        logo: { src: '/logo.png', alt: 'one-api-next', height: 36 },
         siteTitle: '',
         socialLinks: [
-          { icon: 'github', link: 'https://github.com/modelbus/one-api-pro', ariaLabel: 'GitHub' },
+          { icon: 'github', link: 'https://github.com/opensosen-ai/one-api-next', ariaLabel: 'GitHub' },
         ],
         nav: buildNav('zh'),
         sidebar: buildSidebar('zh'),
@@ -361,10 +357,10 @@ export default defineConfig({
       lang: 'en-US',
       link: '/en/',
       themeConfig: {
-        logo: { src: '/logo.png', alt: 'One API Pro', height: 36 },
+        logo: { src: '/logo.png', alt: 'one-api-next', height: 36 },
         siteTitle: '',
         socialLinks: [
-          { icon: 'github', link: 'https://github.com/modelbus/one-api-pro', ariaLabel: 'GitHub' },
+          { icon: 'github', link: 'https://github.com/opensosen-ai/one-api-next', ariaLabel: 'GitHub' },
         ],
         nav: buildNav('en'),
         sidebar: buildSidebar('en'),
