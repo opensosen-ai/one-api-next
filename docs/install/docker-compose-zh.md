@@ -1,6 +1,6 @@
 ---
 title: docker-compose 部署
-description: 通过 docker-compose 编排 One API Pro + 数据库，适合生产环境。
+description: 通过 docker-compose 编排 one-api-next + 数据库，适合生产环境。
 category: install
 order: 3
 ---
@@ -9,7 +9,7 @@ order: 3
 
 > 适合生产、单节点有 MySQL/Redis 的标准部署。
 
-## 仅 One API Pro
+## 仅 one-api-next
 
 最简编排，只用容器内嵌的 SQLite。
 
@@ -17,9 +17,9 @@ order: 3
 
 ```yaml
 services:
-  one-api-pro:
-    image: ghcr.io/modelbus/one-api-pro:latest
-    container_name: one-api-pro
+  one-api-next:
+    image: ghcr.io/opensosen-ai/one-api-next:latest
+    container_name: one-api-next
     restart: always
     ports:
       - "3000:3000"
@@ -35,7 +35,7 @@ services:
 docker compose up -d
 ```
 
-## One API Pro + MySQL
+## one-api-next + MySQL
 
 推荐生产配置。
 
@@ -43,9 +43,9 @@ docker compose up -d
 
 ```yaml
 services:
-  one-api-pro:
-    image: ghcr.io/modelbus/one-api-pro:latest
-    container_name: one-api-pro
+  one-api-next:
+    image: ghcr.io/opensosen-ai/one-api-next:latest
+    container_name: one-api-next
     restart: always
     ports:
       - "3000:3000"
@@ -60,7 +60,7 @@ services:
 
   mysql:
     image: mysql:8.0
-    container_name: one-api-pro-mysql
+    container_name: one-api-next-mysql
     restart: always
     environment:
       MYSQL_ROOT_PASSWORD: root-pass
@@ -87,13 +87,13 @@ docker compose up -d
 
 数据库自动初始化。
 
-## One API Pro + MySQL + Redis（生产推荐）
+## one-api-next + MySQL + Redis（生产推荐）
 
 加一个 Redis 服务，并打开 Redis 依赖：
 
 ```yaml
 services:
-  one-api-pro:
+  one-api-next:
     # ... 同上 ...
     environment:
       SQL_DSN: "oneapi:oneapi-pass@tcp(mysql:3306)/oneapi?charset=utf8mb4&parseTime=True&loc=Local"
@@ -106,7 +106,7 @@ services:
 
   redis:
     image: redis:7-alpine
-    container_name: one-api-pro-redis
+    container_name: one-api-next-redis
     restart: always
     volumes:
       - ./redis-data:/data
@@ -134,19 +134,19 @@ services:
 ## 升级版本
 
 ```bash
-docker compose pull one-api-pro
+docker compose pull one-api-next
 docker compose up -d
 ```
 
-只重启 one-api-pro 容器，其他服务不受影响。
+只重启 one-api-next 容器，其他服务不受影响。
 
 ## 备份
 
 ```bash
 # 停服后备份（确保一致性）
-docker compose stop one-api-pro
+docker compose stop one-api-next
 cp -r ./mysql-data ./backup-$(date +%Y%m%d)
-docker compose start one-api-pro
+docker compose start one-api-next
 ```
 
 更详细的备份恢复策略见 [备份与恢复](./backup-restore)。
