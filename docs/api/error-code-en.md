@@ -6,7 +6,7 @@ order: 20
 ---
 # Error Codes
 
-One API Pro does **not** publish a numeric `error_code` enum. Errors surface in one of two unified response shapes:
+one-api-next does **not** publish a numeric `error_code` enum. Errors surface in one of two unified response shapes:
 
 - Admin-plane `/api/*`: HTTP 200 + `{success:false, message:"..."}`
 - Gateway-plane `/v1/*` (OpenAI / Anthropic compatible): HTTP `<status>` + `{error:{message, type, param, code}}`
