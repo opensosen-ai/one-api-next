@@ -1,14 +1,14 @@
 ---
 title: Glossary
-description: "Glossary of One API Pro terms."
+description: "Glossary of one-api-next terms."
 category: misc
 order: 3
 ---
 
 # Glossary
 
-> Glossary of One API Pro terms.
-> One API Pro 常用术语解释。
+> Glossary of one-api-next terms.
+> one-api-next 常用术语解释。
 
 Grouped by topic; each entry has zh / en, meaning, source location, related code.
 
@@ -153,7 +153,7 @@ See [Subscription Upgrade & Downgrade](/en/subscription/upgrade-downgrade).
 
 | Term | Meaning | Field |
 | --- | --- | --- |
-| Node / 节点 | A deployed One API Pro instance | `cluster_nodes.node_id` |
+| Node / 节点 | A deployed one-api-next instance | `cluster_nodes.node_id` |
 | Heartbeat / 心跳 | `MarkHeartbeat()` writes `last_heartbeat` | `cluster_nodes.last_heartbeat` |
 | Ping Failure / Ping 失败 | Cumulative ping failures | `cluster_nodes.ping_failures` |
 | Push / 主动推送 | GORM callbacks capture table changes → HTTP POST sync | — |
