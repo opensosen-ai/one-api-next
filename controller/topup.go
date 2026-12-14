@@ -129,6 +129,25 @@ func GetTopupSettings(c *gin.Context) {
 	})
 }
 
+// GetTopupSettingsForUser handles GET /api/topup/settings (UserAuth).
+// 供普通登录用户的充值入口读取可用金额配置；仅返回 enabled / allow_custom / presets，
+// 不含任何支付密钥或管理字段（与 root 专属的 GET /api/setting/topup 隔离）。
+//
+// 版本: v0.0.25
+// 日期: 2026-12-14
+func GetTopupSettingsForUser(c *gin.Context) {
+	enabled, allowCustom, presets := model.GetTopupSettings()
+	c.JSON(http.StatusOK, gin.H{
+		"success": true,
+		"message": "",
+		"data": TopupSettingsResponse{
+			Enabled:     enabled,
+			AllowCustom: allowCustom,
+			Presets:     toTopupPresetDTOs(presets),
+		},
+	})
+}
+
 // topupPresetInput 充值快捷金额入参：bonus_quota 以「元」传入。
 // Top-up preset input: bonus_quota is expressed in CNY yuan.
 type topupPresetInput struct {
