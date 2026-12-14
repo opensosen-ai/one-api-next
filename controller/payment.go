@@ -12,25 +12,34 @@ import (
 	"github.com/perryles/one-api-next/model"
 )
 
-// processNotify reads the raw body, asks the channel to verify the
-// signature, marks the order paid and (re-)activates the subscription
-// or topup order. Returns the channel-specific success payload to
-// write back (WeChat needs XML, Alipay needs the literal string
-// "success").
+// processNotify 读取原始回调数据、验签、标记订单已支付并激活套餐/充值。
+// 易支付（EZFP）的异步通知与页面跳转通知均以 GET + query 参数下发，
+// 因此这里优先取 URL RawQuery；若为空再回退读取请求体（兼容 POST 形态）。
 //
-// 版本: v0.0.10
-// 日期: 2026-09-06
+// EZFP sends both notify_url and return_url callbacks as GET requests
+// carrying query parameters, so we read RawQuery first and fall back to
+// the request body for POST-style callbacks.
+//
+// 版本: v0.0.25
+// 日期: 2026-12-14
 // 作者: opencode
 func processNotify(c *gin.Context, payMethod string) (string, error) {
 	ch, err := payment.New(payMethod)
 	if err != nil {
 		return "", err
 	}
-	body, err := io.ReadAll(c.Request.Body)
-	if err != nil {
-		return "", err
+	raw := c.Request.URL.RawQuery
+	if raw == "" {
+		body, err := io.ReadAll(c.Request.Body)
+		if err != nil {
+			return "", err
+		}
+		raw = string(body)
 	}
-	notif, err := ch.VerifyNotify(body)
+	if raw == "" {
+		return "", errors.New("回调数据为空")
+	}
+	notif, err := ch.VerifyNotify([]byte(raw))
 	if err != nil {
 		return "", err
 	}
@@ -56,32 +65,27 @@ func processNotify(c *gin.Context, payMethod string) (string, error) {
 			return "", err
 		}
 	}
-	switch payMethod {
-	case model.OrderPayMethodWechat:
-		return `<xml><return_code><![CDATA[SUCCESS]]></return_code><return_msg><![CDATA[OK]]></return_msg></xml>`, nil
-	default:
-		return "success", nil
-	}
+	// 易支付要求收到通知后返回 success 表示已接收。
+	return "success", nil
 }
 
-// WechatNotify handles POST /api/payment/wechat/notify (no auth; public).
+// WechatNotify handles GET/POST /api/payment/wechat/notify (no auth; public).
+// 易支付微信通道回调入口。
 func WechatNotify(c *gin.Context) {
 	body, err := processNotify(c, model.OrderPayMethodWechat)
 	if err != nil {
-		// Per WeChat spec, return FAIL on signature/business errors so
-		// the channel can retry.
-		c.Data(http.StatusOK, "application/xml",
-			[]byte(`<xml><return_code><![CDATA[FAIL]]></return_code><return_msg><![CDATA[`+err.Error()+`]]></return_msg></xml>`))
+		// 易支付在未收到 success 时会重试，这里返回 fail 触发重试。
+		c.String(http.StatusOK, "fail")
 		return
 	}
-	c.Data(http.StatusOK, "application/xml", []byte(body))
+	c.String(http.StatusOK, body) // "success"
 }
 
-// AlipayNotify handles POST /api/payment/alipay/notify (no auth; public).
+// AlipayNotify handles GET/POST /api/payment/alipay/notify (no auth; public).
+// 易支付支付宝通道回调入口。
 func AlipayNotify(c *gin.Context) {
 	body, err := processNotify(c, model.OrderPayMethodAlipay)
 	if err != nil {
-		// Alipay expects literal "fail" on errors.
 		c.String(http.StatusOK, "fail")
 		return
 	}
