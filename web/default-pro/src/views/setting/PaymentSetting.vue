@@ -1,51 +1,59 @@
+<!--
+  PaymentSetting 支付设置页：配置易支付（EZFP）V2 通道（微信 / 支付宝）与银行转账。
+
+  版本: v0.0.25
+  日期: 2026-12-14
+  作者: opencode
+-->
 <template>
   <div class="payment-setting-page">
-    <a-spin :loading="loading">
+    <a-spin :loading="loading" style="width: 100%">
       <div class="section">
         <h3>{{ $t('settingPage.payment.section') }}</h3>
         <p class="section-hint">{{ $t('settingPage.payment.hint') }}</p>
 
-        <!-- 微信支付 -->
+        <!-- 微信支付（经易支付） -->
         <a-form layout="vertical" class="setting-form">
           <a-form-item :label="$t('settingPage.payment.wechat')">
             <a-switch v-model="paymentSettings.wechat.enabled" @change="autoSavePayment('wechat', paymentSettings.wechat.enabled)" />
           </a-form-item>
           <template v-if="paymentSettings.wechat.enabled">
             <a-row :gutter="[16, 8]">
-              <a-col :span="12"><a-form-item :label="$t('settingPage.payment.appId')"><a-input v-model="paymentSettings.wechat.config.app_id" :placeholder="$t('settingPage.payment.wechatAppIdPlaceholder')" /></a-form-item></a-col>
-              <a-col :span="12"><a-form-item :label="$t('settingPage.payment.mchId')"><a-input v-model="paymentSettings.wechat.config.mch_id" /></a-form-item></a-col>
-              <a-col :span="12"><a-form-item :label="$t('settingPage.payment.apiKey')"><a-input-password v-model="paymentSettings.wechat.config.api_key" :placeholder="$t('settingPage.payment.apiKeyPlaceholder')" /></a-form-item></a-col>
+              <a-col :span="12"><a-form-item :label="$t('settingPage.payment.pid')"><a-input v-model="paymentSettings.wechat.config.pid" :placeholder="$t('settingPage.payment.pidPlaceholder')" /></a-form-item></a-col>
+              <a-col :span="12"><a-form-item :label="$t('settingPage.payment.gateway')"><a-input v-model="paymentSettings.wechat.config.gateway" :placeholder="$t('settingPage.payment.gatewayPlaceholder')" /></a-form-item></a-col>
               <a-col :span="12"><a-form-item :label="$t('settingPage.payment.notifyUrl')"><a-input v-model="paymentSettings.wechat.config.notify_url" :placeholder="$t('settingPage.payment.wechatNotifyPlaceholder')" /></a-form-item></a-col>
+              <a-col :span="12"><a-form-item :label="$t('settingPage.payment.returnUrl')"><a-input v-model="paymentSettings.wechat.config.return_url" :placeholder="$t('settingPage.payment.returnUrlPlaceholder')" /></a-form-item></a-col>
             </a-row>
             <a-form-item>
-              <a-upload :custom-request="(opt) => uploadPaymentFile('wechat', opt, 'cert_file')" :show-upload-list="false" accept=".pem">
-                <a-button>{{ $t('settingPage.payment.uploadCert') }}</a-button>
+              <a-upload :custom-request="(opt) => uploadPaymentFile('wechat', opt, 'private_key_file')" :show-upload-list="false" accept=".pem,.key,.txt">
+                <a-button>{{ $t('settingPage.payment.uploadMerchantPrivateKey') }}</a-button>
               </a-upload>
-              <a-upload :custom-request="(opt) => uploadPaymentFile('wechat', opt, 'key_file')" :show-upload-list="false" accept=".pem" style="margin-left:12px">
-                <a-button>{{ $t('settingPage.payment.uploadKey') }}</a-button>
+              <a-upload :custom-request="(opt) => uploadPaymentFile('wechat', opt, 'platform_public_key_file')" :show-upload-list="false" accept=".pem,.key,.txt" style="margin-left:12px">
+                <a-button>{{ $t('settingPage.payment.uploadPlatformPublicKey') }}</a-button>
               </a-upload>
             </a-form-item>
             <a-form-item><a-button type="primary" @click="savePaymentMethod('wechat')">{{ $t('settingPage.payment.saveWechat') }}</a-button></a-form-item>
           </template>
         </a-form>
 
-        <!-- 支付宝 -->
+        <!-- 支付宝（经易支付） -->
         <a-form layout="vertical" class="setting-form" style="margin-top:24px">
           <a-form-item :label="$t('settingPage.payment.alipay')">
             <a-switch v-model="paymentSettings.alipay.enabled" @change="autoSavePayment('alipay', paymentSettings.alipay.enabled)" />
           </a-form-item>
           <template v-if="paymentSettings.alipay.enabled">
             <a-row :gutter="[16, 8]">
-              <a-col :span="12"><a-form-item :label="$t('settingPage.payment.appId')"><a-input v-model="paymentSettings.alipay.config.app_id" /></a-form-item></a-col>
+              <a-col :span="12"><a-form-item :label="$t('settingPage.payment.pid')"><a-input v-model="paymentSettings.alipay.config.pid" :placeholder="$t('settingPage.payment.pidPlaceholder')" /></a-form-item></a-col>
               <a-col :span="12"><a-form-item :label="$t('settingPage.payment.gateway')"><a-input v-model="paymentSettings.alipay.config.gateway" :placeholder="$t('settingPage.payment.gatewayPlaceholder')" /></a-form-item></a-col>
-              <a-col :span="12"><a-form-item :label="$t('settingPage.payment.notifyUrl')"><a-input v-model="paymentSettings.alipay.config.notify_url" /></a-form-item></a-col>
+              <a-col :span="12"><a-form-item :label="$t('settingPage.payment.notifyUrl')"><a-input v-model="paymentSettings.alipay.config.notify_url" :placeholder="$t('settingPage.payment.alipayNotifyPlaceholder')" /></a-form-item></a-col>
+              <a-col :span="12"><a-form-item :label="$t('settingPage.payment.returnUrl')"><a-input v-model="paymentSettings.alipay.config.return_url" :placeholder="$t('settingPage.payment.returnUrlPlaceholder')" /></a-form-item></a-col>
             </a-row>
             <a-form-item>
-              <a-upload :custom-request="(opt) => uploadPaymentFile('alipay', opt, 'private_key_file')" :show-upload-list="false" accept=".pem,.txt">
-                <a-button>{{ $t('settingPage.payment.uploadAppPrivateKey') }}</a-button>
+              <a-upload :custom-request="(opt) => uploadPaymentFile('alipay', opt, 'private_key_file')" :show-upload-list="false" accept=".pem,.key,.txt">
+                <a-button>{{ $t('settingPage.payment.uploadMerchantPrivateKey') }}</a-button>
               </a-upload>
-              <a-upload :custom-request="(opt) => uploadPaymentFile('alipay', opt, 'public_key_file')" :show-upload-list="false" accept=".pem,.txt" style="margin-left:12px">
-                <a-button>{{ $t('settingPage.payment.uploadAlipayPublicKey') }}</a-button>
+              <a-upload :custom-request="(opt) => uploadPaymentFile('alipay', opt, 'platform_public_key_file')" :show-upload-list="false" accept=".pem,.key,.txt" style="margin-left:12px">
+                <a-button>{{ $t('settingPage.payment.uploadPlatformPublicKey') }}</a-button>
               </a-upload>
             </a-form-item>
             <a-form-item><a-button type="primary" @click="savePaymentMethod('alipay')">{{ $t('settingPage.payment.saveAlipay') }}</a-button></a-form-item>
@@ -82,9 +90,16 @@ const { t } = useI18n()
 
 const loading = ref(false)
 
+// 微信 / 支付宝均通过易支付（EZFP）V2 通道，配置字段一致。
+const ezfpDefaults = () => ({
+  pid: '', private_key: '', private_key_file: '',
+  platform_public_key: '', platform_public_key_file: '',
+  notify_url: '', return_url: '', gateway: '', method: '', device: '',
+})
+
 const paymentSettings = reactive({
-  wechat: { enabled: false, config: { app_id: '', mch_id: '', api_key: '', notify_url: '', cert_file: '', key_file: '' } },
-  alipay: { enabled: false, config: { app_id: '', private_key: '', public_key: '', private_key_file: '', public_key_file: '', notify_url: '', gateway: '' } },
+  wechat: { enabled: false, config: ezfpDefaults() },
+  alipay: { enabled: false, config: ezfpDefaults() },
   bank:   { enabled: false, config: { account_name: '', account_no: '', bank_name: '', branch: '', notes: '' } },
 })
 
@@ -134,7 +149,7 @@ async function uploadPaymentFile(method, opt, field) {
   if (!file) { Message.error(t('settingPage.payment.noFile')); return }
   const fd = new FormData()
   fd.append('config', JSON.stringify({ enabled: paymentSettings[method].enabled, config: paymentSettings[method].config }))
-  fd.append(field || (method === 'wechat' ? 'cert_file' : 'private_key_file'), file)
+  fd.append(field || 'private_key_file', file)
   try {
     const { data } = await settingApi.putPaymentMethod(method, fd)
     if (data.success) {
