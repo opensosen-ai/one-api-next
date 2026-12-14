@@ -6,7 +6,7 @@ order: 19
 ---
 # Anthropic Compatible API
 
-One API Pro uses the `relay/adaptor/anthropic` package to translate OpenAI-style Chat Completions requests (`/v1/chat/completions`) into Anthropic Messages, and to consume Anthropic SSE streaming events. This page describes the Anthropic request / response and streaming-event conventions so clients can talk to Claude-style models through the gateway.
+one-api-next uses the `relay/adaptor/anthropic` package to translate OpenAI-style Chat Completions requests (`/v1/chat/completions`) into Anthropic Messages, and to consume Anthropic SSE streaming events. This page describes the Anthropic request / response and streaming-event conventions so clients can talk to Claude-style models through the gateway.
 
 > The native `/v1/messages` endpoint is currently served by `/v1/chat/completions`: when a `claude-*` model is requested, the body is sent upstream in Anthropic Messages form, and the response is normalized into OpenAI Chat Completions shape. The Anthropic wire format documented below is the form the adapter speaks to the upstream.
 
@@ -177,7 +177,7 @@ data: {"type":"message_stop"}
 | `message_delta` | `delta.{stop_reason,stop_sequence}`, `usage` | Cumulative usage (max-merged to avoid double counting). |
 | `message_stop` | — | Closes the whole message. |
 
-> At `/v1/chat/completions`, One API Pro normalizes these events into OpenAI `chat.completion.chunk` shape so OpenAI-SDK clients can consume them directly.
+> At `/v1/chat/completions`, one-api-next normalizes these events into OpenAI `chat.completion.chunk` shape so OpenAI-SDK clients can consume them directly.
 
 
 ## 4. Auth and Billing
