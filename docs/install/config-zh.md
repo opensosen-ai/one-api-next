@@ -108,7 +108,7 @@ CLI 参数 > 进程环境变量 > --env 文件 > 默认值
 
 ## 完整列表
 
-CLI 参数通过 `./one-api-pro --help` 查看完整列表。
+CLI 参数通过 `./one-api-next --help` 查看完整列表。
 
 ## 相关文档
 
