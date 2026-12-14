@@ -3,8 +3,6 @@ package controller
 import (
 	"errors"
 	"net/http"
-	"os"
-	"path/filepath"
 	"strings"
 
 	"github.com/gin-gonic/gin"
@@ -47,12 +45,10 @@ func GetPaymentSettings(c *gin.Context) {
 
 // PutPaymentMethod handles PUT /api/setting/payment/:method.
 // :method is one of wechat, alipay, bank.
-// Accepts multipart/form-data with two parts:
-//   - "config": JSON string with {"enabled": bool, "config": {...}}
-//   - "cert_file" / "key_file" / "private_key_file" / "public_key_file":
-//     optional file uploads, written under data/payment/<method>/<basename>
-// The path of the saved file replaces any "xxx_file" key in the JSON
-// config so the file is associated with the settings row.
+// Accepts a JSON body {"enabled": bool, "config": {...}}.
+// 密钥（商户私钥 / 平台公钥）以 PEM 文本内联在 config 中传递，不再支持文件上传。
+// Keys (merchant private key / platform public key) are passed inline as
+// PEM text inside config; file upload is no longer supported.
 func PutPaymentMethod(c *gin.Context) {
 	method := c.Param("method")
 	if !isPaymentMethod(method) {
@@ -65,27 +61,9 @@ func PutPaymentMethod(c *gin.Context) {
 		return
 	}
 
-	// Save uploaded cert/key files. Path stored back into the config map.
 	configMap := payload.Config
 	if configMap == nil {
 		configMap = map[string]interface{}{}
-	}
-	for _, field := range fileFieldsFor(method) {
-		f, err := c.FormFile(field)
-		if err != nil {
-			continue // no upload for this field
-		}
-		dir := filepath.Join("data", "payment", method)
-		if err := os.MkdirAll(dir, 0o755); err != nil {
-			c.JSON(http.StatusOK, gin.H{"success": false, "message": "创建目录失败: " + err.Error()})
-			return
-		}
-		dst := filepath.Join(dir, filepath.Base(f.Filename))
-		if err := c.SaveUploadedFile(f, dst); err != nil {
-			c.JSON(http.StatusOK, gin.H{"success": false, "message": "保存文件失败: " + err.Error()})
-			return
-		}
-		configMap[field] = dst
 	}
 
 	// Persist enabled flag + config object back to system_settings.
@@ -221,15 +199,6 @@ func isPaymentMethod(m string) bool {
 		return true
 	}
 	return false
-}
-
-func fileFieldsFor(method string) []string {
-	switch method {
-	case "wechat", "alipay":
-		// 易支付 V2 通道需要商户私钥（签名）与平台公钥（验签）。
-		return []string{"private_key_file", "platform_public_key_file"}
-	}
-	return nil
 }
 
 // shortKey maps "payment.wechat.enabled" -> "wechat_enabled"
