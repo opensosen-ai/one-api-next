@@ -59,6 +59,58 @@ func ListModelPriceOptions(c *gin.Context) {
 	})
 }
 
+// ModelMarketItem 是「模型广场」对外暴露的只读模型条目。
+// 仅包含展示所需字段，不含 enabled / 时间戳等管理字段。
+//
+// 版本: v0.0.25
+// 日期: 2026-12-14
+type ModelMarketItem struct {
+	ModelName       string  `json:"model_name"`
+	InputPrice      float64 `json:"input_price"`
+	OutputPrice     float64 `json:"output_price"`
+	CachedPrice     float64 `json:"cached_price"`
+	PerRequestPrice float64 `json:"per_request_price"`
+	BillingType     string  `json:"billing_type"`
+}
+
+// ListModelMarket 返回「模型广场」列表：所有 enabled=true 的模型及其原始单价。
+// 登录用户（UserAuth）即可访问；只读，不暴露管理字段，也不做分组过滤。
+// 价格口径为 model_prices 表中的原始单价（管理员录入值），不做分组折扣折算。
+//
+// 版本: v0.0.25
+// 日期: 2026-12-14
+func ListModelMarket(c *gin.Context) {
+	var prices []model.ModelPrice
+	if err := model.DB.Where("enabled = ?", true).
+		Order("model_name asc").
+		Find(&prices).Error; err != nil {
+		c.JSON(http.StatusOK, gin.H{
+			"success": false,
+			"message": err.Error(),
+		})
+		return
+	}
+	items := make([]ModelMarketItem, 0, len(prices))
+	for _, p := range prices {
+		if p.ModelName == "" {
+			continue
+		}
+		items = append(items, ModelMarketItem{
+			ModelName:       p.ModelName,
+			InputPrice:      p.InputPrice,
+			OutputPrice:     p.OutputPrice,
+			CachedPrice:     p.CachedPrice,
+			PerRequestPrice: p.PerRequestPrice,
+			BillingType:     p.BillingType,
+		})
+	}
+	c.JSON(http.StatusOK, gin.H{
+		"success": true,
+		"message": "",
+		"data":    items,
+	})
+}
+
 func AddModelPrice(c *gin.Context) {
 	var price model.ModelPrice
 	if err := c.ShouldBindJSON(&price); err != nil {
