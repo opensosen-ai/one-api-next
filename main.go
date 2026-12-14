@@ -115,6 +115,15 @@ func main() {
 	server.Use(middleware.RequestId())
 	server.Use(middleware.Language())
 	middleware.SetUpLogger(server)
+	// 仅信任本机反向代理（nginx），使 c.ClientIP() 能解析 X-Forwarded-For / X-Real-IP。
+	// 不设置时 gin 默认忽略转发头，c.ClientIP() 恒为直连对端 IP（反代场景下为 127.0.0.1），
+	// 会导致依赖真实客户端 IP 的下游（如易支付 clientip 风控）全部失败。
+	// 只信任 127.0.0.1/::1：直连公网端口伪造的转发头不会被采信。
+	// 版本: v0.0.25
+	// 日期: 2026-12-14
+	if err := server.SetTrustedProxies([]string{"127.0.0.1", "::1"}); err != nil {
+		logger.SysError("failed to set trusted proxies: " + err.Error())
+	}
 	// Initialize session store
 	store := cookie.NewStore([]byte(config.SessionSecret))
 	server.Use(sessions.Sessions("session", store))
