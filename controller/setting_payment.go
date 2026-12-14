@@ -225,10 +225,9 @@ func isPaymentMethod(m string) bool {
 
 func fileFieldsFor(method string) []string {
 	switch method {
-	case "wechat":
-		return []string{"cert_file", "key_file"}
-	case "alipay":
-		return []string{"private_key_file", "public_key_file"}
+	case "wechat", "alipay":
+		// 易支付 V2 通道需要商户私钥（签名）与平台公钥（验签）。
+		return []string{"private_key_file", "platform_public_key_file"}
 	}
 	return nil
 }
