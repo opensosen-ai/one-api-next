@@ -77,8 +77,8 @@ const columns = computed(() => [
 ])
 const scroll = { x: 900 }
 
-// 价格单位为「每 1M tokens 美元」；按次计费为「每次美元」。
-const fmt = (v) => (typeof v === 'number' ? `$${v}` : '—')
+// 价格单位为「每 1M tokens 人民币元」；按次计费为「每次人民币元」。
+const fmt = (v) => (typeof v === 'number' ? `¥${v}` : '—')
 
 const filteredModels = computed(() => {
   const k = keyword.value.trim().toLowerCase()
