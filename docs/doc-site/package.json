@@ -1,8 +1,8 @@
 {
-  "name": "one-api-pro-docs",
+  "name": "one-api-next-docs",
   "version": "0.0.21",
   "private": true,
-  "description": "VitePress site for One API Pro documentation",
+  "description": "VitePress site for one-api-next documentation",
   "type": "module",
   "scripts": {
     "sync": "node ./scripts/sync-docs.mjs",
