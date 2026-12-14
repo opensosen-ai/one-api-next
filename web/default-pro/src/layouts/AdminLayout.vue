@@ -31,6 +31,10 @@
           <template #icon><icon-gift /></template>
           {{ $t('menu.redeem') }}
         </a-menu-item>
+        <a-menu-item key="/models">
+          <template #icon><icon-apps /></template>
+          {{ $t('menu.modelMarket') }}
+        </a-menu-item>
         <a-menu-item key="/plans">
           <template #icon><icon-gift /></template>
           {{ $t('menu.plans') }}
