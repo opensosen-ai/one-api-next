@@ -196,6 +196,8 @@ func SetApiRouter(router *gin.Engine) {
 		topupSelfRoute.Use(middleware.UserAuth())
 		{
 			topupSelfRoute.POST("/order", controller.CreateTopupOrder)
+			// 充值设置（用户可读，仅返回金额配置，不含支付密钥）。
+			topupSelfRoute.GET("/settings", controller.GetTopupSettingsForUser)
 		}
 		apiRouter.GET("/setting/topup", middleware.RootAuth(), controller.GetTopupSettings)
 		apiRouter.PUT("/setting/topup", middleware.RootAuth(), controller.PutTopupSettings)
