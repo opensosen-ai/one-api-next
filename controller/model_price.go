@@ -3,6 +3,7 @@ package controller
 import (
 	"net/http"
 	"strconv"
+	"strings"
 
 	"github.com/gin-gonic/gin"
 	"github.com/perryles/one-api-next/model"
@@ -61,11 +62,13 @@ func ListModelPriceOptions(c *gin.Context) {
 
 // ModelMarketItem 是「模型广场」对外暴露的只读模型条目。
 // 仅包含展示所需字段，不含 enabled / 时间戳等管理字段。
+// Vendor 取自模型名 `厂商/模型` 的厂商前缀（无前缀时为空串）。
 //
 // 版本: v0.0.25
-// 日期: 2026-12-14
+// 日期: 2026-12-15
 type ModelMarketItem struct {
 	ModelName       string  `json:"model_name"`
+	Vendor          string  `json:"vendor"`
 	InputPrice      float64 `json:"input_price"`
 	OutputPrice     float64 `json:"output_price"`
 	CachedPrice     float64 `json:"cached_price"`
@@ -73,13 +76,23 @@ type ModelMarketItem struct {
 	BillingType     string  `json:"billing_type"`
 }
 
+// modelVendor 从 `厂商/模型` 形式的模型名中提取厂商前缀；无 `/` 时返回空串。
+func modelVendor(modelName string) string {
+	if i := strings.Index(modelName, "/"); i > 0 {
+		return modelName[:i]
+	}
+	return ""
+}
+
 // ListModelMarket 返回「模型广场」列表：所有 enabled=true 的模型及其原始单价。
 // 登录用户（UserAuth）即可访问；只读，不暴露管理字段，也不做分组过滤。
 // 价格口径为 model_prices 表中的原始单价（管理员录入值），不做分组折扣折算。
+// 可选查询参数 vendor：按厂商前缀过滤（认证由前端保证必选；此处仅做过滤）。
 //
 // 版本: v0.0.25
-// 日期: 2026-12-14
+// 日期: 2026-12-15
 func ListModelMarket(c *gin.Context) {
+	vendorFilter := strings.TrimSpace(c.Query("vendor"))
 	var prices []model.ModelPrice
 	if err := model.DB.Where("enabled = ?", true).
 		Order("model_name asc").
@@ -95,8 +108,13 @@ func ListModelMarket(c *gin.Context) {
 		if p.ModelName == "" {
 			continue
 		}
+		v := modelVendor(p.ModelName)
+		if vendorFilter != "" && v != vendorFilter {
+			continue
+		}
 		items = append(items, ModelMarketItem{
 			ModelName:       p.ModelName,
+			Vendor:          v,
 			InputPrice:      p.InputPrice,
 			OutputPrice:     p.OutputPrice,
 			CachedPrice:     p.CachedPrice,
