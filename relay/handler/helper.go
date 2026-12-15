@@ -294,6 +294,9 @@ func postConsumeQuota(ctx context.Context, usage *relaymodel.Usage, meta *meta.M
 		BillingSource:     billingSource,
 		PlanId:            planId,
 		SessionKey:        meta.SessionKey,
+		Ip:                meta.ClientIP,
+		Protocol:          meta.Protocol,
+		Group:             meta.Group,
 	})
 	// 订阅消费同样计入用户的 used_quota / request_count（统计口径统一），
 	// 但不扣减 users.quota —— 套餐额度消耗记在 user_plans.used_amount 上。
