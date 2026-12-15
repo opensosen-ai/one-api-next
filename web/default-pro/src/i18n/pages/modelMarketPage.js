@@ -8,6 +8,7 @@ export default {
     modelMarketPage: {
       title: '模型广场',
       subtitle: '浏览本站已启用的模型及其定价（只读）',
+      vendorPlaceholder: '选择厂商',
       searchPlaceholder: '搜索模型名称',
       colModel: '模型',
       colInputPrice: '输入价（￥/1M）',
@@ -24,6 +25,7 @@ export default {
     modelMarketPage: {
       title: 'Model Marketplace',
       subtitle: 'Browse the models enabled on this site and their pricing (read-only)',
+      vendorPlaceholder: 'Select vendor',
       searchPlaceholder: 'Search model name',
       colModel: 'Model',
       colInputPrice: 'Input (￥/1M)',
