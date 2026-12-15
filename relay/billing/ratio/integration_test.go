@@ -77,9 +77,9 @@ func TestEdgeCases(t *testing.T) {
 			So(quota, ShouldEqual, 1)
 		})
 
-		Convey("zero price model with tokens still returns 1 (minimum)", func() {
+		Convey("zero price model with tokens returns 0 (fully free)", func() {
 			quota := CalculateTokenQuota(0, 0, 0, 1000, 500, 0, 1.0)
-			So(quota, ShouldEqual, 1)
+			So(quota, ShouldEqual, 0)
 		})
 
 		Convey("large token count", func() {
@@ -92,9 +92,9 @@ func TestEdgeCases(t *testing.T) {
 			So(quota, ShouldBeGreaterThan, 0)
 		})
 
-		Convey("per request with zero price", func() {
+		Convey("per request with zero price returns 0 (fully free)", func() {
 			quota := CalculatePerRequestQuota(0, 1, 1, 1.0)
-			So(quota, ShouldEqual, 1)
+			So(quota, ShouldEqual, 0)
 		})
 	})
 }
