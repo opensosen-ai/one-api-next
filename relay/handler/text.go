@@ -56,14 +56,14 @@ func RelayTextHelper(c *gin.Context) *model.ErrorWithStatusCode {
 	meta.PromptTokens = promptTokens
 	var preConsumedQuota int64
 	var bizErr *model.ErrorWithStatusCode
-	if priceResult.BillingType == dbmodel.BillingTypePerRequest {
+	// 完全免费模型（所有单价为 0）：不预扣、不校验余额、不扣保底。
+	if priceResult.IsFree() {
+		preConsumedQuota = 0
+	} else if priceResult.BillingType == dbmodel.BillingTypePerRequest {
 		exactQuota := billingratio.CalculatePerRequestQuota(priceResult.PerRequestPrice, 1, 1, groupDiscount)
 		preConsumedQuota, bizErr = preConsumeExactQuota(ctx, exactQuota, meta)
 	} else {
 		ratio := (priceResult.InputPrice + priceResult.OutputPrice) / 2.0 / billingratio.Million * config.QuotaPerUnit
-		if ratio == 0 {
-			ratio = 1.0
-		}
 		preConsumedQuota, bizErr = preConsumeQuota(ctx, textRequest, promptTokens, ratio, meta)
 	}
 	if bizErr != nil {
