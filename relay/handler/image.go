@@ -146,7 +146,7 @@ func RelayImageHelper(c *gin.Context, relayMode int) *relaymodel.ErrorWithStatus
 		quota = int64(float64(quota) * imageCostRatio * float64(imageRequest.N))
 	}
 
-	if meta.PlanId == 0 {
+	if meta.PlanId == 0 && !priceResult.IsFree() {
 		userQuota, err := model.CacheGetUserQuota(ctx, meta.UserId)
 		if err != nil {
 			return openai.ErrorWrapper(err, "get_user_quota_failed", http.StatusInternalServerError)
