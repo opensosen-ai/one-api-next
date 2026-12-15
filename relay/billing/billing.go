@@ -36,6 +36,14 @@ type ConsumeQuotaParams struct {
 	CompletionTokens int
 	CachedTokens     int
 	BillingType      string
+	// Ip / Protocol / Group 写入日志明细（来源 IP、入站协议、关联分组）。
+	// Ip / Protocol / Group are written to the log detail (client IP, protocol, group).
+	// 版本: v0.0.25
+	// 日期: 2026-12-15
+	Ip       string
+	Protocol string
+	Group    string
+	IsStream bool
 }
 
 func PostConsumeQuota(ctx context.Context, params *ConsumeQuotaParams) {
@@ -69,6 +77,10 @@ func PostConsumeQuota(ctx context.Context, params *ConsumeQuotaParams) {
 			TokenName:        params.TokenName,
 			Quota:            int(params.TotalQuota),
 			Content:          logContent,
+			Ip:               params.Ip,
+			Protocol:         params.Protocol,
+			Group:            params.Group,
+			IsStream:         params.IsStream,
 		})
 		model.UpdateUserUsedQuotaAndRequestCount(params.UserId, params.TotalQuota)
 		model.UpdateChannelUsedQuota(params.ChannelId, params.TotalQuota)
