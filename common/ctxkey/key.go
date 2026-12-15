@@ -27,4 +27,9 @@ const (
 	BillingType       = "billing_type"
 	SessionKey        = "session_key"
 	ConcurrencyAcquired = "concurrency_acquired"
+	// InboundProtocol 是请求进入时的原始入站协议名（在协议转换前捕获，供日志记录）。
+	// The original inbound protocol name captured before protocol conversion, for logging.
+	// 版本: v0.0.25
+	// 日期: 2026-12-15
+	InboundProtocol = "inbound_protocol"
 )
