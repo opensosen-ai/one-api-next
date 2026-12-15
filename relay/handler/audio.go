@@ -243,6 +243,10 @@ func RelayAudioHelper(c *gin.Context, relayMode int) *relaymodel.ErrorWithStatus
 			PerRequestPrice: priceResult.PerRequestPrice,
 			GroupDiscount:   groupDiscount,
 			BillingType:     priceResult.BillingType,
+			Ip:              meta.ClientIP,
+			Protocol:        meta.Protocol,
+			Group:           meta.Group,
+			IsStream:        meta.IsStream,
 		})
 	}(c.Request.Context())
 
@@ -312,6 +316,9 @@ func applyAudioSubscriptionConsume(ctx context.Context, m *meta.Meta, quota int6
 			Content:       "订阅计费 | 音频请求",
 			BillingSource: 1,
 			PlanId:        m.PlanId,
+			Ip:            m.ClientIP,
+			Protocol:      m.Protocol,
+			Group:         m.Group,
 		})
 	}
 }
