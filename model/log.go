@@ -33,6 +33,21 @@ type Log struct {
 	BillingSource     int    `json:"billing_source" gorm:"default:0"`
 	PlanId            int    `json:"plan_id" gorm:"default:0"`
 	SessionKey        string `json:"session_key" gorm:"type:varchar(128);default:'';index"`
+	// Ip 是请求来源客户端 IP（脱敏前原始值；常规用户接口返回前会掩码）。
+	// Ip is the client IP of the request (raw value; masked for non-admin responses).
+	// 版本: v0.0.25
+	// 日期: 2026-12-15
+	Ip string `json:"ip" gorm:"type:varchar(64);default:''"`
+	// Protocol 是入站协议类型（如 chat.completions / responses / messages）。
+	// Protocol is the inbound protocol type (e.g. chat.completions / responses / messages).
+	// 版本: v0.0.25
+	// 日期: 2026-12-15
+	Protocol string `json:"protocol" gorm:"type:varchar(32);default:''"`
+	// Group 是请求关联的用户分组。
+	// Group is the user group associated with the request.
+	// 版本: v0.0.25
+	// 日期: 2026-12-15
+	Group string `json:"group" gorm:"type:varchar(32);default:''"`
 	ChannelName       string `json:"channel_name" gorm:"-"`
 	PlanName          string `json:"plan_name" gorm:"-"`
 	UpdatedAt         int64  `json:"updated_at" gorm:"bigint;default:0"`
