@@ -37,6 +37,16 @@ type Meta struct {
 	PlanId              int    // UserPlan.Id if using subscription, 0 if using quota
 	BillingType         string // "request" or "token"
 	SessionKey          string
+	// Protocol 是原始入站协议名（如 chat.completions / responses / messages），用于日志。
+	// Protocol is the original inbound protocol name (for logs).
+	// 版本: v0.0.25
+	// 日期: 2026-12-15
+	Protocol string
+	// ClientIP 是请求来源客户端 IP，用于日志。
+	// ClientIP is the client IP of the request, for logs.
+	// 版本: v0.0.25
+	// 日期: 2026-12-15
+	ClientIP string
 }
 
 func GetByContext(c *gin.Context) *Meta {
@@ -58,6 +68,8 @@ func GetByContext(c *gin.Context) *Meta {
 		PlanId:            c.GetInt(ctxkey.PlanId),
 		BillingType:       c.GetString(ctxkey.BillingType),
 		SessionKey:        c.GetString(ctxkey.SessionKey),
+		Protocol:          c.GetString(ctxkey.InboundProtocol),
+		ClientIP:          c.ClientIP(),
 	}
 	cfg, ok := c.Get(ctxkey.Config)
 	if ok {
