@@ -13,12 +13,23 @@
     </div>
 
     <a-spin :loading="loading" style="width: 100%">
-      <a-input-search
-        v-model="keyword"
-        :placeholder="$t('modelMarketPage.searchPlaceholder')"
-        allow-clear
-        style="max-width: 320px; margin-bottom: 16px"
-      />
+      <div class="filter-row">
+        <a-select
+          v-model="selectedVendor"
+          :placeholder="$t('modelMarketPage.vendorPlaceholder')"
+          :allow-clear="false"
+          :allow-search="true"
+          style="width: 220px"
+        >
+          <a-option v-for="v in vendors" :key="v" :value="v" :label="v" />
+        </a-select>
+        <a-input-search
+          v-model="keyword"
+          :placeholder="$t('modelMarketPage.searchPlaceholder')"
+          allow-clear
+          style="max-width: 320px"
+        />
+      </div>
 
       <a-table
         row-key="model_name"
@@ -66,6 +77,17 @@ const { t } = useI18n()
 const loading = ref(false)
 const keyword = ref('')
 const models = ref([])
+// 厂商筛选：必须选择一个厂商（不可清空），默认选中第一个。
+const selectedVendor = ref('')
+
+// 厂商列表来自后端返回的 vendor 字段（模型名 `厂商/模型` 的厂商前缀），去重排序。
+const vendors = computed(() => {
+  const set = new Set()
+  for (const m of models.value) {
+    if (m.vendor) set.add(m.vendor)
+  }
+  return Array.from(set).sort((a, b) => a.localeCompare(b))
+})
 
 const columns = computed(() => [
   { title: t('modelMarketPage.colModel'), dataIndex: 'model_name' },
@@ -82,9 +104,14 @@ const scroll = { x: 980 }
 const fmt = (v) => (typeof v === 'number' ? `￥${v}` : '—')
 
 const filteredModels = computed(() => {
+  // 必须选中厂商才展示列表；未选中时返回空，避免出现「全部厂商」视图。
+  if (!selectedVendor.value) return []
   const k = keyword.value.trim().toLowerCase()
-  if (!k) return models.value
-  return models.value.filter((m) => m.model_name.toLowerCase().includes(k))
+  return models.value.filter((m) => {
+    if (m.vendor !== selectedVendor.value) return false
+    if (k && !m.model_name.toLowerCase().includes(k)) return false
+    return true
+  })
 })
 
 async function loadModels() {
@@ -92,6 +119,10 @@ async function loadModels() {
   try {
     const { data } = await api.get('/api/model_market')
     models.value = Array.isArray(data?.data) ? data.data : []
+    // 默认选中第一个厂商，保证「必须选择厂商」且首次进入即有内容。
+    if (!selectedVendor.value && vendors.value.length > 0) {
+      selectedVendor.value = vendors.value[0]
+    }
   } catch (e) {
     models.value = []
   } finally {
@@ -107,4 +138,5 @@ onMounted(() => { loadModels() })
 .page-header { margin-bottom: 20px; }
 .page-header h2 { font-size: 20px; font-weight: 600; color: var(--color-text-1); margin: 0 0 6px; }
 .page-subtitle { color: var(--color-text-3); font-size: 13px; margin: 0; }
+.filter-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
 </style>
