@@ -101,6 +101,7 @@ func GetUserLogs(c *gin.Context) {
 		return
 	}
 	enrichLogs(logs)
+	maskUserLogs(logs) // 常规用户视角脱敏（IP 掩码、隐藏渠道/会话键）
 	// quota 在 API 边界统一换算为「元」（见 quota_dto.go）。
 	c.JSON(http.StatusOK, gin.H{
 		"success": true,
@@ -142,6 +143,7 @@ func SearchUserLogs(c *gin.Context) {
 		return
 	}
 	enrichLogs(logs)
+	maskUserLogs(logs) // 常规用户视角脱敏
 	// quota 在 API 边界统一换算为「元」（见 quota_dto.go）。
 	c.JSON(http.StatusOK, gin.H{
 		"success": true,
