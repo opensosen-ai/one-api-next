@@ -14,15 +14,18 @@
 
     <a-spin :loading="loading" style="width: 100%">
       <div class="filter-row">
-        <a-select
-          v-model="selectedVendor"
-          :placeholder="$t('modelMarketPage.vendorPlaceholder')"
-          :allow-clear="false"
-          :allow-search="true"
-          style="width: 220px"
-        >
-          <a-option v-for="v in vendors" :key="v" :value="v" :label="v" />
-        </a-select>
+        <div class="vendor-tabs" role="tablist">
+          <button
+            v-for="v in vendors"
+            :key="v"
+            type="button"
+            class="vendor-tab"
+            :class="{ active: selectedVendor === v }"
+            @click="selectVendor(v)"
+          >
+            {{ v }}
+          </button>
+        </div>
         <a-input-search
           v-model="keyword"
           :placeholder="$t('modelMarketPage.searchPlaceholder')"
@@ -77,7 +80,7 @@ const { t } = useI18n()
 const loading = ref(false)
 const keyword = ref('')
 const models = ref([])
-// 厂商筛选：必须选择一个厂商（不可清空），默认选中第一个。
+// 厂商筛选：顶部一排按钮，必须选中一个厂商（默认选中第一个）。
 const selectedVendor = ref('')
 
 // 厂商列表来自后端返回的 vendor 字段（模型名 `厂商/模型` 的厂商前缀），去重排序。
@@ -88,6 +91,11 @@ const vendors = computed(() => {
   }
   return Array.from(set).sort((a, b) => a.localeCompare(b))
 })
+
+// 选择厂商（点击即切换，不能取消到空）。
+function selectVendor(v) {
+  selectedVendor.value = v
+}
 
 const columns = computed(() => [
   { title: t('modelMarketPage.colModel'), dataIndex: 'model_name' },
@@ -138,5 +146,9 @@ onMounted(() => { loadModels() })
 .page-header { margin-bottom: 20px; }
 .page-header h2 { font-size: 20px; font-weight: 600; color: var(--color-text-1); margin: 0 0 6px; }
 .page-subtitle { color: var(--color-text-3); font-size: 13px; margin: 0; }
-.filter-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+.filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
+.vendor-tabs { display: flex; flex-wrap: wrap; gap: 8px; flex: 1 1 100%; }
+.vendor-tab { padding: 5px 14px; border: 1px solid var(--color-border-2); border-radius: 999px; background: var(--color-bg-2); color: var(--color-text-2); font-size: 13px; cursor: pointer; transition: all .15s; line-height: 20px; }
+.vendor-tab:hover { border-color: rgb(var(--primary-6)); color: rgb(var(--primary-6)); }
+.vendor-tab.active { border-color: rgb(var(--primary-6)); background: var(--color-primary-light-1); color: rgb(var(--primary-6)); font-weight: 600; }
 </style>
