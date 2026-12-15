@@ -111,13 +111,13 @@ func RelayResponsesHelper(c *gin.Context) *model.ErrorWithStatusCode {
 	request := &model.GeneralOpenAIRequest{Model: meta.ActualModelName, Stream: req.Stream, MaxTokens: req.MaxOutputTokens}
 	var reserved int64
 	var bizErr *model.ErrorWithStatusCode
-	if price.BillingType == dbmodel.BillingTypePerRequest {
+	// 完全免费模型：不预扣、不校验余额、不扣保底。
+	if price.IsFree() {
+		reserved = 0
+	} else if price.BillingType == dbmodel.BillingTypePerRequest {
 		reserved, bizErr = preConsumeExactQuota(ctx, billingratio.CalculatePerRequestQuota(price.PerRequestPrice, 1, 1, discount), meta)
 	} else {
 		ratio := (price.InputPrice + price.OutputPrice) / 2 / billingratio.Million * config.QuotaPerUnit
-		if ratio == 0 {
-			ratio = 1
-		}
 		reserved, bizErr = preConsumeQuota(ctx, request, meta.PromptTokens, ratio, meta)
 	}
 	if bizErr != nil {
