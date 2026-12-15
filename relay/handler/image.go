@@ -272,6 +272,9 @@ func RelayImageHelper(c *gin.Context, relayMode int) *relaymodel.ErrorWithStatus
 					return 0
 				}(),
 				PlanId: meta.PlanId,
+				Ip:     meta.ClientIP,
+				Protocol: meta.Protocol,
+				Group:  meta.Group,
 			})
 		}
 	}(c.Request.Context())
