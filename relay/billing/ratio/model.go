@@ -22,6 +22,20 @@ type PriceResult struct {
 	Found           bool
 }
 
+// IsFree 判断该模型定价是否为「完全免费」（所有单价均为 0）。
+// 完全免费的模型不预扣、不扣保底额度，也不校验余额。
+// 版本: v0.0.25
+// 日期: 2026-12-15
+func (p *PriceResult) IsFree() bool {
+	if p == nil {
+		return false
+	}
+	if p.BillingType == model.BillingTypePerRequest {
+		return p.PerRequestPrice <= 0
+	}
+	return p.InputPrice <= 0 && p.OutputPrice <= 0 && p.CachedPrice <= 0
+}
+
 func GetModelPrice(modelName string, fallbackModelNames ...string) (*PriceResult, error) {
 	tryModelName := modelName
 	if strings.HasPrefix(tryModelName, "qwen-") && strings.HasSuffix(tryModelName, "-internet") {
@@ -90,7 +104,12 @@ func CalculateTokenQuota(inputPrice float64, outputPrice float64, cachedPrice fl
 	// 用 math.Round 而非直接截断：前端/管理端也用 Round（model.YuanToQuota、
 	// utils/quota.js），两端取整口径必须一致，否则同一笔消费会相差 1 微元。
 	result := int64(math.Round(quota))
-	if result <= 0 && (promptTokens+completionTokens) > 0 {
+	// 1 微元保底只适用于「有价」模型；三档单价全为 0 的免费模型必须返回 0，
+	// 否则「0 元免费」模型仍会被扣 1 微元。
+	// The 1-micro-quota floor applies only to priced models; an all-zero
+	// (free) model must settle at 0 so "free" really means free.
+	isFree := inputPrice <= 0 && outputPrice <= 0 && cachedPrice <= 0
+	if result <= 0 && !isFree && (promptTokens+completionTokens) > 0 {
 		result = 1
 	}
 	return result
@@ -106,7 +125,8 @@ func CalculatePerRequestQuota(perRequestPrice float64, sizeRatio float64, n int,
 	quota := perRequestPrice * sizeRatio * float64(n) * groupDiscount * config.QuotaPerUnit
 	// 同 CalculateTokenQuota：统一用 math.Round，与前端/管理端取整口径一致。
 	result := int64(math.Round(quota))
-	if result <= 0 {
+	// 单价为 0 的按次模型视为完全免费，不应用 1 微元保底。
+	if result <= 0 && perRequestPrice > 0 {
 		result = 1
 	}
 	return result
