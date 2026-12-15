@@ -33,3 +33,37 @@ func GetByPath(path string) int {
 	}
 	return relayMode
 }
+
+// ProtocolName 返回入站协议的可读名称（用于日志展示）。
+// Return a human-readable inbound protocol name for log display.
+// 版本: v0.0.25
+// 日期: 2026-12-15
+func ProtocolName(mode int) string {
+	switch mode {
+	case ChatCompletions:
+		return "chat.completions"
+	case Completions:
+		return "completions"
+	case Embeddings:
+		return "embeddings"
+	case Moderations:
+		return "moderations"
+	case ImagesGenerations:
+		return "images.generations"
+	case Edits:
+		return "edits"
+	case AudioSpeech:
+		return "audio.speech"
+	case AudioTranscription:
+		return "audio.transcriptions"
+	case AudioTranslation:
+		return "audio.translations"
+	case Proxy:
+		return "proxy"
+	case Responses:
+		return "responses"
+	case Messages:
+		return "messages"
+	}
+	return "unknown"
+}
