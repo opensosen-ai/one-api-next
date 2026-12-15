@@ -93,3 +93,53 @@ func TestQuotaPerUnitAlignment(t *testing.T) {
 		t.Fatalf("1e6 quota = ¥%v，期望 ¥1", got)
 	}
 }
+
+// TestFreeModel_ZeroQuota 验证三档单价全为 0 的模型（完全免费）不扣保底额度：
+// token 计费与按次计费都必须返回 0，而不是旧行为的 1 微元保底。
+// Free models (all unit prices zero) must settle at 0, not the old 1-micro-quota floor.
+// 版本: v0.0.25
+// 日期: 2026-12-15
+func TestFreeModel_ZeroQuota(t *testing.T) {
+	if q := CalculateTokenQuota(0, 0, 0, 1000, 500, 0, 1.0); q != 0 {
+		t.Fatalf("free token model quota = %d, want 0", q)
+	}
+	if q := CalculateTokenQuota(0, 0, 0, 1, 1, 0, 1.0); q != 0 {
+		t.Fatalf("free token model (tiny tokens) quota = %d, want 0", q)
+	}
+	if q := CalculatePerRequestQuota(0, 1, 1, 1.0); q != 0 {
+		t.Fatalf("free per-request model quota = %d, want 0", q)
+	}
+	// 有价模型的 1 微元保底仍然保留。
+	if q := CalculateTokenQuota(0.001, 0.001, 0, 1, 1, 0, 1.0); q != 1 {
+		t.Fatalf("priced model tiny quota = %d, want 1", q)
+	}
+	if q := CalculatePerRequestQuota(0.000001, 1, 1, 0.01); q != 1 {
+		t.Fatalf("priced per-request tiny quota = %d, want 1", q)
+	}
+}
+
+// TestPriceResultIsFree 验证 IsFree 对免费/有价模型的判定。
+// Verify PriceResult.IsFree distinguishes free vs priced models.
+// 版本: v0.0.25
+// 日期: 2026-12-15
+func TestPriceResultIsFree(t *testing.T) {
+	tokenFree := &PriceResult{BillingType: "token", InputPrice: 0, OutputPrice: 0, CachedPrice: 0}
+	if !tokenFree.IsFree() {
+		t.Fatal("token 0/0/0 应判定为免费")
+	}
+	tokenPriced := &PriceResult{BillingType: "token", InputPrice: 0.6, OutputPrice: 4.8}
+	if tokenPriced.IsFree() {
+		t.Fatal("token 有价模型不应判定为免费")
+	}
+	reqFree := &PriceResult{BillingType: "per_request", PerRequestPrice: 0}
+	if !reqFree.IsFree() {
+		t.Fatal("per_request 0 应判定为免费")
+	}
+	reqPriced := &PriceResult{BillingType: "per_request", PerRequestPrice: 0.04}
+	if reqPriced.IsFree() {
+		t.Fatal("per_request 有价模型不应判定为免费")
+	}
+	if (*PriceResult)(nil).IsFree() {
+		t.Fatal("nil 不应判定为免费")
+	}
+}
