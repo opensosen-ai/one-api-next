@@ -66,7 +66,10 @@ func RelayAudioHelper(c *gin.Context, relayMode int) *relaymodel.ErrorWithStatus
 	var quota int64
 	var preConsumedQuota int64
 	var bizErr *relaymodel.ErrorWithStatusCode
-	if priceResult.BillingType == model.BillingTypePerRequest {
+	// 完全免费模型：不预扣、不校验余额、不扣保底。
+	if priceResult.IsFree() {
+		preConsumedQuota = 0
+	} else if priceResult.BillingType == model.BillingTypePerRequest {
 		// per_request：按次计费，费用在请求前已完全确定，精确预扣。
 		// 旧实现按 token 占比估算预扣、却按次全额结算，单次即可透支余额。
 		// per_request: flat price known upfront — pre-consume the exact amount
@@ -77,9 +80,6 @@ func RelayAudioHelper(c *gin.Context, relayMode int) *relaymodel.ErrorWithStatus
 		switch relayMode {
 		case relaymode.AudioSpeech:
 			ratio := (priceResult.InputPrice + priceResult.OutputPrice) / 2.0 / billingratio.Million * config.QuotaPerUnit
-			if ratio == 0 {
-				ratio = 1.0
-			}
 			// 与 CalculateTokenQuota 一致：用 math.Round 而非截断。
 			quota = int64(math.Round(float64(len(ttsRequest.Input)) * ratio))
 			// 语音合成费用由输入文本长度在请求前确定，预扣即结算。
@@ -207,10 +207,10 @@ func RelayAudioHelper(c *gin.Context, relayMode int) *relaymodel.ErrorWithStatus
 			quota = billingratio.CalculatePerRequestQuota(priceResult.PerRequestPrice, 1, 1, groupDiscount)
 		} else {
 			// 与 CalculateTokenQuota 保持一致：math.Round 取整 + 最小 1 微元兜底，
-			// 避免极短转写文本（或空文本）导致 0 扣费。
+			// 避免极短转写文本（或空文本）导致 0 扣费。免费模型（单价为 0）不兜底。
 			tokens := openai.CountTokenText(text, audioModel)
 			quota = int64(math.Round(float64(tokens) * priceResult.InputPrice / billingratio.Million * config.QuotaPerUnit * groupDiscount))
-			if quota <= 0 && tokens > 0 {
+			if quota <= 0 && tokens > 0 && priceResult.InputPrice > 0 {
 				quota = 1
 			}
 		}
