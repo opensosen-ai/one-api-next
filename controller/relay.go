@@ -68,6 +68,8 @@ func Relay(c *gin.Context) {
 
 	ctx := c.Request.Context()
 	relayMode := relaymode.GetByPath(c.Request.URL.Path)
+	// 记录原始入站协议（必须在 /v1/messages → chat 协议转换前捕获）。
+	c.Set(ctxkey.InboundProtocol, relaymode.ProtocolName(relayMode))
 	if config.DebugEnabled {
 		requestBody, _ := common.GetRequestBody(c)
 		logger.Debugf(ctx, "request body: %s", string(requestBody))
