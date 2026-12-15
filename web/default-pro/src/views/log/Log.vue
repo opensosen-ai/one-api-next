@@ -86,9 +86,9 @@
         </div>
 
         <a-spin :loading="loading && !loadingMore" style="width: 100%">
-          <div v-for="(r, idx) in pageItems" :key="r.id || idx" class="list-row" :style="{ gridTemplateColumns: headGrid }">
+          <div v-for="(r, idx) in pageItems" :key="r.id || idx" class="list-row" :style="{ gridTemplateColumns: headGrid }" @click="openDetail(r)">
             <div class="col">
-              <code class="cell-mono clickable" @click="copyId(r.request_id)" :title="r.request_id || ''">
+              <code class="cell-mono clickable" @click.stop="copyId(r.request_id)" :title="r.request_id || ''">
                 {{ formatTime(r.created_at) }}
               </code>
             </div>
@@ -159,6 +159,60 @@
         />
       </div>
     </div>
+
+    <!-- 日志详情弹窗 -->
+    <a-modal
+      v-model:visible="detailVisible"
+      :title="$t('logPage.detailTitle')"
+      :footer="false"
+      width="720px"
+      unmount-on-close
+    >
+      <a-spin :loading="detailLoading" style="width: 100%">
+        <div v-if="detail" class="detail-modal">
+          <a-descriptions :column="2" bordered size="small" :label-style="{ width: '120px', whiteSpace: 'nowrap' }">
+            <a-descriptions-item :label="$t('logPage.detailTime')">{{ formatTime(detail.created_at) }}</a-descriptions-item>
+            <a-descriptions-item :label="$t('logPage.detailType')">
+              <a-tag :color="typeColor(detail.type)" size="small">{{ typeLabel(detail.type) }}</a-tag>
+            </a-descriptions-item>
+            <a-descriptions-item :label="$t('logPage.detailModel')">{{ detail.model_name || '-' }}</a-descriptions-item>
+            <a-descriptions-item :label="$t('logPage.detailProtocol')">{{ detail.protocol || '-' }}</a-descriptions-item>
+            <a-descriptions-item :label="$t('logPage.detailGroup')">{{ detail.group || '-' }}</a-descriptions-item>
+            <a-descriptions-item :label="$t('logPage.detailIp')">{{ detail.ip || '-' }}</a-descriptions-item>
+            <a-descriptions-item :label="$t('logPage.detailUser')">{{ detail.username || '-' }}</a-descriptions-item>
+            <a-descriptions-item :label="$t('logPage.detailToken')">{{ detail.token_name || '-' }}</a-descriptions-item>
+            <template v-if="isAdmin">
+              <a-descriptions-item :label="$t('logPage.detailChannel')">{{ detail.channel_name || detail.channel || '-' }}</a-descriptions-item>
+              <a-descriptions-item :label="$t('logPage.detailUserId')">{{ detail.user_id || '-' }}</a-descriptions-item>
+              <a-descriptions-item :label="$t('logPage.detailSession')">{{ detail.session_key || '-' }}</a-descriptions-item>
+              <a-descriptions-item :label="$t('logPage.detailRequestId')"><code class="cell-mono">{{ detail.request_id || '-' }}</code></a-descriptions-item>
+            </template>
+            <a-descriptions-item :label="$t('logPage.detailBillingSource')">
+              <a-tag :color="detail.billing_source === 1 ? 'arcoblue' : 'gray'" size="small">
+                {{ detail.billing_source === 1 ? $t('logPage.billingSubscription') : $t('logPage.billingQuota') }}
+              </a-tag>
+            </a-descriptions-item>
+            <a-descriptions-item :label="$t('logPage.detailPlan')">{{ detail.plan_name || '-' }}</a-descriptions-item>
+            <a-descriptions-item :label="$t('logPage.detailQuota')">{{ formatQuota(detail.quota) }}</a-descriptions-item>
+            <a-descriptions-item :label="$t('logPage.detailElapsed')">{{ detail.elapsed_time ? detail.elapsed_time + 'ms' : '-' }}</a-descriptions-item>
+            <a-descriptions-item :label="$t('logPage.detailStream')">{{ detail.is_stream ? 'Stream' : '-' }}</a-descriptions-item>
+            <a-descriptions-item :label="$t('logPage.detailSystemPromptReset')">{{ detail.system_prompt_reset ? $t('logPage.systemPromptReset') : '-' }}</a-descriptions-item>
+          </a-descriptions>
+
+          <!-- 用量统计 -->
+          <div class="detail-section-title">{{ $t('logPage.detailUsage') }}</div>
+          <a-descriptions :column="3" bordered size="small" :label-style="{ whiteSpace: 'nowrap' }">
+            <a-descriptions-item :label="$t('logPage.detailPrompt')">{{ detail.prompt_tokens || 0 }}</a-descriptions-item>
+            <a-descriptions-item :label="$t('logPage.detailCompletion')">{{ detail.completion_tokens || 0 }}</a-descriptions-item>
+            <a-descriptions-item :label="$t('logPage.detailCached')">{{ detail.cached_tokens || 0 }}</a-descriptions-item>
+          </a-descriptions>
+
+          <!-- 计费详情 -->
+          <div class="detail-section-title">{{ $t('logPage.detailBilling') }}</div>
+          <div class="detail-content">{{ detail.content || '-' }}</div>
+        </div>
+      </a-spin>
+    </a-modal>
   </div>
 </template>
 
@@ -191,6 +245,17 @@ const logType = ref(0)
 const activePage = ref(1)
 const pageSize = ref(10)
 const showStat = ref(false)
+
+// 详情弹窗：点击日志行打开。管理员看到完整字段（渠道/会话/请求ID），
+// 常规用户看到脱敏字段（IP 掩码、无渠道/会话）。
+const detailVisible = ref(false)
+const detailLoading = ref(false)
+const detail = ref(null)
+function openDetail(r) {
+  detail.value = r
+  detailLoading.value = false
+  detailVisible.value = true
+}
 
 const stat = reactive({ quota: 0, token: 0, normal_quota: 0, subscription_quota: 0 })
 
@@ -495,12 +560,33 @@ onMounted(() => {
   min-height: 52px;
   border-bottom: 1px solid var(--color-fill-3);
   transition: background 0.15s;
+  cursor: pointer;
 }
 .list-row:last-child {
   border-bottom: none;
 }
 .list-row:hover {
   background: var(--color-fill-1);
+}
+
+/* ============ 详情弹窗 ============ */
+.detail-modal {
+  padding: 4px 0;
+}
+.detail-section-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-1);
+  margin: 16px 0 8px;
+}
+.detail-content {
+  font-size: 13px;
+  color: var(--color-text-2);
+  background: var(--color-fill-1);
+  border-radius: 6px;
+  padding: 10px 12px;
+  word-break: break-all;
+  white-space: pre-wrap;
 }
 
 /* ============ 单元格 ============ */
